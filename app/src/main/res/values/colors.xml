@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="mdc_primary">#00897B</color>
+    <color name="mdc_primary_dark">#005B4F</color>
+    <color name="mdc_background">#F5F7FA</color>
+    <color name="mdc_surface">#FFFFFF</color>
+    <color name="mdc_text_title">#1A1A1A</color>
+    <color name="mdc_text_body">#666666</color>
+    <color name="mdc_text_hint">#9E9E9E</color>
+    <color name="mdc_accent">#FF9800</color>
+    <color name="mdc_error">#B00020</color> <!-- Dòng này fix lỗi báo đỏ mdc_error -->
+
+</resources>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Thêm Style gốc này vào -->
+    <style name="Medicare" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <!-- Đổi màu thanh trạng thái (Status bar) và màu chủ đạo của app -->
+        <item name="colorPrimary">@color/mdc_primary</item>
+        <item name="colorPrimaryVariant">@color/mdc_primary</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorError">@color/mdc_error</item>
+    </style>
+    <!-- Style cho Tiêu đề chính -->
+    <style name="Medicare.Text.Title" parent="TextAppearance.AppCompat">
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/mdc_text_title</item>
+    </style>
+
+    <!-- Style cho Tiêu đề phụ -->
+    <style name="Medicare.Text.SubTitle" parent="TextAppearance.AppCompat">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textColor">@color/mdc_primary</item>
+    </style>
+
+    <!-- Style cho Chữ nội dung bình thường -->
+    <style name="Medicare.Text.Body" parent="TextAppearance.AppCompat">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">#757575</item>
+    </style>
+
+    <!-- Style cho các thẻ CardView (Bo góc, đổ bóng) -->
+    <style name="Medicare.Card">
+        <item name="cardCornerRadius">12dp</item>
+        <item name="cardElevation">2dp</item>
+        <item name="cardBackgroundColor">@color/mdc_surface</item>
+        <item name="android:layout_margin">4dp</item>
+    </style>
+</resources>
