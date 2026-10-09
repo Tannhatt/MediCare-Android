@@ -1,3 +1,43 @@
 <resources>
     <string name="app_name">MediCare</string>
+
+    <!-- // -->
+
+    <string name="title_medical_profile">Hồ sơ y tế</string>
+    <string name="subtitle_medical_profile">Thông tin cơ thể &amp; Lịch sử an toàn thuốc</string>
+
+    <!-- Thông tin cơ thể & BMI -->
+    <string name="section_body_stats">Chỉ số cơ thể &amp; BMI</string>
+    <string name="label_height">Chiều cao (cm)</string>
+    <string name="hint_height">Ví dụ: 170</string>
+    <string name="label_weight">Cân nặng (kg)</string>
+    <string name="hint_weight">Ví dụ: 65</string>
+    <string name="label_bmi_result">Chỉ số BMI: %s</string>
+    <string name="bmi_underweight">Thiếu cân</string>
+    <string name="bmi_normal">Bình thường</string>
+    <string name="bmi_overweight">Tiền béo phì (Thừa cân)</string>
+    <string name="bmi_obese">Béo phì</string>
+    <string name="bmi_not_available">Chưa đủ dữ liệu</string>
+
+    <!-- Dấu hiệu sinh tồn -->
+    <string name="section_vitals">Chỉ số sinh hiệu &amp; Nhóm máu</string>
+    <string name="label_blood_type">Nhóm máu</string>
+    <string name="label_blood_pressure">Huyết áp (mmHg)</string>
+    <string name="hint_systolic">Tâm thu</string>
+    <string name="hint_diastolic">Tâm trương</string>
+    <string name="label_heart_rate">Nhịp tim (BPM)</string>
+    <string name="hint_heart_rate">Ví dụ: 75</string>
+
+    <!-- Tiền sử dị ứng thuốc -->
+    <string name="section_allergies">Tiền sử dị ứng thuốc</string>
+    <string name="allergy_critical_warning">CẢNH BÁO AN TOÀN: Dữ liệu này được hệ thống bảo vệ tự động đối chiếu để ngăn ngừa tai biến và uống nhầm thuốc.</string>
+    <string name="btn_add_allergy">Thêm thuốc dị ứng</string>
+    <string name="empty_allergy_notice">Chưa ghi nhận tiền sử dị ứng thuốc nào.</string>
+    <string name="dialog_title_add_allergy">Ghi nhận dị ứng thuốc</string>
+    <string name="hint_drug_name">Tên hoạt chất / Biệt dược (vd: Penicillin, Aspirin)</string>
+    <string name="label_allergy_severity">Mức độ nghiêm trọng</string>
+    <string name="hint_allergy_reaction">Triệu chứng (vd: Nổi mề đay, khó thở, sốc phản vệ...)</string>
+    <string name="btn_save">Lưu hồ sơ y tế</string>
+    <string name="btn_cancel">Hủy</string>
+    <string name="msg_profile_saved">Hồ sơ y tế đã được lưu thành công.</string>
 </resources>

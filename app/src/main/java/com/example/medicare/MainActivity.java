@@ -5,69 +5,48 @@ import android.content.pm.PackageManager;
 import android.os.Build;
 import android.os.Bundle;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.List;
-import java.util.concurrent.Executors;
+import androidx.fragment.app.Fragment;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 public class MainActivity extends AppCompatActivity {
-
-    private RecyclerView rvMedications;
-    private MedicationAdapter adapter;
-    private AppDatabase db;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        // 1. Khởi tạo RecyclerView và Adapter
-        rvMedications = findViewById(R.id.rvMedications);
-        rvMedications.setLayoutManager(new LinearLayoutManager(this));
-        adapter = new MedicationAdapter();
-        rvMedications.setAdapter(adapter);
-
-        // 2. Khởi tạo Database
-        db = AppDatabase.getInstance(this);
-
-        // 3. Xin quyền gửi thông báo (Cần thiết cho Android 13+ / HyperOS)
+        // 1. Xin quyền gửi thông báo (Cần thiết cho Android 13+)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
                 requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 101);
             }
         }
 
-        // 4. Tải dữ liệu từ Database & Đặt lịch nhắc thật cho từng đơn thuốc
-        loadMedications();
-    }
+        // 2. Khởi tạo thanh Bottom Navigation
+        BottomNavigationView bottomNav = findViewById(R.id.bottom_navigation);
+        bottomNav.setOnItemSelectedListener(item -> {
+            Fragment selectedFragment = null;
+            int itemId = item.getItemId();
 
-    private void loadMedications() {
-        Executors.newSingleThreadExecutor().execute(() -> {
-            // Gọi bộ lệnh DAO
-            MedicationDao dao = db.medicationDao();
-            List<Medication> currentList = dao.getAllMedications();
-
-            // DỮ LIỆU MỒI: Nếu Database trống, tự động thêm 3 loại thuốc mẫu vào
-            if (currentList.isEmpty()) {
-                dao.insert(new Medication("Amoxicillin 500mg", "1 Viên (Sau ăn)", "08:00"));
-                dao.insert(new Medication("Paracetamol", "1 Viên (Khi sốt)", "13:00"));
-                dao.insert(new Medication("Vitamin C Zinc", "Sủi 1 viên", "20:00"));
-
-                // Lấy lại danh sách sau khi vừa thêm mới
-                currentList = dao.getAllMedications();
+            // Dùng if-else thay vì switch-case để tránh lỗi ID ở bản Android Studio mới
+            if (itemId == R.id.nav_home) {
+                selectedFragment = new HomeFragment();
+            } else if (itemId == R.id.nav_profile) {
+                selectedFragment = new MedicalProfileFragment();
             }
 
-            final List<Medication> finalList = currentList;
-
-            // Đặt lịch AlarmManager tự động cho tất cả các thuốc lấy từ Room Database
-            for (Medication med : finalList) {
-                AlarmScheduler.scheduleNotification(MainActivity.this, med);
+            // Đổi màn hình Fragment
+            if (selectedFragment != null) {
+                getSupportFragmentManager().beginTransaction()
+                        .replace(R.id.fragment_container, selectedFragment)
+                        .commit();
             }
-
-            // Đẩy dữ liệu lên giao diện (Main Thread)
-            runOnUiThread(() -> {
-                adapter.setMedications(finalList);
-            });
+            return true;
         });
+
+        // 3. Đặt mặc định hiển thị tab Lịch Thuốc (Home) khi vừa mở App
+        if (savedInstanceState == null) {
+            bottomNav.setSelectedItemId(R.id.nav_home);
+        }
     }
 }
