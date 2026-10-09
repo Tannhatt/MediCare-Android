@@ -1,3 +1,9 @@
 <resources>
     <string name="app_name">MediCare</string>
+    <string name="login_welcome">Chào mừng trở lại!</string>
+    <string name="login_subtitle">Đăng nhập để theo dõi sức khỏe của bạn</string>
+    <string name="hint_email">Email</string>
+    <string name="hint_password">Mật khẩu</string>
+    <string name="btn_login">Đăng nhập</string>
+    <string name="txt_forgot_password">Quên mật khẩu?</string>
 </resources>

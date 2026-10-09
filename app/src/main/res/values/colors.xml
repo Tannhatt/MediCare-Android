@@ -9,5 +9,13 @@
     <color name="mdc_text_hint">#9E9E9E</color>
     <color name="mdc_accent">#FF9800</color>
     <color name="mdc_error">#B00020</color> <!-- Dòng này fix lỗi báo đỏ mdc_error -->
+    <!-- Tone màu chủ đạo cho app sức khỏe -->
+    <color name="primaryColor">#2E7D32</color> <!-- Xanh lá đậm -->
+    <color name="primaryLightColor">#60AD5E</color>
+    <color name="backgroundColor">#FAFAFA</color>
 
+    <!-- Text Colors -->
+    <color name="primaryTextColor">#212121</color>
+    <color name="secondaryTextColor">#757575</color>
+    <color name="white">#FFFFFF</color>
 </resources>
