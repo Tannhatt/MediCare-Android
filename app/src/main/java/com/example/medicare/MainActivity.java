@@ -23,16 +23,19 @@ public class MainActivity extends AppCompatActivity {
         }
 
         // 2. Khởi tạo thanh Bottom Navigation
+        // Khởi tạo thanh Bottom Navigation
         BottomNavigationView bottomNav = findViewById(R.id.bottom_navigation);
         bottomNav.setOnItemSelectedListener(item -> {
             Fragment selectedFragment = null;
             int itemId = item.getItemId();
 
-            // Dùng if-else thay vì switch-case để tránh lỗi ID ở bản Android Studio mới
             if (itemId == R.id.nav_home) {
                 selectedFragment = new HomeFragment();
             } else if (itemId == R.id.nav_profile) {
                 selectedFragment = new MedicalProfileFragment();
+            } else if (itemId == R.id.nav_sos) {
+                // ĐÂY RỒI: Gọi Fragment Khẩn cấp của ông bạn kia ra!
+                selectedFragment = new SosAndTipsFragment();
             }
 
             // Đổi màn hình Fragment
