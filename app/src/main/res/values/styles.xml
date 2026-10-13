@@ -104,4 +104,8 @@
         <item name="hintTextColor">@color/mdc_primary</item>
         <item name="android:textColorHint">@color/mdc_text_hint</item>
     </style>
+
+    <style name="HealthApp" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <!-- Các thuộc tính theme của bạn ở đây -->
+    </style>
 </resources>

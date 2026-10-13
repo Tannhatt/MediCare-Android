@@ -15,4 +15,12 @@
     <color name="mdc_border">#E2E8F0</color>           <!-- Đường viền, dải phân cách -->
     <color name="mdc_status_normal">#2E7D32</color>    <!-- Trạng thái bình thường/an toàn -->
 
+    <!-- Màu của màn hình Login -->
+    <color name="primaryColor">#2E7D32</color>
+    <color name="primaryLightColor">#60AD5E</color>
+    <color name="white">#FFFFFF</color>
+    <color name="backgroundColor">#FAFAFA</color>
+    <color name="primaryTextColor">#212121</color>
+    <color name="secondaryTextColor">#595959</color>
+
 </resources>
