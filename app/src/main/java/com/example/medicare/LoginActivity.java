@@ -5,9 +5,12 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.text.TextUtils;
+import android.util.Patterns;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.material.button.MaterialButton;
@@ -19,6 +22,22 @@ public class LoginActivity extends AppCompatActivity {
     private MaterialButton btnLogin;
     private TextView tvForgotPassword, tvRegister;
     private SharedPreferences userPrefs;
+
+    // Launcher nhận kết quả tự động điền Email vừa Đăng ký
+    private final ActivityResultLauncher<Intent> registerLauncher = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(),
+            result -> {
+                if (result.getResultCode() == RESULT_OK && result.getData() != null) {
+                    String registeredEmail = result.getData().getStringExtra("registered_email");
+                    if (registeredEmail != null && edtEmail != null) {
+                        edtEmail.setText(registeredEmail);
+                        if (edtPassword != null) {
+                            edtPassword.requestFocus(); // Nhảy con trỏ xuống ô Mật khẩu luôn
+                        }
+                    }
+                }
+            }
+    );
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -50,10 +69,10 @@ public class LoginActivity extends AppCompatActivity {
     private void setListeners() {
         btnLogin.setOnClickListener(v -> handleLogin());
 
-        // CHUYỂN SANG MÀN HÌNH ĐĂNG KÝ
+        // CHUYỂN SANG MÀN HÌNH ĐĂNG KÝ (Dùng registerLauncher để hứng Email trả về)
         tvRegister.setOnClickListener(v -> {
             Intent intent = new Intent(LoginActivity.this, RegisterActivity.class);
-            startActivity(intent);
+            registerLauncher.launch(intent);
         });
 
         tvForgotPassword.setOnClickListener(v -> {
@@ -62,14 +81,22 @@ public class LoginActivity extends AppCompatActivity {
     }
 
     private void handleLogin() {
-        String email = edtEmail.getText().toString().trim();
-        String password = edtPassword.getText().toString().trim();
+        String rawEmail = edtEmail.getText() != null ? edtEmail.getText().toString().trim() : "";
+        String email = rawEmail.toLowerCase();
+        String password = edtPassword.getText() != null ? edtPassword.getText().toString().trim() : "";
 
         if (TextUtils.isEmpty(email)) {
             edtEmail.setError("Vui lòng nhập Email");
             edtEmail.requestFocus();
             return;
         }
+
+        if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+            edtEmail.setError("Email không đúng định dạng");
+            edtEmail.requestFocus();
+            return;
+        }
+
         if (TextUtils.isEmpty(password)) {
             edtPassword.setError("Vui lòng nhập mật khẩu");
             edtPassword.requestFocus();
@@ -85,8 +112,11 @@ public class LoginActivity extends AppCompatActivity {
         boolean isRegisteredUser = savedPassword != null && savedPassword.equals(password);
 
         if (isAdmin || isRegisteredUser) {
-            // Lưu trạng thái đã đăng nhập
-            userPrefs.edit().putBoolean("is_logged_in", true).apply();
+            // Lưu trạng thái đã đăng nhập kèm Email người dùng
+            userPrefs.edit()
+                    .putBoolean("is_logged_in", true)
+                    .putString("logged_in_email", rawEmail)
+                    .apply();
 
             Toast.makeText(this, "Đăng nhập thành công!", Toast.LENGTH_SHORT).show();
 
