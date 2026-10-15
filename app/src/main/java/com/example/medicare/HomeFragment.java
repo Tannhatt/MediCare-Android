@@ -24,7 +24,7 @@ import com.example.medicare.Disease.Disease;
 import com.example.medicare.Disease.DiseaseDetailFragment;
 import com.example.medicare.Disease.DiseaseRepository;
 import com.example.medicare.Disease.DiseaseSearchAdapter;
-import com.example.medicare.MedicationD.MedicalProfileFragment;
+import com.example.medicare.MedicationD.MedicalProfileOverviewFragment;
 import com.example.medicare.MedicationD.Medication;
 import com.example.medicare.MedicationD.MedicationAdapter;
 import com.example.medicare.SOSTips.SosAndTipsFragment;
@@ -98,7 +98,7 @@ public class HomeFragment extends Fragment {
         if (btnHoSo != null) {
             btnHoSo.setOnClickListener(v -> {
                 getParentFragmentManager().beginTransaction()
-                        .replace(R.id.fragment_container, new MedicalProfileFragment())
+                        .replace(R.id.fragment_container, new MedicalProfileOverviewFragment())
                         .addToBackStack(null)
                         .commit();
             });

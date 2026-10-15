@@ -1,0 +1,524 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/mdc_background"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/spacing_medium">
+
+        <!-- Header màn hình -->
+        <TextView
+            style="@style/MediCare.Text.Title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/title_medical_profile_overview" />
+
+        <TextView
+            style="@style/MediCare.Text.Body"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_tiny"
+            android:text="@string/subtitle_medical_profile_overview" />
+
+        <!-- KHỐI 1: TỔNG QUAN SINH HIỆU (NHỊP TIM & HUYẾT ÁP) -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/MediCare.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_medium">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/MediCare.Text.Section"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/section_vitals" />
+
+                <!-- Hàng hiển thị Nhịp tim & Huyết áp -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_small"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
+
+                    <!-- Nhịp tim -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="@dimen/spacing_tiny"
+                        android:background="@color/mdc_primary_light"
+                        android:orientation="vertical"
+                        android:padding="@dimen/spacing_small">
+
+                        <TextView
+                            style="@style/MediCare.Text.Caption"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/label_heart_rate" />
+
+                        <TextView
+                            android:id="@+id/tvOverviewHeartRate"
+                            style="@style/MediCare.Text.Title"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/spacing_tiny"
+                            android:text="75 bpm"
+                            android:textColor="@color/mdc_primary_dark" />
+
+                        <TextView
+                            android:id="@+id/tvOverviewHeartRateStatus"
+                            style="@style/MediCare.Text.Caption"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/status_safe"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <!-- Huyết áp -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="@dimen/spacing_tiny"
+                        android:background="@color/mdc_primary_light"
+                        android:orientation="vertical"
+                        android:padding="@dimen/spacing_small">
+
+                        <TextView
+                            style="@style/MediCare.Text.Caption"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/label_blood_pressure" />
+
+                        <TextView
+                            android:id="@+id/tvOverviewBloodPressure"
+                            style="@style/MediCare.Text.Title"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/spacing_tiny"
+                            android:text="120/80 mmHg"
+                            android:textColor="@color/mdc_primary_dark" />
+
+                        <TextView
+                            android:id="@+id/tvOverviewBloodPressureStatus"
+                            style="@style/MediCare.Text.Caption"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/status_safe"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </LinearLayout>
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- KHỐI 2: CHỈ SỐ CƠ THỂ & BMI (CÓ NÚT NHẬP TRỰC TIẾP CÂN NẶNG & CHIỀU CAO) -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/MediCare.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_medium">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/MediCare.Text.Section"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/section_body_stats" />
+
+                <!-- Nhập Chiều cao & Cân nặng trực tiếp -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_small"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/MediCare.EditText"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="@dimen/spacing_small"
+                        android:hint="@string/label_height">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/edtOverviewHeight"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:importantForAutofill="no"
+                            android:inputType="numberDecimal"
+                            android:textColor="@color/mdc_text_title" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/MediCare.EditText"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="@dimen/spacing_small"
+                        android:hint="@string/label_weight">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/edtOverviewWeight"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:importantForAutofill="no"
+                            android:inputType="numberDecimal"
+                            android:textColor="@color/mdc_text_title" />
+                    </com.google.android.material.textfield.TextInputLayout>
+                </LinearLayout>
+
+                <!-- Kết quả BMI -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_small"
+                    android:background="@color/mdc_primary_light"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/spacing_medium">
+
+                    <TextView
+                        android:id="@+id/tvOverviewBmiValue"
+                        style="@style/MediCare.Text.Section"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Chỉ số BMI: --"
+                        android:textColor="@color/mdc_primary_dark" />
+
+                    <TextView
+                        android:id="@+id/tvOverviewBmiStatus"
+                        style="@style/MediCare.Text.Body"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/bmi_not_available"
+                        android:textColor="@color/mdc_primary"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- KHỐI 3: BẢNG TỔNG QUAN CÁC CHỈ SỐ ĐỊNH KỲ -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/MediCare.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_medium">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/MediCare.Text.Section"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Bảng theo dõi chỉ số định kỳ" />
+
+                <!-- Item 1: Đường huyết -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_small"
+                    android:orientation="vertical"
+                    android:paddingVertical="@dimen/spacing_tiny">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            style="@style/MediCare.Text.Body"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/label_blood_sugar"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvOverviewBloodSugarVal"
+                            style="@style/MediCare.Text.Body"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="90 mg/dL"
+                            android:textColor="@color/mdc_status_normal"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/table_divider_height"
+                    android:layout_marginVertical="@dimen/spacing_tiny"
+                    android:background="@color/mdc_border" />
+
+                <!-- Item 2: Mỡ máu (LDL) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingVertical="@dimen/spacing_tiny">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            style="@style/MediCare.Text.Body"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/label_cholesterol_ldl"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvOverviewLdlVal"
+                            style="@style/MediCare.Text.Body"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="95 mg/dL"
+                            android:textColor="@color/mdc_status_normal"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/table_divider_height"
+                    android:layout_marginVertical="@dimen/spacing_tiny"
+                    android:background="@color/mdc_border" />
+
+                <!-- Item 3: Men gan (ALT) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingVertical="@dimen/spacing_tiny">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            style="@style/MediCare.Text.Body"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/label_alt"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvOverviewAltVal"
+                            style="@style/MediCare.Text.Body"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="28 U/L"
+                            android:textColor="@color/mdc_status_normal"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/table_divider_height"
+                    android:layout_marginVertical="@dimen/spacing_tiny"
+                    android:background="@color/mdc_border" />
+
+                <!-- Item 4: Chức năng Thận (eGFR) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingVertical="@dimen/spacing_tiny">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            style="@style/MediCare.Text.Body"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/label_egfr"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvOverviewEgfrVal"
+                            style="@style/MediCare.Text.Body"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="95 mL/min"
+                            android:textColor="@color/mdc_status_normal"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/table_divider_height"
+                    android:layout_marginVertical="@dimen/spacing_tiny"
+                    android:background="@color/mdc_border" />
+
+                <!-- Item 5: Chỉ số Gút (Acid Uric) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingVertical="@dimen/spacing_tiny">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            style="@style/MediCare.Text.Body"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/label_uric_acid"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvOverviewUricVal"
+                            style="@style/MediCare.Text.Body"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="350 µmol/L"
+                            android:textColor="@color/mdc_status_normal"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- NÚT ĐIỀU HƯỚNG SANG MÀN HÌNH CHI TIẾT & BIỂU ĐỒ -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnNavToDetail"
+            style="@style/MediCare.Button.Primary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_large"
+            android:text="@string/btn_view_detail" />
+
+        <!-- KHỐI 4: TIỀN SỬ DỊ ỨNG THUỐC -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/MediCare.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_medium">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/MediCare.Text.Section"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/mdc_error"
+                    android:text="@string/section_allergies" />
+
+                <!-- Banner cảnh báo an toàn y tế -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_small"
+                    android:background="@color/mdc_error_light"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/spacing_small">
+
+                    <ImageView
+                        android:layout_width="@dimen/icon_size_medium"
+                        android:layout_height="@dimen/icon_size_medium"
+                        android:contentDescription="@string/cd_safety_warning"
+                        android:src="@drawable/ic_warning_shield" />
+
+                    <TextView
+                        style="@style/MediCare.Text.Caption"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/spacing_small"
+                        android:textColor="@color/mdc_error"
+                        android:text="@string/allergy_critical_warning" />
+                </LinearLayout>
+
+                <!-- Danh sách thuốc dị ứng -->
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvOverviewAllergies"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_small"
+                    android:nestedScrollingEnabled="false" />
+
+                <TextView
+                    android:id="@+id/tvOverviewEmptyAllergies"
+                    style="@style/MediCare.Text.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_small"
+                    android:gravity="center"
+                    android:text="@string/empty_allergy_notice" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnOverviewAddAllergy"
+                    style="@style/MediCare.Button.Outlined"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_medium"
+                    android:text="@string/btn_add_allergy"
+                    app:icon="@drawable/ic_warning_shield"
+                    app:iconTint="@color/mdc_primary" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- NÚT LƯU TOÀN BỘ HỒ SƠ Y TẾ -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnOverviewSave"
+            style="@style/MediCare.Button.Primary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_medium"
+            android:layout_marginBottom="@dimen/spacing_large"
+            android:text="@string/btn_save" />
+
+    </LinearLayout>
+</ScrollView>
