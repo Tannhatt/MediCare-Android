@@ -1,50 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
-    <!-- Quyền gửi thông báo và đặt báo thức chính xác -->
-    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
-    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
 
-    <uses-permission android:name="android.permission.INTERNET" />
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
-    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" tools:ignore="SelectedPhotoAccess" />
-
+    <!-- Xin quyền vị trí đặt ở ĐÂY (BÊN NGOÀI thẻ application) -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
-        android:label="@string/app_name"
+        android:label="My Application"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.MediCare">
+        android:theme="@style/Theme.MyApplication">
 
-
-        <!-- Màn hình Chính (MainActivity) -->
         <activity
             android:name=".MainActivity"
-            android:exported="true">
-            <!-- XÓA thẻ <intent-filter> ở đây đi -->
-        </activity>
-
-        <!-- MÀN HÌNH ĐĂNG NHẬP (Làm màn hình khởi động) -->
-        <activity
-            android:name=".LoginActivity"
-            android:exported="true">
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-
-        <!-- Khai báo bộ thu tín hiệu báo thức ngầm -->
-        <receiver android:name=".Alarm.AlarmReceiver" android:enabled="true" android:exported="false" />
-        <!--khai báo màn hình đăng kí -->
-        <activity
-            android:name=".RegisterActivity"
-            android:exported="false" />
     </application>
 
 </manifest>

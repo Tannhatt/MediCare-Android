@@ -1,26 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="mdc_primary">#00897B</color>          <!-- Xanh Ngọc - Màu chủ đạo -->
-    <color name="mdc_primary_dark">#00695C</color>     <!-- Xanh Ngọc đậm (Status bar) -->
-    <color name="mdc_primary_light">#E0F2F1</color>    <!-- Xanh Ngọc nhạt (Background phụ, chip) -->
-    <color name="mdc_background">#F5F7FA</color>       <!-- Nền chính của ứng dụng -->
-    <color name="mdc_surface">#FFFFFF</color>          <!-- Nền Card / Container nổi -->
-    <color name="mdc_text_title">#1E293B</color>       <!-- Chữ tiêu đề, thông tin quan trọng -->
-    <color name="mdc_text_body">#64748B</color>        <!-- Chữ mô tả, nội dung phụ -->
-    <color name="mdc_text_hint">#94A3B8</color>        <!-- Gợi ý placeholder -->
-    <color name="mdc_accent">#FF7043</color>           <!-- Cam - Điểm nhấn, cảnh báo nhẹ -->
-    <color name="mdc_accent_light">#595959</color>     <!-- Nền cảnh báo nhẹ -->
-    <color name="mdc_error">#D32F2F</color>            <!-- Đỏ - Lỗi, cảnh báo dị ứng nghiêm trọng -->
-    <color name="mdc_error_light">#FFEBEE</color>      <!-- Nền cảnh báo nguy cơ cao -->
-    <color name="mdc_border">#E2E8F0</color>           <!-- Đường viền, dải phân cách -->
-    <color name="mdc_status_normal">#2E7D32</color>    <!-- Trạng thái bình thường/an toàn -->
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
 
-    <!-- Màu của màn hình Login -->
-    <color name="primaryColor">#2E7D32</color>
-    <color name="primaryLightColor">#60AD5E</color>
-    <color name="white">#FFFFFF</color>
-    <color name="backgroundColor">#FAFAFA</color>
-    <color name="primaryTextColor">#212121</color>
-    <color name="secondaryTextColor">#595959</color>
-
+    <!-- Palette màu MediCare -->
+    <color name="mdc_primary">#009879</color>
+    <color name="mdc_background">#F8F9FA</color>
+    <color name="mdc_surface">#FFFFFF</color>
+    <color name="mdc_text_title">#1A1A1A</color>
+    <color name="mdc_text_body">#555555</color>
 </resources>
