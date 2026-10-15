@@ -1,38 +1,136 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Thêm Style gốc này vào -->
-    <style name="Medicare" parent="Theme.MaterialComponents.DayNight.NoActionBar">
-        <!-- Đổi màu thanh trạng thái (Status bar) và màu chủ đạo của app -->
-        <item name="colorPrimary">@color/mdc_primary</item>
-        <item name="colorPrimaryVariant">@color/mdc_primary</item>
-        <item name="colorOnPrimary">#FFFFFF</item>
-        <item name="colorError">@color/mdc_error</item>
+
+    <!-- BASE STYLE CHO HEALTHAPP (SỬA TRIỆU TRỨNG THIẾU STYLE/HEALTHAPP) -->
+    <style name="HealthApp" />
+
+    <!-- 1. STYLES DÀNH CHO MÀN HÌNH LOGIN (HealthApp) -->
+    <style name="HealthApp.TitleText" parent="TextAppearance.MaterialComponents.Headline3">
+        <item name="android:textSize">32sp</item>
+        <item name="android:textColor">@color/primaryColor</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:layout_gravity">center_horizontal</item>
     </style>
-    <!-- Style cho Tiêu đề chính -->
+
+    <style name="HealthApp.TextInput" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">16dp</item>
+        <item name="boxStrokeColor">@color/primaryColor</item>
+        <item name="hintTextColor">@color/primaryColor</item>
+        <item name="boxCornerRadiusTopStart">12dp</item>
+        <item name="boxCornerRadiusTopEnd">12dp</item>
+        <item name="boxCornerRadiusBottomStart">12dp</item>
+        <item name="boxCornerRadiusBottomEnd">12dp</item>
+    </style>
+
+    <style name="HealthApp.Button.Primary" parent="Widget.MaterialComponents.Button">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">60dp</item>
+        <item name="backgroundTint">@color/primaryColor</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="cornerRadius">12dp</item>
+        <item name="android:layout_marginTop">24dp</item>
+    </style>
+
+    <style name="HealthApp.TextLink" parent="TextAppearance.AppCompat">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/primaryColor</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:padding">8dp</item>
+    </style>
+
+    <!-- 2. STYLES MEDICARE & MEDICARE (ĐỒNG BỘ CHUẨN DÀNH CHO APP) -->
     <style name="Medicare.Text.Title" parent="TextAppearance.AppCompat">
         <item name="android:textSize">18sp</item>
         <item name="android:textStyle">bold</item>
         <item name="android:textColor">@color/mdc_text_title</item>
     </style>
 
-    <!-- Style cho Tiêu đề phụ -->
     <style name="Medicare.Text.SubTitle" parent="TextAppearance.AppCompat">
         <item name="android:textSize">14sp</item>
         <item name="android:textStyle">normal</item>
         <item name="android:textColor">@color/mdc_primary</item>
     </style>
 
-    <!-- Style cho Chữ nội dung bình thường -->
     <style name="Medicare.Text.Body" parent="TextAppearance.AppCompat">
         <item name="android:textSize">14sp</item>
-        <item name="android:textColor">#757575</item>
+        <item name="android:textColor">@color/mdc_text_body</item>
     </style>
 
-    <!-- Style cho các thẻ CardView (Bo góc, đổ bóng) -->
-    <style name="Medicare.Card">
+    <style name="Medicare.Card" parent="Widget.MaterialComponents.CardView">
         <item name="cardCornerRadius">12dp</item>
         <item name="cardElevation">2dp</item>
         <item name="cardBackgroundColor">@color/mdc_surface</item>
         <item name="android:layout_margin">4dp</item>
     </style>
+
+    <style name="MediCare" />
+    <style name="MediCare.Text" />
+
+    <style name="MediCare.Text.Title">
+        <item name="android:textSize">@dimen/text_size_title</item>
+        <item name="android:textColor">@color/mdc_text_title</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="MediCare.Text.Section">
+        <item name="android:textSize">@dimen/text_size_section</item>
+        <item name="android:textColor">@color/mdc_text_title</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="MediCare.Text.Body">
+        <item name="android:textSize">@dimen/text_size_body</item>
+        <item name="android:textColor">@color/mdc_text_body</item>
+    </style>
+
+    <style name="MediCare.Text.Caption">
+        <item name="android:textSize">@dimen/text_size_caption</item>
+        <item name="android:textColor">@color/mdc_text_body</item>
+    </style>
+
+    <style name="MediCare.Text.TableLabel">
+        <item name="android:textSize">@dimen/text_size_body</item>
+        <item name="android:textColor">@color/mdc_text_body</item>
+        <item name="android:gravity">center_vertical</item>
+    </style>
+
+    <style name="MediCare.Card" parent="Widget.MaterialComponents.CardView">
+        <item name="cardCornerRadius">@dimen/card_corner_radius</item>
+        <item name="cardElevation">@dimen/card_elevation</item>
+        <item name="cardBackgroundColor">@color/mdc_surface</item>
+        <item name="contentPadding">@dimen/spacing_medium</item>
+    </style>
+
+    <style name="MediCare.Card.Alert" parent="MediCare.Card">
+        <item name="cardBackgroundColor">@color/mdc_error_light</item>
+        <item name="strokeColor">@color/mdc_error</item>
+        <item name="strokeWidth">1dp</item>
+    </style>
+
+    <style name="MediCare.Button.Primary" parent="Widget.MaterialComponents.Button">
+        <item name="android:backgroundTint">@color/mdc_primary</item>
+        <item name="android:textColor">@color/mdc_surface</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:minHeight">@dimen/button_height</item>
+        <item name="cornerRadius">@dimen/button_corner_radius</item>
+    </style>
+
+    <style name="MediCare.Button.Outlined" parent="Widget.MaterialComponents.Button.OutlinedButton">
+        <item name="android:textColor">@color/mdc_primary</item>
+        <item name="strokeColor">@color/mdc_primary</item>
+        <item name="cornerRadius">@dimen/button_corner_radius</item>
+    </style>
+
+    <style name="MediCare.EditText" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+        <item name="boxStrokeColor">@color/mdc_primary</item>
+        <item name="hintTextColor">@color/mdc_primary</item>
+        <item name="android:textColorHint">@color/mdc_text_hint</item>
+    </style>
+
 </resources>

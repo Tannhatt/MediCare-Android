@@ -5,6 +5,9 @@ import androidx.room.Insert;
 import androidx.room.Query;
 import androidx.room.Update;
 import androidx.room.Delete;
+
+import com.example.medicare.MedicationD.Medication;
+
 import java.util.List;
 
 @Dao

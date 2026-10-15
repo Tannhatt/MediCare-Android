@@ -1,27 +1,11 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <style name="HealthApp" parent="Theme.MaterialComponents.DayNight.NoActionBar">
-        <item name="colorPrimary">@color/primaryColor</item>
+    <!-- Base application theme. -->
+    <style name="Base.Theme.MediCare" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Customize your light theme here. -->
+        <item name="colorPrimary">@color/mdc_primary</item>
+        <item name="colorPrimaryVariant">@color/mdc_primary_dark</item>
         <item name="colorOnPrimary">@color/white</item>
-    </style>
-    <!-- Style cho Tiêu đề (Tên App / Login) -->
-    <style name="HealthApp.TitleText" parent="TextAppearance.MaterialComponents.Headline3">
-        <item name="android:textSize">32sp</item>
-        <item name="android:textColor">@color/primaryColor</item>
-        <item name="android:textStyle">bold</item>
-        <item name="android:layout_gravity">center_horizontal</item>
-    </style>
-
-    <!-- Style cho Khung nhập liệu (Email / Password) -->
-    <style name="HealthApp.TextInput" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
-        <item name="android:layout_width">match_parent</item>
-        <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginTop">16dp</item>
-        <item name="boxStrokeColor">@color/primaryColor</item>
-        <item name="hintTextColor">@color/primaryColor</item>
-        <item name="boxCornerRadiusTopStart">12dp</item>
-        <item name="boxCornerRadiusTopEnd">12dp</item>
-        <item name="boxCornerRadiusBottomStart">12dp</item>
-        <item name="boxCornerRadiusBottomEnd">12dp</item>
+        <item name="colorError">@color/mdc_error</item>
     </style>
 
     <!-- Style cho Nút bấm chính (Nút Đăng nhập) -->

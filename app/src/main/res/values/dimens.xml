@@ -5,4 +5,40 @@
     <dimen name="spacing_md">16dp</dimen>
     <dimen name="spacing_lg">24dp</dimen>
     <dimen name="radius_card">12dp</dimen>
+
+    <!-- // -->
+
+    <dimen name="spacing_tiny">4dp</dimen>
+    <dimen name="spacing_small">8dp</dimen>
+    <dimen name="spacing_medium">16dp</dimen>
+    <dimen name="spacing_large">24dp</dimen>
+    <dimen name="spacing_xlarge">32dp</dimen>
+
+    <!-- Bán kính bo góc (Corner Radius) -->
+    <dimen name="card_corner_radius">12dp</dimen>
+    <dimen name="button_corner_radius">8dp</dimen>
+    <dimen name="chip_corner_radius">16dp</dimen>
+
+    <!-- Độ cao nổi (Elevation) -->
+    <dimen name="card_elevation">2dp</dimen>
+
+    <!-- Kích thước chữ (Typography) -->
+    <dimen name="text_size_title">20sp</dimen>
+    <dimen name="text_size_section">16sp</dimen>
+    <dimen name="text_size_body">14sp</dimen>
+    <dimen name="text_size_caption">12sp</dimen>
+    <dimen name="text_size_stat">18sp</dimen>
+
+    <!-- Kích thước thành phần UI -->
+    <dimen name="icon_size_small">18dp</dimen>
+    <dimen name="icon_size_medium">24dp</dimen>
+    <dimen name="button_height">48dp</dimen>
+    <dimen name="input_field_height">48dp</dimen>
+    <dimen name="table_row_vertical_padding">10dp</dimen>
+    <dimen name="table_divider_height">1dp</dimen>
+
+    <!-- Fix lỗi thiếu dimen cho module SosAndTips -->
+    <dimen name="margin_padding">16dp</dimen>
+    <dimen name="margin_padding_small">8dp</dimen>
+
 </resources>

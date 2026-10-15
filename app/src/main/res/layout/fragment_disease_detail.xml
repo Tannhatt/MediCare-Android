@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/mdc_background">
+
+    <!-- Thanh cuộn chứa bài viết Y khoa dài -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:padding="20dp"
+        android:clipToPadding="false"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/layoutBottomBar">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- 1. TIÊU ĐỀ BỆNH -->
+            <TextView
+                android:id="@+id/tvDiseaseTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Các loại đau đầu thường gặp &amp; Phác đồ điều trị"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:textColor="@color/mdc_text_title"
+                android:lineSpacingExtra="4dp"/>
+
+            <!-- Dòng tham vấn y khoa -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Bài viết được tư vấn chuyên môn bởi Bác sĩ Chuyên khoa MediCare"
+                android:textSize="12sp"
+                android:textStyle="italic"
+                android:textColor="@color/mdc_primary"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="16dp"/>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#E0E0E0"
+                android:layout_marginBottom="16dp"/>
+
+            <!-- 2. NGUYÊN NHÂN & TỔNG QUAN -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="1. Nguyên nhân &amp; Tổng quan"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="@color/mdc_text_title"/>
+
+            <TextView
+                android:id="@+id/tvCauses"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Đau đầu là triệu chứng phổ biến do căng thẳng, thiếu ngủ, thay đổi thời tiết hoặc rối loạn mạch máu não. Có khoảng 50% dân số gặp phải các cơn đau đầu định kỳ."
+                android:textSize="14sp"
+                android:textColor="@color/mdc_text_body"
+                android:lineSpacingExtra="5dp"
+                android:layout_marginTop="6dp"
+                android:layout_marginBottom="16dp"/>
+
+            <!-- 3. TRIỆU CHỨNG NHẬN BIẾT -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="2. Triệu chứng nhận biết"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="@color/mdc_text_title"/>
+
+            <TextView
+                android:id="@+id/tvSymptomsDetail"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="• Cảm giác đau bó chặt quanh đầu (Đau đầu căng thẳng).\n• Đau giật nhói một bên đầu, kèm buồn nôn (Đau đầu Migraine).\n• Khó tập trung, mệt mỏi, đau lan xuống vùng cổ vai gáy."
+                android:textSize="14sp"
+                android:textColor="@color/mdc_text_body"
+                android:lineSpacingExtra="5dp"
+                android:layout_marginTop="6dp"
+                android:layout_marginBottom="16dp"/>
+
+            <!-- 4. LỜI KHUYÊN & CHẾ ĐỘ CHĂM SÓC -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="3. Lời khuyên &amp; Giải pháp chăm sóc"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="@color/mdc_text_title"/>
+
+            <TextView
+                android:id="@+id/tvAdviceDetail"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="• Nghỉ ngơi trong phòng tối, yên tĩnh, tránh ánh sáng mạnh từ điện thoại.\n• Uống đủ 2 lít nước mỗi ngày, massage nhẹ vùng thái dương.\n• Bổ sung thực phẩm giàu Magie (chuối, hạt bơ), hạn chế cà phê và chất kích thích."
+                android:textSize="14sp"
+                android:textColor="@color/mdc_text_body"
+                android:lineSpacingExtra="5dp"
+                android:layout_marginTop="6dp"
+                android:layout_marginBottom="20dp"/>
+
+            <!-- 5. ĐƠN THUỐC KHUYÊN DÙNG (Khung màu xanh nhẹ làm nổi bật) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="#E8F5E9"
+                android:padding="16dp"
+                android:layout_marginBottom="20dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="💊 Đơn thuốc chuẩn đề xuất từ Bác sĩ"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/mdc_primary"/>
+
+                <TextView
+                    android:id="@+id/tvPrescriptionDetail"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="1. Paracetamol 500mg - 1 viên (Uống khi đau, cách nhau 4-6h)\n2. Vitamin B-Complex - 1 viên (Uống sau ăn sáng)"
+                    android:textSize="14sp"
+                    android:textColor="@color/mdc_text_title"
+                    android:lineSpacingExtra="4dp"
+                    android:layout_marginTop="8dp"/>
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- THANH NÚT CHỐT ĐƠN Ở ĐÁY MÀN HÌNH (Ghim cố định bên dưới) -->
+    <LinearLayout
+        android:id="@+id/layoutBottomBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp"
+        android:background="@color/mdc_surface"
+        android:elevation="8dp"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnAddPrescription"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="+ THÊM VÀO ĐƠN THUỐC CỦA TÔI"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            app:cornerRadius="12dp"
+            android:backgroundTint="@color/mdc_primary"
+            android:textColor="@color/white"
+            app:icon="@android:drawable/ic_input_add"
+            app:iconGravity="textStart"/>
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
