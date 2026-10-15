@@ -24,7 +24,7 @@ public class LoginActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        // NÂNG CẤP 10 ĐIỂM: KIỂM TRA TỰ ĐỘNG ĐĂNG NHẬP (AUTO-LOGIN)
+        // Kiểm tra tự động đăng nhập (Auto-Login)
         userPrefs = getSharedPreferences("MediCare_UserSession", Context.MODE_PRIVATE);
         boolean isLoggedIn = userPrefs.getBoolean("is_logged_in", false);
         if (isLoggedIn) {
@@ -50,8 +50,10 @@ public class LoginActivity extends AppCompatActivity {
     private void setListeners() {
         btnLogin.setOnClickListener(v -> handleLogin());
 
+        // CHUYỂN SANG MÀN HÌNH ĐĂNG KÝ
         tvRegister.setOnClickListener(v -> {
-            Toast.makeText(this, "Tính năng đăng ký đang phát triển!", Toast.LENGTH_SHORT).show();
+            Intent intent = new Intent(LoginActivity.this, RegisterActivity.class);
+            startActivity(intent);
         });
 
         tvForgotPassword.setOnClickListener(v -> {
@@ -74,8 +76,16 @@ public class LoginActivity extends AppCompatActivity {
             return;
         }
 
-        if (email.equals("admin@health.com") && password.equals("123456")) {
-            // LƯU TRẠNG THÁI ĐĂNG NHẬP THÀNH CÔNG
+        // Đọc danh sách tài khoản đã đăng ký từ SharedPreferences
+        SharedPreferences userAccounts = getSharedPreferences("MediCare_Users", Context.MODE_PRIVATE);
+        String savedPassword = userAccounts.getString(email, null);
+
+        // Đăng nhập hợp lệ nếu: là admin mặc định HOẶC khớp thông tin đã đăng ký
+        boolean isAdmin = email.equals("admin@health.com") && password.equals("123456");
+        boolean isRegisteredUser = savedPassword != null && savedPassword.equals(password);
+
+        if (isAdmin || isRegisteredUser) {
+            // Lưu trạng thái đã đăng nhập
             userPrefs.edit().putBoolean("is_logged_in", true).apply();
 
             Toast.makeText(this, "Đăng nhập thành công!", Toast.LENGTH_SHORT).show();

@@ -41,6 +41,10 @@
 
         <!-- Khai báo bộ thu tín hiệu báo thức ngầm -->
         <receiver android:name=".Alarm.AlarmReceiver" android:enabled="true" android:exported="false" />
+        <!--khai báo màn hình đăng kí -->
+        <activity
+            android:name=".RegisterActivity"
+            android:exported="false" />
     </application>
 
 </manifest>
