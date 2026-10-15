@@ -40,7 +40,7 @@
         </activity>
 
         <!-- Khai báo bộ thu tín hiệu báo thức ngầm -->
-        <receiver android:name=".AlarmReceiver" android:enabled="true" android:exported="false" />
+        <receiver android:name=".Alarm.AlarmReceiver" android:enabled="true" android:exported="false" />
     </application>
 
 </manifest>

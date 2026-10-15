@@ -1,4 +1,4 @@
-package com.example.medicare;
+package com.example.medicare.Drug;
 
 import java.io.Serializable;
 

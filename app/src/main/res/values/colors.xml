@@ -9,7 +9,7 @@
     <color name="mdc_text_body">#64748B</color>        <!-- Chữ mô tả, nội dung phụ -->
     <color name="mdc_text_hint">#94A3B8</color>        <!-- Gợi ý placeholder -->
     <color name="mdc_accent">#FF7043</color>           <!-- Cam - Điểm nhấn, cảnh báo nhẹ -->
-    <color name="mdc_accent_light">#FFF3E0</color>     <!-- Nền cảnh báo nhẹ -->
+    <color name="mdc_accent_light">#595959</color>     <!-- Nền cảnh báo nhẹ -->
     <color name="mdc_error">#D32F2F</color>            <!-- Đỏ - Lỗi, cảnh báo dị ứng nghiêm trọng -->
     <color name="mdc_error_light">#FFEBEE</color>      <!-- Nền cảnh báo nguy cơ cao -->
     <color name="mdc_border">#E2E8F0</color>           <!-- Đường viền, dải phân cách -->

@@ -2,48 +2,11 @@
     <!-- Base application theme. -->
     <style name="Base.Theme.MediCare" parent="Theme.Material3.DayNight.NoActionBar">
         <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <item name="colorPrimary">@color/mdc_primary</item>
+        <item name="colorPrimaryVariant">@color/mdc_primary_dark</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorError">@color/mdc_error</item>
     </style>
 
     <style name="Theme.MediCare" parent="Base.Theme.MediCare" />
-
-    <!-- Style của màn hình Login -->
-    <style name="HealthApp.TitleText" parent="TextAppearance.MaterialComponents.Headline3">
-        <item name="android:textSize">32sp</item>
-        <item name="android:textColor">@color/primaryColor</item>
-        <item name="android:textStyle">bold</item>
-        <item name="android:layout_gravity">center_horizontal</item>
-    </style>
-
-    <style name="HealthApp.TextInput" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
-        <item name="android:layout_width">match_parent</item>
-        <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginTop">16dp</item>
-        <item name="boxStrokeColor">@color/primaryColor</item>
-        <item name="hintTextColor">@color/primaryColor</item>
-        <item name="boxCornerRadiusTopStart">12dp</item>
-        <item name="boxCornerRadiusTopEnd">12dp</item>
-        <item name="boxCornerRadiusBottomStart">12dp</item>
-        <item name="boxCornerRadiusBottomEnd">12dp</item>
-    </style>
-
-    <style name="HealthApp.Button.Primary" parent="Widget.MaterialComponents.Button">
-        <item name="android:layout_width">match_parent</item>
-        <item name="android:layout_height">60dp</item>
-        <item name="backgroundTint">@color/primaryColor</item>
-        <item name="android:textColor">@color/white</item>
-        <item name="android:textSize">16sp</item>
-        <item name="android:textStyle">bold</item>
-        <item name="cornerRadius">12dp</item>
-        <item name="android:layout_marginTop">24dp</item>
-    </style>
-
-    <style name="HealthApp.TextLink">
-        <item name="android:layout_width">wrap_content</item>
-        <item name="android:layout_height">wrap_content</item>
-        <item name="android:textColor">@color/primaryColor</item>
-        <item name="android:textStyle">bold</item>
-        <item name="android:textSize">14sp</item>
-        <item name="android:padding">8dp</item>
-    </style>
 </resources>

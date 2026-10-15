@@ -43,7 +43,7 @@
                     style="@style/Medicare.Text.Title"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Nguyễn Văn A 👋"
+                    android:text="Nguyễn Văn A"
                     android:textColor="@color/mdc_surface"
                     android:textSize="20sp" />
             </LinearLayout>
@@ -58,6 +58,7 @@
 
         <!-- Thanh tìm kiếm -->
         <EditText
+            android:id="@+id/edtSearch"
             android:layout_width="match_parent"
             android:layout_height="48dp"
             android:layout_marginTop="@dimen/spacing_md"
@@ -70,6 +71,15 @@
             android:textColorHint="@color/mdc_text_hint"
             android:textSize="14sp" />
 
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvSearchResults"
+            android:layout_width="match_parent"
+            android:layout_height="250dp"
+            android:background="@color/mdc_surface"
+            android:elevation="6dp"
+            android:visibility="gone"
+            android:padding="8dp"/>
+
     </LinearLayout>
 
     <!-- Scrollable Content -->
@@ -78,7 +88,7 @@
         android:layout_height="0dp"
         android:padding="@dimen/spacing_md"
         app:layout_constraintTop_toBottomOf="@id/header_layout"
-        app:layout_constraintBottom_toTopOf="@id/bottom_navigation"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
@@ -103,6 +113,7 @@
 
                 <TableRow>
                     <LinearLayout
+                        android:id="@+id/btnDonThuoc"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:gravity="center"
@@ -127,6 +138,7 @@
                     </LinearLayout>
 
                     <LinearLayout
+                        android:id="@+id/btnHoSo"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:gravity="center"
@@ -150,7 +162,9 @@
                             android:textSize="12sp" />
                     </LinearLayout>
 
+                    <!-- ĐÃ BỔ SUNG ID NÚT NHÀ THUỐC -->
                     <LinearLayout
+                        android:id="@+id/btnNhaThuoc"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:gravity="center"
@@ -175,6 +189,7 @@
                     </LinearLayout>
 
                     <LinearLayout
+                        android:id="@+id/btnKhanCap"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:gravity="center"
@@ -224,7 +239,6 @@
                     android:textStyle="bold" />
             </LinearLayout>
 
-            <!-- Card Lịch uống thuốc 1 -->
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvMedications"
                 android:layout_width="match_parent"
@@ -233,15 +247,5 @@
 
         </LinearLayout>
     </ScrollView>
-
-    <!-- Bottom Navigation Bar -->
-    <com.google.android.material.bottomnavigation.BottomNavigationView
-        android:id="@+id/bottom_navigation"
-        android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:background="@color/mdc_surface"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,4 +1,4 @@
-package com.example.medicare;
+package com.example.medicare.Drug;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -7,6 +7,9 @@ import android.widget.ImageButton;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
+
+import com.example.medicare.R;
+
 import java.util.List;
 
 public class DrugAllergyAdapter extends RecyclerView.Adapter<DrugAllergyAdapter.ViewHolder> {

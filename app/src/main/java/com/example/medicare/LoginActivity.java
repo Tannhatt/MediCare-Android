@@ -1,28 +1,44 @@
 package com.example.medicare;
 
+import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.text.TextUtils;
-import android.view.View;
 import android.widget.TextView;
 import android.widget.Toast;
+
 import androidx.appcompat.app.AppCompatActivity;
-import com.example.medicare.R;
+
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.TextInputEditText;
+
 public class LoginActivity extends AppCompatActivity {
+
     private TextInputEditText edtEmail, edtPassword;
     private MaterialButton btnLogin;
     private TextView tvForgotPassword, tvRegister;
+    private SharedPreferences userPrefs;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        // NÂNG CẤP 10 ĐIỂM: KIỂM TRA TỰ ĐỘNG ĐĂNG NHẬP (AUTO-LOGIN)
+        userPrefs = getSharedPreferences("MediCare_UserSession", Context.MODE_PRIVATE);
+        boolean isLoggedIn = userPrefs.getBoolean("is_logged_in", false);
+        if (isLoggedIn) {
+            startActivity(new Intent(LoginActivity.this, MainActivity.class));
+            finish();
+            return;
+        }
+
         setContentView(R.layout.activity_login);
-        // 1. Ánh xạ View
+
         initViews();
-        // 2. Bắt sự kiện
         setListeners();
     }
+
     private void initViews() {
         edtEmail = findViewById(R.id.edtEmail);
         edtPassword = findViewById(R.id.edtPassword);
@@ -30,22 +46,23 @@ public class LoginActivity extends AppCompatActivity {
         tvForgotPassword = findViewById(R.id.tvForgotPassword);
         tvRegister = findViewById(R.id.tvRegister);
     }
+
     private void setListeners() {
         btnLogin.setOnClickListener(v -> handleLogin());
+
         tvRegister.setOnClickListener(v -> {
-            // Chuyển sang màn hình Đăng ký
-            Toast.makeText(this, "Chuyển sang Đăng ký", Toast.LENGTH_SHORT).show();
-            // Intent intent = new Intent(LoginActivity.this, RegisterActivity.class);
-            // startActivity(intent);
+            Toast.makeText(this, "Tính năng đăng ký đang phát triển!", Toast.LENGTH_SHORT).show();
         });
+
         tvForgotPassword.setOnClickListener(v -> {
-            // Xử lý quên mật khẩu
-            Toast.makeText(this, "Chức năng quên mật khẩu", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Tính năng quên mật khẩu đang phát triển!", Toast.LENGTH_SHORT).show();
         });
     }
+
     private void handleLogin() {
         String email = edtEmail.getText().toString().trim();
         String password = edtPassword.getText().toString().trim();
+
         if (TextUtils.isEmpty(email)) {
             edtEmail.setError("Vui lòng nhập Email");
             edtEmail.requestFocus();
@@ -56,13 +73,16 @@ public class LoginActivity extends AppCompatActivity {
             edtPassword.requestFocus();
             return;
         }
-        // TODO: Gắn logic kiểm tra API hoặc SQLite tại đây
+
         if (email.equals("admin@health.com") && password.equals("123456")) {
+            // LƯU TRẠNG THÁI ĐĂNG NHẬP THÀNH CÔNG
+            userPrefs.edit().putBoolean("is_logged_in", true).apply();
+
             Toast.makeText(this, "Đăng nhập thành công!", Toast.LENGTH_SHORT).show();
-            // CHÈN THÊM 2 DÒNG NÀY: Chuyển thẳng sang MainActivity
+
             Intent intent = new Intent(LoginActivity.this, MainActivity.class);
             startActivity(intent);
-            finish(); // Đóng LoginActivity để người dùng bấm nút Back không bị văng lại màn đăng nhập
+            finish();
         } else {
             Toast.makeText(this, "Sai tài khoản hoặc mật khẩu", Toast.LENGTH_SHORT).show();
         }

@@ -1,4 +1,4 @@
-package com.example.medicare;
+package com.example.medicare.SOSTips;
 
 public class Tip {
     private String title;

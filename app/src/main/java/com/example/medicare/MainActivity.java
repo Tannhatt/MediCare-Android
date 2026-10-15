@@ -4,8 +4,12 @@ import android.Manifest;
 import android.content.pm.PackageManager;
 import android.os.Build;
 import android.os.Bundle;
+
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
+
+import com.example.medicare.MedicationD.MedicalProfileFragment;
+import com.example.medicare.SOSTips.SosAndTipsFragment;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 public class MainActivity extends AppCompatActivity {
@@ -23,7 +27,6 @@ public class MainActivity extends AppCompatActivity {
         }
 
         // 2. Khởi tạo thanh Bottom Navigation
-        // Khởi tạo thanh Bottom Navigation
         BottomNavigationView bottomNav = findViewById(R.id.bottom_navigation);
         bottomNav.setOnItemSelectedListener(item -> {
             Fragment selectedFragment = null;
@@ -34,11 +37,9 @@ public class MainActivity extends AppCompatActivity {
             } else if (itemId == R.id.nav_profile) {
                 selectedFragment = new MedicalProfileFragment();
             } else if (itemId == R.id.nav_sos) {
-                // ĐÂY RỒI: Gọi Fragment Khẩn cấp của ông bạn kia ra!
                 selectedFragment = new SosAndTipsFragment();
             }
 
-            // Đổi màn hình Fragment
             if (selectedFragment != null) {
                 getSupportFragmentManager().beginTransaction()
                         .replace(R.id.fragment_container, selectedFragment)
