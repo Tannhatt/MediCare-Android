@@ -11,7 +11,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.medicare.R;
 
 import java.util.List;
-x
+
 public class DrugAllergyAdapter extends RecyclerView.Adapter<DrugAllergyAdapter.ViewHolder> {
 
     public interface OnAllergyDeleteListener {

@@ -1,7 +1,7 @@
 package com.example.medicare.Drug;
 
 import java.io.Serializable;
-x
+
 public class DrugAllergy implements Serializable {
     private String drugName;     // Tên hoạt chất/biệt dược (vd: Penicillin, Paracetamol)
     private String severity;     // Mức độ: Nhẹ, Trung bình, Nguy hiểm / Sốc phản vệ
