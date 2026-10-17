@@ -1,8 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources >
 
     <!-- BASE STYLE CHO HEALTHAPP (SỬA TRIỆU TRỨNG THIẾU STYLE/HEALTHAPP) -->
     <style name="HealthApp" />
+
+    <!-- Tách riêng Style cho Badge trạng thái thay vì đè style Caption gốc -->
+    <style name="MediCare.Text.Caption.Status">
+        <item name="android:textSize">@dimen/text_size_caption</item>
+        <item name="android:textColor">@color/Good</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:padding">@dimen/spacing_tiny</item>
+    </style>
 
     <!-- 1. STYLES DÀNH CHO MÀN HÌNH LOGIN (HealthApp) -->
     <style name="HealthApp.TitleText" parent="TextAppearance.MaterialComponents.Headline3">
@@ -67,6 +75,7 @@
         <item name="cardElevation">2dp</item>
         <item name="cardBackgroundColor">@color/mdc_surface</item>
         <item name="android:layout_margin">4dp</item>
+        <item name="cardForegroundColor">@color/primaryTextColor</item>
     </style>
 
     <style name="MediCare" />
@@ -82,6 +91,8 @@
         <item name="android:textSize">@dimen/text_size_section</item>
         <item name="android:textColor">@color/mdc_text_title</item>
         <item name="android:textStyle">bold</item>
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
     </style>
 
     <style name="MediCare.Text.Body">
@@ -91,7 +102,13 @@
 
     <style name="MediCare.Text.Caption">
         <item name="android:textSize">@dimen/text_size_caption</item>
-        <item name="android:textColor">@color/mdc_text_body</item>
+        <item name="android:textColor">@color/Good</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:layout_marginTop">@dimen/margin_padding_small</item>>
+        <item name="android:padding">@dimen/margin_padding_small</item>
+        <item name="android:background">@color/mdc_primary_light</item>
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
     </style>
 
     <style name="MediCare.Text.TableLabel">

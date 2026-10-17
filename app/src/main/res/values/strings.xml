@@ -40,4 +40,38 @@
     <string name="btn_save">Lưu hồ sơ y tế</string>
     <string name="btn_cancel">Hủy</string>
     <string name="msg_profile_saved">Hồ sơ y tế đã được lưu thành công.</string>
+    <string name="cd_safety_warning">Cảnh báo an toàn</string>
+    <string name="title_table_periodic">Bảng theo dõi chỉ số định kỳ</string>
+
+    <!-- Các chỉ số y tế & Biểu đồ -->
+    <string name="title_medical_profile_overview">Tổng quan Hồ sơ Y tế</string>
+    <string name="subtitle_medical_profile_overview">Theo dõi chỉ số sinh hiệu &amp; sức khỏe định kỳ</string>
+    <string name="title_medical_profile_detail">Chi tiết &amp; Biểu đồ Sức khỏe</string>
+    <string name="subtitle_medical_profile_detail">Điều chỉnh chỉ số &amp; Đối chiếu vùng tham chiếu y tế</string>
+
+    <string name="label_blood_sugar">Đường huyết (Blood Sugar)</string>
+    <string name="label_hba1c">Chỉ số HbA1c</string>
+    <string name="label_cholesterol_ldl">Mỡ máu (LDL - Mỡ xấu)</string>
+    <string name="label_cholesterol_hdl">Mỡ máu (HDL - Mỡ tốt)</string>
+    <string name="label_alt">Men gan (ALT)</string>
+    <string name="label_egfr">Chức năng lọc thận (eGFR)</string>
+    <string name="label_uric_acid">Chỉ số Gút (Acid Uric)</string>
+
+    <string name="freq_daily">Tần suất: Đo hàng ngày</string>
+    <string name="freq_1_3_months">Tần suất: Đo 1&#8211;3 tháng / lần</string>
+    <string name="freq_3_6_months">Tần suất: Đo 3&#8211;6 tháng / lần</string>
+
+    <string name="status_safe">An toàn (Bình thường)</string>
+    <string name="status_warning">Tiền nguy cơ (Cần chú ý)</string>
+    <string name="status_danger">Báo động (Nguy hiểm)</string>
+
+    <string name="btn_view_detail">Xem chi tiết &amp; Biểu đồ theo dõi</string>
+    <string name="btn_enter_body_stats">Nhập Cân nặng &amp; Chiều cao</string>
+    <string name="btn_update_indicator">Cập nhật chỉ số này</string>
+
+    <string name="range_daily">Hàng ngày</string>
+    <string name="range_weekly">Hàng tuần</string>
+    <string name="range_monthly">Hàng tháng</string>
+    <string name="range_3_months">1 - 3 Tháng</string>
+    <string name="range_6_months">3 - 6 Tháng</string>
 </resources>

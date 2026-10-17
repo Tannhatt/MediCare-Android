@@ -24,7 +24,7 @@ import com.example.medicare.Disease.Disease;
 import com.example.medicare.Disease.DiseaseDetailFragment;
 import com.example.medicare.Disease.DiseaseRepository;
 import com.example.medicare.Disease.DiseaseSearchAdapter;
-import com.example.medicare.MedicationD.MedicalProfileFragment;
+import com.example.medicare.MedicationD.MedicalProfileOverviewFragment;
 import com.example.medicare.MedicationD.Medication;
 import com.example.medicare.MedicationD.MedicationAdapter;
 import com.example.medicare.SOSTips.SosAndTipsFragment;
@@ -98,7 +98,7 @@ public class HomeFragment extends Fragment {
         if (btnHoSo != null) {
             btnHoSo.setOnClickListener(v -> {
                 getParentFragmentManager().beginTransaction()
-                        .replace(R.id.fragment_container, new MedicalProfileFragment())
+                        .replace(R.id.fragment_container, new MedicalProfileOverviewFragment())
                         .addToBackStack(null)
                         .commit();
             });
@@ -116,9 +116,6 @@ public class HomeFragment extends Fragment {
         // Trong HomeFragment.java (ở hàm onViewCreated hoặc nơi ánh xạ view)
 
         View btnNhaThuoc = view.findViewById(R.id.btnNhaThuoc);
-        EditText edtSearch = view.findViewById(R.id.edtSearch);
-
-// 1. Khi bấm nút "Nhà thuốc" -> CHUYỂN SANG DẠNG THẺ DANH SÁCH MỚI (PharmacyListFragment)
         if (btnNhaThuoc != null) {
             btnNhaThuoc.setOnClickListener(v -> {
                 getParentFragmentManager().beginTransaction()
@@ -127,6 +124,8 @@ public class HomeFragment extends Fragment {
                         .commit();
             });
         }
+
+        EditText edtSearch = view.findViewById(R.id.edtSearch);
 
 // 2. Ô tìm kiếm nếu muốn mở Danh sách quầy thuốc luôn
         if (edtSearch != null) {
