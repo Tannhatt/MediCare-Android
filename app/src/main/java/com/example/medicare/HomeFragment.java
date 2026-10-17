@@ -112,6 +112,32 @@ public class HomeFragment extends Fragment {
                         .commit();
             });
         }
+
+        // Trong HomeFragment.java (ở hàm onViewCreated hoặc nơi ánh xạ view)
+
+        View btnNhaThuoc = view.findViewById(R.id.btnNhaThuoc);
+        EditText edtSearch = view.findViewById(R.id.edtSearch);
+
+// 1. Khi bấm nút "Nhà thuốc" -> CHUYỂN SANG DẠNG THẺ DANH SÁCH MỚI (PharmacyListFragment)
+        if (btnNhaThuoc != null) {
+            btnNhaThuoc.setOnClickListener(v -> {
+                getParentFragmentManager().beginTransaction()
+                        .replace(R.id.fragment_container, new com.example.medicare.PharmacyListFragment())
+                        .addToBackStack(null)
+                        .commit();
+            });
+        }
+
+// 2. Ô tìm kiếm nếu muốn mở Danh sách quầy thuốc luôn
+        if (edtSearch != null) {
+            edtSearch.setFocusable(false);
+            edtSearch.setOnClickListener(v -> {
+                getParentFragmentManager().beginTransaction()
+                        .replace(R.id.fragment_container, new com.example.medicare.PharmacyListFragment())
+                        .addToBackStack(null)
+                        .commit();
+            });
+        }
     }
 
     private void filter(String text) {

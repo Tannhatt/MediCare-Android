@@ -16,4 +16,5 @@
         android:id="@+id/nav_sos"
         android:icon="@drawable/ic_warning_shield"
         android:title="Khẩn cấp" />
+
 </menu>

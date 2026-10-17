@@ -1,23 +1,34 @@
 package com.example.medicare;
 
+import android.Manifest;
+import android.content.pm.PackageManager;
+import android.location.Location;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
-import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.app.ActivityCompat;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.gms.location.FusedLocationProviderClient;
+import com.google.android.gms.location.LocationServices;
+
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class PharmacyListFragment extends Fragment {
+
+    private RecyclerView rv;
+    private PharmacyAdapter adapter;
+    private List<Pharmacy> pharmacyList;
+    private FusedLocationProviderClient fusedLocationClient;
 
     @Nullable
     @Override
@@ -32,71 +43,61 @@ public class PharmacyListFragment extends Fragment {
         ImageView btnBack = view.findViewById(R.id.btnBackPharmacy);
         if (btnBack != null) btnBack.setOnClickListener(v -> getParentFragmentManager().popBackStack());
 
-        RecyclerView rv = view.findViewById(R.id.rvPharmacyList);
-        if (rv != null) {
-            rv.setLayoutManager(new LinearLayoutManager(requireContext()));
+        rv = view.findViewById(R.id.rvPharmacyList);
+        rv.setLayoutManager(new LinearLayoutManager(requireContext()));
 
-            // Dữ liệu mẫu các Nhà thuốc & Phòng khám hỗ trợ
-            List<Pharmacy> list = new ArrayList<>();
-            list.add(new Pharmacy("Nhà thuốc Long Châu - Cơ sở 1", "Sẵn hàng 100% thuốc trong đơn", "Cách bạn 500m • Mở cửa đến 22:00", "1800 6928"));
-            list.add(new Pharmacy("Hệ thống Pharmacity", "Sẵn 2/3 loại thuốc", "Cách bạn 1.2 km • Mở cửa 24/7", "1800 6821"));
-            list.add(new Pharmacy("Phòng Khám & Nhà Thuốc An Khánh", "Có Bác sĩ tư vấn tại chỗ", "Cách bạn 2.5 km • Đặt lịch tư vấn online", "028 7300 8888"));
+        fusedLocationClient = LocationServices.getFusedLocationProviderClient(requireActivity());
 
-            PharmacyAdapter adapter = new PharmacyAdapter(list, pharmacy -> {
-                Toast.makeText(requireContext(), "Xem thông tin chi tiết: " + pharmacy.getName(), Toast.LENGTH_SHORT).show();
-            });
-            rv.setAdapter(adapter);
-        }
+        initPharmacyData();
+        setupAdapterAndLocation();
     }
 
-    // Model nội bộ đơn giản cho Nhà thuốc
-    public static class Pharmacy {
-        private String name, stockStatus, distance, phone;
-        public Pharmacy(String name, String stockStatus, String distance, String phone) {
-            this.name = name; this.stockStatus = stockStatus; this.distance = distance; this.phone = phone;
-        }
-        public String getName() { return name; }
-        public String getStockStatus() { return stockStatus; }
-        public String getDistance() { return distance; }
-        public String getPhone() { return phone; }
+    private void initPharmacyData() {
+        pharmacyList = new ArrayList<>();
+        // Tọa độ mẫu tại TP.HCM
+        pharmacyList.add(new Pharmacy("Nhà thuốc Long Châu - Cơ sở 1", "123 Quận 1, TP.HCM", "Sẵn hàng 100% thuốc trong đơn", "1800 6928", 10.7769, 106.7009));
+        pharmacyList.add(new Pharmacy("Hệ thống Pharmacity", "456 Quận 3, TP.HCM", "Mở cửa 24/7 • Sẵn 2/3 loại thuốc", "1800 6821", 10.7821, 106.6912));
+        pharmacyList.add(new Pharmacy("Phòng Khám & Nhà Thuốc An Khánh", "789 TP. Thủ Đức", "BS. Nguyễn Văn A trực tư vấn", "028 7300 8888", 10.8012, 106.7423));
     }
 
-    // Adapter nội bộ render danh sách thẻ bọc khung rõ nét
-    public static class PharmacyAdapter extends RecyclerView.Adapter<PharmacyAdapter.ViewHolder> {
-        private final List<Pharmacy> list;
-        private final OnPharmacyClickListener listener;
-        public interface OnPharmacyClickListener { void onClick(Pharmacy pharmacy); }
+    private void setupAdapterAndLocation() {
+        adapter = new PharmacyAdapter(pharmacyList, pharmacy -> {
+            // CHUYỂN SANG MÀN HÌNH BẢN ĐỒ FULL SCREEN
+            PharmacyMapFragment mapFragment = PharmacyMapFragment.newInstance(
+                    pharmacy.getName(),
+                    pharmacy.getAddress(),
+                    pharmacy.getLatitude(),
+                    pharmacy.getLongitude()
+            );
 
-        public PharmacyAdapter(List<Pharmacy> list, OnPharmacyClickListener listener) {
-            this.list = list; this.listener = listener;
+            getParentFragmentManager().beginTransaction()
+                    .replace(R.id.fragment_container, mapFragment)
+                    .addToBackStack(null)
+                    .commit();
+        });
+
+        rv.setAdapter(adapter);
+        calculateAndSortDistances();
+    }
+
+    private void calculateAndSortDistances() {
+        if (ActivityCompat.checkSelfPermission(requireContext(), Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{Manifest.permission.ACCESS_FINE_LOCATION}, 1001);
+            return;
         }
 
-        @NonNull @Override
-        public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-            View v = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_pharmacy, parent, false);
-            return new ViewHolder(v);
-        }
+        fusedLocationClient.getLastLocation().addOnSuccessListener(location -> {
+            if (location != null) {
+                float[] results = new float[1];
+                for (Pharmacy p : pharmacyList) {
+                    Location.distanceBetween(location.getLatitude(), location.getLongitude(), p.getLatitude(), p.getLongitude(), results);
+                    p.setDistanceInMeters(results[0]);
+                }
 
-        @Override
-        public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
-            Pharmacy p = list.get(position);
-            holder.tvName.setText("🏥 " + p.getName());
-            holder.tvStock.setText("• Tình trạng: " + p.getStockStatus());
-            holder.tvDetails.setText("• Vị trí: " + p.getDistance() + "\n• Hotline: " + p.getPhone());
-
-            holder.itemView.setOnClickListener(v -> listener.onClick(p));
-        }
-
-        @Override public int getItemCount() { return list != null ? list.size() : 0; }
-
-        static class ViewHolder extends RecyclerView.ViewHolder {
-            TextView tvName, tvStock, tvDetails;
-            ViewHolder(@NonNull View v) {
-                super(v);
-                tvName = v.findViewById(R.id.tvPharmacyName);
-                tvStock = v.findViewById(R.id.tvStockStatus);
-                tvDetails = v.findViewById(R.id.tvPharmacyDetails);
+                // THUẬT TOÁN AUTOMATIC SORT: Sắp xếp danh sách theo khoảng cách tăng dần
+                Collections.sort(pharmacyList, (p1, p2) -> Float.compare(p1.getDistanceInMeters(), p2.getDistanceInMeters()));
+                adapter.notifyDataSetChanged();
             }
-        }
+        });
     }
 }
