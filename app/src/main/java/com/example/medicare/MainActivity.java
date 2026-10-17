@@ -8,7 +8,7 @@ import android.os.Bundle;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 
-import com.example.medicare.MedicationD.MedicalProfileFragment;
+import com.example.medicare.MedicationD.MedicalProfileOverviewFragment;
 import com.example.medicare.SOSTips.SosAndTipsFragment;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
@@ -35,7 +35,7 @@ public class MainActivity extends AppCompatActivity {
             if (itemId == R.id.nav_home) {
                 selectedFragment = new HomeFragment();
             } else if (itemId == R.id.nav_profile) {
-                selectedFragment = new MedicalProfileFragment();
+                selectedFragment = new MedicalProfileOverviewFragment();
             } else if (itemId == R.id.nav_sos) {
                 selectedFragment = new SosAndTipsFragment();
             }
