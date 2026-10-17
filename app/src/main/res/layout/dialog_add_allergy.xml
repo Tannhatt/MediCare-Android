@@ -4,6 +4,7 @@
     android:layout_height="wrap_content"
     android:orientation="vertical"
     android:padding="@dimen/spacing_medium">
+    x
 
     <TextView
         style="@style/MediCare.Text.Section"
