@@ -23,7 +23,7 @@ public class LoginActivity extends AppCompatActivity {
     private TextView tvForgotPassword, tvRegister;
     private SharedPreferences userPrefs;
 
-    // Launcher nhận kết quả tự động điền Email vừa Đăng ký
+    // Launcher nhận kết quả tự động điền Email/Username vừa Đăng ký
     private final ActivityResultLauncher<Intent> registerLauncher = registerForActivityResult(
             new ActivityResultContracts.StartActivityForResult(),
             result -> {
@@ -59,6 +59,7 @@ public class LoginActivity extends AppCompatActivity {
     }
 
     private void initViews() {
+        // Biến edtEmail giờ sẽ đại diện cho ô nhập cả Email hoặc Username
         edtEmail = findViewById(R.id.edtEmail);
         edtPassword = findViewById(R.id.edtPassword);
         btnLogin = findViewById(R.id.btnLogin);
@@ -69,30 +70,24 @@ public class LoginActivity extends AppCompatActivity {
     private void setListeners() {
         btnLogin.setOnClickListener(v -> handleLogin());
 
-        // CHUYỂN SANG MÀN HÌNH ĐĂNG KÝ (Dùng registerLauncher để hứng Email trả về)
+        // CHUYỂN SANG MÀN HÌNH ĐĂNG KÝ
         tvRegister.setOnClickListener(v -> {
             Intent intent = new Intent(LoginActivity.this, RegisterActivity.class);
             registerLauncher.launch(intent);
         });
 
         tvForgotPassword.setOnClickListener(v -> {
-            Toast.makeText(this, "Tính năng quên mật khẩu đang phát triển!", Toast.LENGTH_SHORT).show();
+            Intent intent = new Intent(LoginActivity.this, ForgotPasswordActivity.class);
+            startActivity(intent);
         });
     }
 
     private void handleLogin() {
-        String rawEmail = edtEmail.getText() != null ? edtEmail.getText().toString().trim() : "";
-        String email = rawEmail.toLowerCase();
+        String inputId = edtEmail.getText() != null ? edtEmail.getText().toString().trim().toLowerCase() : "";
         String password = edtPassword.getText() != null ? edtPassword.getText().toString().trim() : "";
 
-        if (TextUtils.isEmpty(email)) {
-            edtEmail.setError("Vui lòng nhập Email");
-            edtEmail.requestFocus();
-            return;
-        }
-
-        if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
-            edtEmail.setError("Email không đúng định dạng");
+        if (TextUtils.isEmpty(inputId)) {
+            edtEmail.setError("Vui lòng nhập Email hoặc Username");
             edtEmail.requestFocus();
             return;
         }
@@ -105,17 +100,28 @@ public class LoginActivity extends AppCompatActivity {
 
         // Đọc danh sách tài khoản đã đăng ký từ SharedPreferences
         SharedPreferences userAccounts = getSharedPreferences("MediCare_Users", Context.MODE_PRIVATE);
-        String savedPassword = userAccounts.getString(email, null);
+
+        String targetEmail = inputId;
+
+        // Nếu người dùng nhập không phải là định dạng email, coi đó là Username và tìm Email đích tương ứng
+        if (!Patterns.EMAIL_ADDRESS.matcher(inputId).matches()) {
+            targetEmail = userAccounts.getString("user_" + inputId, null);
+        }
+
+        // Lấy password và username đã lưu dựa trên targetEmail
+        String savedPassword = targetEmail != null ? userAccounts.getString(targetEmail, null) : null;
+        String savedUsername = targetEmail != null ? userAccounts.getString(targetEmail + "_username", "User") : "User";
 
         // Đăng nhập hợp lệ nếu: là admin mặc định HOẶC khớp thông tin đã đăng ký
-        boolean isAdmin = email.equals("admin@health.com") && password.equals("123456");
+        boolean isAdmin = targetEmail != null && targetEmail.equals("admin@health.com") && password.equals("123456");
         boolean isRegisteredUser = savedPassword != null && savedPassword.equals(password);
 
         if (isAdmin || isRegisteredUser) {
-            // Lưu trạng thái đã đăng nhập kèm Email người dùng
+            // Lưu trạng thái đã đăng nhập kèm Email và Username người dùng
             userPrefs.edit()
                     .putBoolean("is_logged_in", true)
-                    .putString("logged_in_email", rawEmail)
+                    .putString("logged_in_email", targetEmail)
+                    .putString("logged_in_username", isAdmin ? "Admin" : savedUsername)
                     .apply();
 
             Toast.makeText(this, "Đăng nhập thành công!", Toast.LENGTH_SHORT).show();

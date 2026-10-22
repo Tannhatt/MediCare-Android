@@ -1,6 +1,7 @@
 package com.example.medicare;
 
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -8,6 +9,8 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
+import android.widget.ImageView;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -38,6 +41,7 @@ public class HomeFragment extends Fragment {
 
     private RecyclerView rvSearchResults;
     private DiseaseSearchAdapter adapterSearch;
+    private TextView tvUserName;
 
     @Nullable
     @Override
@@ -55,9 +59,29 @@ public class HomeFragment extends Fragment {
         return view;
     }
 
+
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+
+        // Ánh xạ và hiển thị tên Username
+        tvUserName = view.findViewById(R.id.tvUserName);
+        if (tvUserName != null) {
+            SharedPreferences userPrefs = requireActivity().getSharedPreferences("MediCare_UserSession", Context.MODE_PRIVATE);
+            String username = userPrefs.getString("logged_in_username", "Bạn");
+            tvUserName.setText(username);
+        }
+        ImageView imgAccountProfile = view.findViewById(R.id.imgAccountProfile);
+        if (imgAccountProfile != null) {
+            imgAccountProfile.setOnClickListener(v -> {
+                // Chuyển hướng đến Fragment Quản lý tài khoản
+                getParentFragmentManager().beginTransaction()
+                        .replace(R.id.fragment_container, new AccountManageFragment())
+                        .addToBackStack(null) // Để người dùng có thể bấm nút Back quay lại Home
+                        .commit();
+            });
+        }
+
 
         // Khởi tạo Database
         db = AppDatabase.getInstance(requireContext());
@@ -113,8 +137,6 @@ public class HomeFragment extends Fragment {
             });
         }
 
-        // Trong HomeFragment.java (ở hàm onViewCreated hoặc nơi ánh xạ view)
-
         View btnNhaThuoc = view.findViewById(R.id.btnNhaThuoc);
         if (btnNhaThuoc != null) {
             btnNhaThuoc.setOnClickListener(v -> {
@@ -126,8 +148,7 @@ public class HomeFragment extends Fragment {
         }
 
         EditText edtSearch = view.findViewById(R.id.edtSearch);
-
-// 2. Ô tìm kiếm nếu muốn mở Danh sách quầy thuốc luôn
+        // Ô tìm kiếm nếu muốn mở Danh sách quầy thuốc luôn
         if (edtSearch != null) {
             edtSearch.setFocusable(false);
             edtSearch.setOnClickListener(v -> {
