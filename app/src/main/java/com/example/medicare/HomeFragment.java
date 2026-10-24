@@ -1,5 +1,7 @@
 package com.example.medicare;
 
+import static java.util.Locale.filter;
+
 import android.content.Context;
 import android.os.Bundle;
 import android.text.Editable;
@@ -115,6 +117,9 @@ public class HomeFragment extends Fragment {
 
         // Trong HomeFragment.java (ở hàm onViewCreated hoặc nơi ánh xạ view)
 
+        // Trong HomeFragment.java
+
+// 1. Nút "Nhà thuốc" -> Nút DUY NHẤT dùng để chuyển sang danh sách Nhà thuốc
         View btnNhaThuoc = view.findViewById(R.id.btnNhaThuoc);
         if (btnNhaThuoc != null) {
             btnNhaThuoc.setOnClickListener(v -> {
@@ -125,16 +130,26 @@ public class HomeFragment extends Fragment {
             });
         }
 
+// 2. Ô Tìm kiếm Trang chủ (edtSearch) -> Để người dùng gõ phím tìm kiếm Bệnh/Thuốc ngay tại Home
         EditText edtSearch = view.findViewById(R.id.edtSearch);
-
-// 2. Ô tìm kiếm nếu muốn mở Danh sách quầy thuốc luôn
         if (edtSearch != null) {
-            edtSearch.setFocusable(false);
-            edtSearch.setOnClickListener(v -> {
-                getParentFragmentManager().beginTransaction()
-                        .replace(R.id.fragment_container, new com.example.medicare.PharmacyListFragment())
-                        .addToBackStack(null)
-                        .commit();
+            // Đảm bảo ô nhập cho phép gõ bình thường
+            edtSearch.setFocusable(true);
+            edtSearch.setFocusableInTouchMode(true);
+
+            edtSearch.addTextChangedListener(new TextWatcher() {
+                @Override
+                public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+                }
+
+                @Override
+                public void onTextChanged(CharSequence s, int start, int before, int count) {
+                    filter(s.toString()); // Tìm kiếm bệnh/thuốc hiện ra rvSearchResults ngay trên Home
+                }
+
+                @Override
+                public void afterTextChanged(Editable s) {
+                }
             });
         }
     }

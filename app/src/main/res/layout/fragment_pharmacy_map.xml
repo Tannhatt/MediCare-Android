@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical">
+    android:background="@color/mdc_background">
 
     <!-- Header Toolbar -->
     <RelativeLayout
+        android:id="@+id/layoutHeaderMap"
         android:layout_width="match_parent"
         android:layout_height="56dp"
         android:background="@color/mdc_surface"
@@ -27,17 +28,33 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_centerInParent="true"
-            android:text="Vị Trí Bản Đồ"
+            android:text="Vị Trí Nhà Thuốc"
             android:textColor="@color/mdc_primary"
             android:textSize="17sp"
             android:textStyle="bold" />
     </RelativeLayout>
 
-    <!-- Bản đồ Google Maps chiếm trọn toàn bộ phần còn lại -->
+    <!-- Google Maps nhúng trực tiếp vào trong App -->
     <fragment
         android:id="@+id/fullMapFragment"
         android:name="com.google.android.gms.maps.SupportMapFragment"
         android:layout_width="match_parent"
-        android:layout_height="match_parent" />
+        android:layout_height="match_parent"
+        android:layout_below="@id/layoutHeaderMap" />
 
-</LinearLayout>
+    <!-- Nút Chỉ đường nổi ở góc dưới màn hình -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnDirections"
+        style="@style/MediCare.Button.Primary"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"
+        android:layout_marginBottom="24dp"
+        android:paddingHorizontal="24dp"
+        android:text="📍 Chỉ đường bằng Google Maps"
+        android:textSize="14sp"
+        app:cardElevation="6dp"
+        app:cornerRadius="24dp" />
+
+</RelativeLayout>
