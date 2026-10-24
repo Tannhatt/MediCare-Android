@@ -1,8 +1,7 @@
 package com.example.medicare;
 
-import static java.util.Locale.filter;
-
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -10,6 +9,8 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
+import android.widget.ImageView;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -40,31 +41,40 @@ public class HomeFragment extends Fragment {
 
     private RecyclerView rvSearchResults;
     private DiseaseSearchAdapter adapterSearch;
+    private TextView tvUserName;
 
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
-        View view = inflater.inflate(R.layout.fragment_home, container, false);
-
-        EditText edtSearch = view.findViewById(R.id.edtSearch);
-        if (edtSearch != null) {
-            edtSearch.addTextChangedListener(new TextWatcher() {
-                @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) { }
-                @Override public void onTextChanged(CharSequence s, int start, int before, int count) { filter(s.toString()); }
-                @Override public void afterTextChanged(Editable s) { }
-            });
-        }
-        return view;
+        return inflater.inflate(R.layout.fragment_home, container, false);
     }
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        // Khởi tạo Database
+        // 1. Ánh xạ & Hiển thị Tên người dùng từ SharedPreferences
+        tvUserName = view.findViewById(R.id.tvUserName);
+        if (tvUserName != null) {
+            SharedPreferences userPrefs = requireActivity().getSharedPreferences("MediCare_UserSession", Context.MODE_PRIVATE);
+            String username = userPrefs.getString("logged_in_username", "Bạn");
+            tvUserName.setText(username);
+        }
+
+        // 2. Bấm Avatar góc trên cùng chuyển đến Quản lý tài khoản
+        ImageView imgAccountProfile = view.findViewById(R.id.imgAccountProfile);
+        if (imgAccountProfile != null) {
+            imgAccountProfile.setOnClickListener(v -> {
+                getParentFragmentManager().beginTransaction()
+                        .replace(R.id.fragment_container, new AccountManageFragment())
+                        .addToBackStack(null)
+                        .commit();
+            });
+        }
+
+        // 3. Khởi tạo Database & RecyclerViews
         db = AppDatabase.getInstance(requireContext());
 
-        // Khởi tạo RecyclerView Lịch uống thuốc
         rvMedications = view.findViewById(R.id.rvMedications);
         if (rvMedications != null) {
             rvMedications.setLayoutManager(new LinearLayoutManager(requireContext()));
@@ -72,7 +82,6 @@ public class HomeFragment extends Fragment {
             rvMedications.setAdapter(adapter);
         }
 
-        // Khởi tạo RecyclerView Tìm kiếm Bệnh
         rvSearchResults = view.findViewById(R.id.rvSearchResults);
         if (rvSearchResults != null) {
             rvSearchResults.setLayoutManager(new LinearLayoutManager(requireContext()));
@@ -80,13 +89,13 @@ public class HomeFragment extends Fragment {
             rvSearchResults.setAdapter(adapterSearch);
         }
 
-        // Tải dữ liệu Lịch uống thuốc
         loadMedications();
 
-        // Xử lý 4 nút Tiện ích nhanh
+        // 4. Xử lý các nút tiện ích nhanh
         View btnDonThuoc = view.findViewById(R.id.btnDonThuoc);
         View btnHoSo = view.findViewById(R.id.btnHoSo);
         View btnKhanCap = view.findViewById(R.id.btnKhanCap);
+        View btnNhaThuoc = view.findViewById(R.id.btnNhaThuoc);
 
         if (btnKhanCap != null) {
             btnKhanCap.setOnClickListener(v -> {
@@ -115,41 +124,27 @@ public class HomeFragment extends Fragment {
             });
         }
 
-        // Trong HomeFragment.java (ở hàm onViewCreated hoặc nơi ánh xạ view)
-
-        // Trong HomeFragment.java
-
-// 1. Nút "Nhà thuốc" -> Nút DUY NHẤT dùng để chuyển sang danh sách Nhà thuốc
-        View btnNhaThuoc = view.findViewById(R.id.btnNhaThuoc);
+        // Nút "Nhà thuốc" chuyển đến Danh sách GPS auto-sort
         if (btnNhaThuoc != null) {
             btnNhaThuoc.setOnClickListener(v -> {
                 getParentFragmentManager().beginTransaction()
-                        .replace(R.id.fragment_container, new com.example.medicare.PharmacyListFragment())
+                        .replace(R.id.fragment_container, new PharmacyListFragment())
                         .addToBackStack(null)
                         .commit();
             });
         }
 
-// 2. Ô Tìm kiếm Trang chủ (edtSearch) -> Để người dùng gõ phím tìm kiếm Bệnh/Thuốc ngay tại Home
+        // 5. Ô Tìm kiếm Bệnh/Thuốc trực tiếp ngay tại Trang chủ
         EditText edtSearch = view.findViewById(R.id.edtSearch);
         if (edtSearch != null) {
-            // Đảm bảo ô nhập cho phép gõ bình thường
             edtSearch.setFocusable(true);
             edtSearch.setFocusableInTouchMode(true);
-
             edtSearch.addTextChangedListener(new TextWatcher() {
-                @Override
-                public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+                @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+                @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
+                    filter(s.toString());
                 }
-
-                @Override
-                public void onTextChanged(CharSequence s, int start, int before, int count) {
-                    filter(s.toString()); // Tìm kiếm bệnh/thuốc hiện ra rvSearchResults ngay trên Home
-                }
-
-                @Override
-                public void afterTextChanged(Editable s) {
-                }
+                @Override public void afterTextChanged(Editable s) {}
             });
         }
     }
@@ -179,7 +174,6 @@ public class HomeFragment extends Fragment {
 
     private void loadMedications() {
         Executors.newSingleThreadExecutor().execute(() -> {
-            // Kiểm tra an toàn xem Fragment còn gắn vào Context không
             if (!isAdded() || getContext() == null) return;
 
             MedicationDao dao = db.medicationDao();
@@ -195,7 +189,6 @@ public class HomeFragment extends Fragment {
             final List<Medication> finalList = currentList;
             Context appContext = requireContext().getApplicationContext();
 
-            // Đặt lịch AlarmManager
             for (Medication med : finalList) {
                 AlarmScheduler.scheduleNotification(appContext, med);
             }
@@ -210,7 +203,6 @@ public class HomeFragment extends Fragment {
         });
     }
 
-    // Cập nhật trạng thái "Đã uống" xuống Room Database
     public void updateMedicationStatus(Medication med) {
         Executors.newSingleThreadExecutor().execute(() -> {
             if (db != null) {

@@ -18,12 +18,12 @@
         android:gravity="center_horizontal"
         android:text="MediCare" />
 
-    <!-- Ô nhập Email -->
+    <!-- Ô nhập Email hoặc UserName -->
     <com.google.android.material.textfield.TextInputLayout
         style="@style/HealthApp.TextInput"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Email">
+        android:hint="Email hoặc Username">
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/edtEmail"
             android:layout_width="match_parent"
