@@ -40,19 +40,25 @@
                     android:textColor="#E0F2F1" />
 
                 <TextView
+                    android:id="@+id/tvUserName"
                     style="@style/Medicare.Text.Title"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Nguyễn Văn A"
+                    tools:text="Nguyễn Văn A"
                     android:textColor="@color/mdc_surface"
                     android:textSize="20sp" />
             </LinearLayout>
 
             <ImageView
+                android:id="@+id/imgAccountProfile"
                 android:layout_width="48dp"
                 android:layout_height="48dp"
-                android:contentDescription="User Avatar"
-                android:src="@android:drawable/ic_menu_myplaces"
+                android:contentDescription="Quản lý tài khoản"
+                app:srcCompat="@drawable/baseline_account_circle_24"
+                android:padding="8dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="?attr/selectableItemBackgroundBorderless"
                 app:tint="@color/mdc_surface" />
         </LinearLayout>
 

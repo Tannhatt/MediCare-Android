@@ -4,6 +4,14 @@
     <!-- BASE STYLE CHO HEALTHAPP (SỬA TRIỆU TRỨNG THIẾU STYLE/HEALTHAPP) -->
     <style name="HealthApp" />
 
+    <!-- Tách riêng Style cho Badge trạng thái thay vì đè style Caption gốc -->
+    <style name="MediCare.Text.Caption.Status">
+        <item name="android:textSize">@dimen/text_size_caption</item>
+        <item name="android:textColor">@color/Good</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:padding">@dimen/spacing_tiny</item>
+    </style>
+
     <!-- 1. STYLES DÀNH CHO MÀN HÌNH LOGIN (HealthApp) -->
     <style name="HealthApp.TitleText" parent="TextAppearance.MaterialComponents.Headline3">
         <item name="android:textSize">32sp</item>

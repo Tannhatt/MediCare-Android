@@ -23,6 +23,7 @@
 
         <!-- Ô nhập Email -->
         <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/layoutRegisterEmail"
             style="@style/HealthApp.TextInput"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -35,9 +36,25 @@
                 android:inputType="textEmailAddress"
                 android:textColor="@color/primaryTextColor" />
         </com.google.android.material.textfield.TextInputLayout>
+        <!-- Ô nhập Username -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/layoutRegisterUsername"
+            style="@style/HealthApp.TextInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Tên đăng nhập (Username)">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/edtRegisterUsername"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="text"
+                android:textColor="@color/primaryTextColor" />
+        </com.google.android.material.textfield.TextInputLayout>
 
         <!-- Ô nhập Mật khẩu -->
         <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/layoutRegisterPassword"
             style="@style/HealthApp.TextInput"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -55,11 +72,13 @@
 
         <!-- Ô nhập lại Mật khẩu -->
         <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/layoutRegisterConfirmPassword"
             style="@style/HealthApp.TextInput"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="Xác nhận mật khẩu"
             app:endIconMode="password_toggle"
+            app:errorIconDrawable="@null"
             app:endIconTint="@color/primaryColor">
 
             <com.google.android.material.textfield.TextInputEditText

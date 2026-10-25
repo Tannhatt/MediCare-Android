@@ -110,8 +110,8 @@ public class MedicalProfileOverviewFragment extends Fragment {
         }
 
         try {
-            double heightCm = Double.parseDouble(heightStr);
-            double weightKg = Double.parseDouble(weightStr);
+            double heightCm = Double.parseDouble(heightStr.replace(",", "."));
+            double weightKg = Double.parseDouble(weightStr.replace(",", "."));
 
             if (heightCm <= 0 || weightKg <= 0) return;
 

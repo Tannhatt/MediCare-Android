@@ -2,6 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
     <!-- Quyền gửi thông báo và đặt báo thức chính xác -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
@@ -21,6 +23,10 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.MediCare">
 
+        <!-- Khai báo Google Maps API Key (Thay API Key của bro vào đây nếu có) -->
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="YOUR_GOOGLE_MAPS_API_KEY" />
 
         <!-- Màn hình Chính (MainActivity) -->
         <activity
@@ -44,6 +50,9 @@
         <!--khai báo màn hình đăng kí -->
         <activity
             android:name=".RegisterActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ForgotPasswordActivity"
             android:exported="false" />
     </application>
 
