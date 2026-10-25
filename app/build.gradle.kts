@@ -41,4 +41,10 @@ dependencies {
     androidTestImplementation(libs.ext.junit)
     implementation("androidx.room:room-runtime:2.6.1")
     annotationProcessor("androidx.room:room-compiler:2.6.1")
+<<<<<<< Updated upstream
+=======
+    implementation("com.google.android.gms:play-services-maps:18.2.0")
+    implementation("com.google.android.gms:play-services-location:21.1.0")
+    implementation("com.github.PhilJay:MPAndroidChart:v3.1.0")
+>>>>>>> Stashed changes
 }

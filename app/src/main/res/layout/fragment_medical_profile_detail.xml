@@ -68,6 +68,13 @@
                     style="@style/MediCare.Text.Section"
                     android:text="@string/label_blood_sugar" />
 
+                <!-- Biểu đồ Đường huyết -->
+                <com.github.mikephil.charting.charts.LineChart
+                    android:id="@+id/chartBloodSugar"
+                    android:layout_width="match_parent"
+                    android:layout_height="180dp"
+                    android:layout_marginTop="@dimen/spacing_small" />
+
                 <com.google.android.material.textfield.TextInputLayout
                     style="@style/MediCare.EditText"
                     android:layout_width="match_parent"
@@ -83,6 +90,17 @@
                         android:inputType="numberDecimal" />
                 </com.google.android.material.textfield.TextInputLayout>
 
+                <com.google.android.material.slider.Slider
+                    android:id="@+id/sliderBloodSugar"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:valueFrom="40.0"
+                    android:valueTo="300.0"
+                    android:stepSize="1.0"
+                    app:thumbColor="@color/mdc_primary"
+                    app:trackColorActive="@color/mdc_primary"
+                    app:trackColorInactive="@color/mdc_primary_light" />
+
                 <com.google.android.material.textfield.TextInputLayout
                     style="@style/MediCare.EditText"
                     android:layout_width="match_parent"
@@ -97,6 +115,17 @@
                         android:importantForAutofill="no"
                         android:inputType="numberDecimal" />
                 </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.slider.Slider
+                    android:id="@+id/sliderHba1c"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:valueFrom="4.0"
+                    android:valueTo="15.0"
+                    android:stepSize="0.1"
+                    app:thumbColor="@color/mdc_primary"
+                    app:trackColorActive="@color/mdc_primary"
+                    app:trackColorInactive="@color/mdc_primary_light" />
 
                 <!-- Đánh giá trực quan -->
                 <TextView
@@ -123,6 +152,12 @@
                     style="@style/MediCare.Text.Section"
                     android:text="@string/label_blood_pressure" />
 
+                <!-- Biểu đồ Huyết áp -->
+                <com.github.mikephil.charting.charts.LineChart
+                    android:id="@+id/chartBloodPressure"
+                    android:layout_width="match_parent"
+                    android:layout_height="180dp"
+                    android:layout_marginTop="@dimen/spacing_small" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -164,6 +199,17 @@
                     </com.google.android.material.textfield.TextInputLayout>
                 </LinearLayout>
 
+                <com.google.android.material.slider.Slider
+                    android:id="@+id/sliderSystolic"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:valueFrom="60.0"
+                    android:valueTo="200.0"
+                    android:stepSize="1.0"
+                    app:thumbColor="@color/mdc_primary"
+                    app:trackColorActive="@color/mdc_primary"
+                    app:trackColorInactive="@color/mdc_primary_light" />
+
                 <TextView
                     android:id="@+id/tvEvalBloodPressure"
                     style="@style/MediCare.Text.Caption"
@@ -188,6 +234,12 @@
                     style="@style/MediCare.Text.Section"
                     android:text="@string/label_cholesterol_ldl" />
 
+                <!-- Biểu đồ Mỡ máu -->
+                <com.github.mikephil.charting.charts.LineChart
+                    android:id="@+id/chartLdl"
+                    android:layout_width="match_parent"
+                    android:layout_height="180dp"
+                    android:layout_marginTop="@dimen/spacing_small" />
 
                 <com.google.android.material.textfield.TextInputLayout
                     style="@style/MediCare.EditText"
@@ -203,6 +255,17 @@
                         android:importantForAutofill="no"
                         android:inputType="numberDecimal" />
                 </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.slider.Slider
+                    android:id="@+id/sliderLdl"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:valueFrom="30.0"
+                    android:valueTo="250.0"
+                    android:stepSize="1.0"
+                    app:thumbColor="@color/mdc_primary"
+                    app:trackColorActive="@color/mdc_primary"
+                    app:trackColorInactive="@color/mdc_primary_light" />
 
                 <TextView
                     android:id="@+id/tvEvalLdl"
@@ -228,6 +291,12 @@
                     style="@style/MediCare.Text.Section"
                     android:text="@string/label_alt" />
 
+                <!-- Biểu đồ Men gan -->
+                <com.github.mikephil.charting.charts.LineChart
+                    android:id="@+id/chartAlt"
+                    android:layout_width="match_parent"
+                    android:layout_height="180dp"
+                    android:layout_marginTop="@dimen/spacing_small" />
 
                 <com.google.android.material.textfield.TextInputLayout
                     style="@style/MediCare.EditText"
@@ -243,6 +312,17 @@
                         android:importantForAutofill="no"
                         android:inputType="numberDecimal" />
                 </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.slider.Slider
+                    android:id="@+id/sliderAlt"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:valueFrom="5.0"
+                    android:valueTo="150.0"
+                    android:stepSize="1.0"
+                    app:thumbColor="@color/mdc_primary"
+                    app:trackColorActive="@color/mdc_primary"
+                    app:trackColorInactive="@color/mdc_primary_light" />
 
                 <TextView
                     android:id="@+id/tvEvalAlt"
@@ -268,6 +348,13 @@
                     style="@style/MediCare.Text.Section"
                     android:text="@string/label_egfr" />
 
+                <!-- Biểu đồ Thận -->
+                <com.github.mikephil.charting.charts.LineChart
+                    android:id="@+id/chartEgfr"
+                    android:layout_width="match_parent"
+                    android:layout_height="180dp"
+                    android:layout_marginTop="@dimen/spacing_small" />
+
                 <com.google.android.material.textfield.TextInputLayout
                     style="@style/MediCare.EditText"
                     android:layout_width="match_parent"
@@ -282,6 +369,17 @@
                         android:importantForAutofill="no"
                         android:inputType="numberDecimal" />
                 </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.slider.Slider
+                    android:id="@+id/sliderEgfr"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:valueFrom="15.0"
+                    android:valueTo="140.0"
+                    android:stepSize="1.0"
+                    app:thumbColor="@color/mdc_primary"
+                    app:trackColorActive="@color/mdc_primary"
+                    app:trackColorInactive="@color/mdc_primary_light" />
 
                 <TextView
                     android:id="@+id/tvEvalEgfr"
@@ -308,6 +406,13 @@
                     android:text="@string/label_uric_acid"
                     android:textColor="@color/mdc_text_title" />
 
+                <!-- Biểu đồ Gút -->
+                <com.github.mikephil.charting.charts.LineChart
+                    android:id="@+id/chartUric"
+                    android:layout_width="match_parent"
+                    android:layout_height="180dp"
+                    android:layout_marginTop="@dimen/spacing_small" />
+
                 <Spinner
                     android:id="@+id/spnGenderUric"
                     android:layout_width="match_parent"
@@ -328,6 +433,17 @@
                         android:importantForAutofill="no"
                         android:inputType="numberDecimal" />
                 </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.slider.Slider
+                    android:id="@+id/sliderUric"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:valueFrom="100.0"
+                    android:valueTo="700.0"
+                    android:stepSize="5.0"
+                    app:thumbColor="@color/mdc_primary"
+                    app:trackColorActive="@color/mdc_primary"
+                    app:trackColorInactive="@color/mdc_primary_light" />
 
                 <TextView
                     android:id="@+id/tvEvalUric"

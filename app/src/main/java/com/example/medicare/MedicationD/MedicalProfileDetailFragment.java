@@ -2,12 +2,14 @@ package com.example.medicare.MedicationD;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.EditText;
 import android.widget.Spinner;
@@ -20,14 +22,29 @@ import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 
 import com.example.medicare.R;
+import com.github.mikephil.charting.charts.LineChart;
+import com.github.mikephil.charting.components.XAxis;
+import com.github.mikephil.charting.data.Entry;
+import com.github.mikephil.charting.data.LineData;
+import com.github.mikephil.charting.data.LineDataSet;
+import com.github.mikephil.charting.formatter.IndexAxisValueFormatter;
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.slider.Slider;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
 
 public class MedicalProfileDetailFragment extends Fragment {
 
     private Spinner spnTimeRange, spnGenderUric;
+    private LineChart chartBloodSugar, chartBloodPressure, chartLdl, chartAlt, chartEgfr, chartUric;
     private EditText edtBloodSugar, edtHba1c, edtSystolic, edtDiastolic, edtLdl, edtAlt, edtEgfr, edtUric;
+    private Slider sliderBloodSugar, sliderHba1c, sliderSystolic, sliderLdl, sliderAlt, sliderEgfr, sliderUric;
     private TextView tvEvalBloodSugar, tvEvalBloodPressure, tvEvalLdl, tvEvalAlt, tvEvalEgfr, tvEvalUric;
     private MaterialButton btnSaveDetail;
+
+    private boolean isProgrammaticChange = false;
 
     @Nullable
     @Override
@@ -41,7 +58,8 @@ public class MedicalProfileDetailFragment extends Fragment {
 
         initViews(view);
         setupSpinners();
-        setupTextWatchers();
+        configureAllCharts();
+        setupSlidersAndTextWatchers();
         loadSavedData();
 
         btnSaveDetail.setOnClickListener(v -> saveData());
@@ -51,6 +69,13 @@ public class MedicalProfileDetailFragment extends Fragment {
         spnTimeRange = view.findViewById(R.id.spnTimeRange);
         spnGenderUric = view.findViewById(R.id.spnGenderUric);
 
+        chartBloodSugar = view.findViewById(R.id.chartBloodSugar);
+        chartBloodPressure = view.findViewById(R.id.chartBloodPressure);
+        chartLdl = view.findViewById(R.id.chartLdl);
+        chartAlt = view.findViewById(R.id.chartAlt);
+        chartEgfr = view.findViewById(R.id.chartEgfr);
+        chartUric = view.findViewById(R.id.chartUric);
+
         edtBloodSugar = view.findViewById(R.id.edtDetailBloodSugar);
         edtHba1c = view.findViewById(R.id.edtDetailHba1c);
         edtSystolic = view.findViewById(R.id.edtDetailSystolic);
@@ -59,6 +84,14 @@ public class MedicalProfileDetailFragment extends Fragment {
         edtAlt = view.findViewById(R.id.edtDetailAlt);
         edtEgfr = view.findViewById(R.id.edtDetailEgfr);
         edtUric = view.findViewById(R.id.edtDetailUric);
+
+        sliderBloodSugar = view.findViewById(R.id.sliderBloodSugar);
+        sliderHba1c = view.findViewById(R.id.sliderHba1c);
+        sliderSystolic = view.findViewById(R.id.sliderSystolic);
+        sliderLdl = view.findViewById(R.id.sliderLdl);
+        sliderAlt = view.findViewById(R.id.sliderAlt);
+        sliderEgfr = view.findViewById(R.id.sliderEgfr);
+        sliderUric = view.findViewById(R.id.sliderUric);
 
         tvEvalBloodSugar = view.findViewById(R.id.tvEvalBloodSugar);
         tvEvalBloodPressure = view.findViewById(R.id.tvEvalBloodPressure);
@@ -76,27 +109,380 @@ public class MedicalProfileDetailFragment extends Fragment {
                 android.R.layout.simple_spinner_dropdown_item, ranges);
         spnTimeRange.setAdapter(rangeAdapter);
 
+        spnTimeRange.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                updateAllChartsData();
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) {}
+        });
+
         String[] genders = {"Nam (Giới hạn: 420 µmol/L)", "Nữ (Giới hạn: 360 µmol/L)"};
         ArrayAdapter<String> genderAdapter = new ArrayAdapter<>(requireContext(),
                 android.R.layout.simple_spinner_dropdown_item, genders);
         spnGenderUric.setAdapter(genderAdapter);
+
+        spnGenderUric.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                evaluateAll();
+                updateAllChartsData();
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) {}
+        });
     }
 
-    private void setupTextWatchers() {
-        TextWatcher genericWatcher = new TextWatcher() {
-            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
-            @Override public void onTextChanged(CharSequence s, int start, int before, int count) { evaluateAll(); }
-            @Override public void afterTextChanged(Editable s) {}
-        };
+    private void configureChart(LineChart chart) {
+        if (chart == null) return;
+        chart.getDescription().setEnabled(false);
+        chart.setTouchEnabled(true);
+        chart.setDragEnabled(true);
+        chart.setScaleEnabled(false);
+        chart.setPinchZoom(false);
+        chart.setDrawGridBackground(false);
 
-        edtBloodSugar.addTextChangedListener(genericWatcher);
-        edtHba1c.addTextChangedListener(genericWatcher);
-        edtSystolic.addTextChangedListener(genericWatcher);
-        edtDiastolic.addTextChangedListener(genericWatcher);
-        edtLdl.addTextChangedListener(genericWatcher);
-        edtAlt.addTextChangedListener(genericWatcher);
-        edtEgfr.addTextChangedListener(genericWatcher);
-        edtUric.addTextChangedListener(genericWatcher);
+        XAxis xAxis = chart.getXAxis();
+        xAxis.setPosition(XAxis.XAxisPosition.BOTTOM);
+        xAxis.setDrawGridLines(false);
+        xAxis.setGranularity(1f);
+        xAxis.setTextColor(Color.GRAY);
+
+        chart.getAxisRight().setEnabled(false);
+        chart.getAxisLeft().setTextColor(Color.GRAY);
+        chart.getAxisLeft().setDrawGridLines(true);
+        chart.getAxisLeft().setGridColor(Color.LTGRAY);
+    }
+
+    private void configureAllCharts() {
+        configureChart(chartBloodSugar);
+        configureChart(chartBloodPressure);
+        configureChart(chartLdl);
+        configureChart(chartAlt);
+        configureChart(chartEgfr);
+        configureChart(chartUric);
+    }
+
+    private void setupSlidersAndTextWatchers() {
+        // Slider 1: Blood Sugar
+        sliderBloodSugar.addOnChangeListener((slider, value, fromUser) -> {
+            if (fromUser) {
+                isProgrammaticChange = true;
+                edtBloodSugar.setText(String.valueOf((int) value));
+                isProgrammaticChange = false;
+                evaluateAll();
+                updateAllChartsData();
+            }
+        });
+
+        edtBloodSugar.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
+                if (!isProgrammaticChange) {
+                    try {
+                        float val = Float.parseFloat(s.toString());
+                        if (val >= sliderBloodSugar.getValueFrom() && val <= sliderBloodSugar.getValueTo()) {
+                            sliderBloodSugar.setValue(val);
+                        }
+                    } catch (NumberFormatException ignored) {}
+                    evaluateAll();
+                    updateAllChartsData();
+                }
+            }
+            @Override public void afterTextChanged(Editable s) {}
+        });
+
+        // Slider 2: HbA1c
+        sliderHba1c.addOnChangeListener((slider, value, fromUser) -> {
+            if (fromUser) {
+                isProgrammaticChange = true;
+                edtHba1c.setText(String.format(Locale.US, "%.1f", value));
+                isProgrammaticChange = false;
+                evaluateAll();
+            }
+        });
+
+        edtHba1c.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
+                if (!isProgrammaticChange) {
+                    try {
+                        float val = Float.parseFloat(s.toString());
+                        if (val >= sliderHba1c.getValueFrom() && val <= sliderHba1c.getValueTo()) {
+                            sliderHba1c.setValue(val);
+                        }
+                    } catch (NumberFormatException ignored) {}
+                    evaluateAll();
+                }
+            }
+            @Override public void afterTextChanged(Editable s) {}
+        });
+
+        // Slider 3: Systolic (Blood Pressure)
+        sliderSystolic.addOnChangeListener((slider, value, fromUser) -> {
+            if (fromUser) {
+                isProgrammaticChange = true;
+                edtSystolic.setText(String.valueOf((int) value));
+                isProgrammaticChange = false;
+                evaluateAll();
+                updateAllChartsData();
+            }
+        });
+
+        edtSystolic.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
+                if (!isProgrammaticChange) {
+                    try {
+                        float val = Float.parseFloat(s.toString());
+                        if (val >= sliderSystolic.getValueFrom() && val <= sliderSystolic.getValueTo()) {
+                            sliderSystolic.setValue(val);
+                        }
+                    } catch (NumberFormatException ignored) {}
+                    evaluateAll();
+                    updateAllChartsData();
+                }
+            }
+            @Override public void afterTextChanged(Editable s) {}
+        });
+
+        edtDiastolic.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
+                evaluateAll();
+                updateAllChartsData();
+            }
+            @Override public void afterTextChanged(Editable s) {}
+        });
+
+        // Slider 4: LDL
+        sliderLdl.addOnChangeListener((slider, value, fromUser) -> {
+            if (fromUser) {
+                isProgrammaticChange = true;
+                edtLdl.setText(String.valueOf((int) value));
+                isProgrammaticChange = false;
+                evaluateAll();
+                updateAllChartsData();
+            }
+        });
+
+        edtLdl.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
+                if (!isProgrammaticChange) {
+                    try {
+                        float val = Float.parseFloat(s.toString());
+                        if (val >= sliderLdl.getValueFrom() && val <= sliderLdl.getValueTo()) {
+                            sliderLdl.setValue(val);
+                        }
+                    } catch (NumberFormatException ignored) {}
+                    evaluateAll();
+                    updateAllChartsData();
+                }
+            }
+            @Override public void afterTextChanged(Editable s) {}
+        });
+
+        // Slider 5: ALT
+        sliderAlt.addOnChangeListener((slider, value, fromUser) -> {
+            if (fromUser) {
+                isProgrammaticChange = true;
+                edtAlt.setText(String.valueOf((int) value));
+                isProgrammaticChange = false;
+                evaluateAll();
+                updateAllChartsData();
+            }
+        });
+
+        edtAlt.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
+                if (!isProgrammaticChange) {
+                    try {
+                        float val = Float.parseFloat(s.toString());
+                        if (val >= sliderAlt.getValueFrom() && val <= sliderAlt.getValueTo()) {
+                            sliderAlt.setValue(val);
+                        }
+                    } catch (NumberFormatException ignored) {}
+                    evaluateAll();
+                    updateAllChartsData();
+                }
+            }
+            @Override public void afterTextChanged(Editable s) {}
+        });
+
+        // Slider 6: eGFR
+        sliderEgfr.addOnChangeListener((slider, value, fromUser) -> {
+            if (fromUser) {
+                isProgrammaticChange = true;
+                edtEgfr.setText(String.valueOf((int) value));
+                isProgrammaticChange = false;
+                evaluateAll();
+                updateAllChartsData();
+            }
+        });
+
+        edtEgfr.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
+                if (!isProgrammaticChange) {
+                    try {
+                        float val = Float.parseFloat(s.toString());
+                        if (val >= sliderEgfr.getValueFrom() && val <= sliderEgfr.getValueTo()) {
+                            sliderEgfr.setValue(val);
+                        }
+                    } catch (NumberFormatException ignored) {}
+                    evaluateAll();
+                    updateAllChartsData();
+                }
+            }
+            @Override public void afterTextChanged(Editable s) {}
+        });
+
+        // Slider 7: Uric Acid
+        sliderUric.addOnChangeListener((slider, value, fromUser) -> {
+            if (fromUser) {
+                isProgrammaticChange = true;
+                edtUric.setText(String.valueOf((int) value));
+                isProgrammaticChange = false;
+                evaluateAll();
+                updateAllChartsData();
+            }
+        });
+
+        edtUric.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
+                if (!isProgrammaticChange) {
+                    try {
+                        float val = Float.parseFloat(s.toString());
+                        if (val >= sliderUric.getValueFrom() && val <= sliderUric.getValueTo()) {
+                            sliderUric.setValue(val);
+                        }
+                    } catch (NumberFormatException ignored) {}
+                    evaluateAll();
+                    updateAllChartsData();
+                }
+            }
+            @Override public void afterTextChanged(Editable s) {}
+        });
+    }
+
+    private String[] getXAxisLabels() {
+        int pos = spnTimeRange.getSelectedItemPosition();
+        switch (pos) {
+            case 0: // Hàng ngày
+                return new String[]{"Sáng", "Trưa", "Chiều", "Tối", "Hôm nay"};
+            case 1: // Hàng tuần
+                return new String[]{"T2", "T3", "T4", "T5", "T6", "T7", "CN"};
+            case 2: // Hàng tháng
+                return new String[]{"Tuần 1", "Tuần 2", "Tuần 3", "Tuần 4"};
+            case 3: // 1-3 Tháng
+                return new String[]{"Tháng 1", "Tháng 2", "Tháng 3"};
+            case 4: // 3-6 Tháng
+            default:
+                return new String[]{"Tháng 1", "Tháng 2", "Tháng 3", "Tháng 4", "Tháng 5", "Tháng 6"};
+        }
+    }
+
+    private void updateSingleChart(LineChart chart, String label, float currentVal, float baseMultiplier, int primaryColor) {
+        if (chart == null) return;
+
+        String[] xLabels = getXAxisLabels();
+        chart.getXAxis().setValueFormatter(new IndexAxisValueFormatter(xLabels));
+
+        List<Entry> entries = new ArrayList<>();
+        int count = xLabels.length;
+
+        for (int i = 0; i < count - 1; i++) {
+            float factor = (float) (0.9 + Math.sin(i * 1.2) * 0.15);
+            entries.add(new Entry(i, Math.max(10, currentVal * factor)));
+        }
+        entries.add(new Entry(count - 1, currentVal));
+
+        LineDataSet dataSet = new LineDataSet(entries, label);
+        dataSet.setColor(primaryColor);
+        dataSet.setCircleColor(primaryColor);
+        dataSet.setLineWidth(2.5f);
+        dataSet.setCircleRadius(4f);
+        dataSet.setMode(LineDataSet.Mode.CUBIC_BEZIER);
+        dataSet.setValueTextSize(9f);
+        dataSet.setValueTextColor(Color.DKGRAY);
+
+        LineData lineData = new LineData(dataSet);
+        chart.setData(lineData);
+        chart.invalidate();
+    }
+
+    private void updateBloodPressureChart(float sysVal, float diaVal) {
+        if (chartBloodPressure == null) return;
+
+        String[] xLabels = getXAxisLabels();
+        chartBloodPressure.getXAxis().setValueFormatter(new IndexAxisValueFormatter(xLabels));
+
+        List<Entry> sysEntries = new ArrayList<>();
+        List<Entry> diaEntries = new ArrayList<>();
+        int count = xLabels.length;
+
+        for (int i = 0; i < count - 1; i++) {
+            float factor = (float) (0.92 + Math.cos(i) * 0.1);
+            sysEntries.add(new Entry(i, Math.max(60, sysVal * factor)));
+            diaEntries.add(new Entry(i, Math.max(40, diaVal * factor)));
+        }
+        sysEntries.add(new Entry(count - 1, sysVal));
+        diaEntries.add(new Entry(count - 1, diaVal));
+
+        LineDataSet sysSet = new LineDataSet(sysEntries, "Tâm thu (mmHg)");
+        sysSet.setColor(ContextCompat.getColor(requireContext(), R.color.mdc_error));
+        sysSet.setCircleColor(ContextCompat.getColor(requireContext(), R.color.mdc_error));
+        sysSet.setLineWidth(2f);
+        sysSet.setMode(LineDataSet.Mode.CUBIC_BEZIER);
+
+        LineDataSet diaSet = new LineDataSet(diaEntries, "Tâm trương (mmHg)");
+        diaSet.setColor(ContextCompat.getColor(requireContext(), R.color.mdc_primary));
+        diaSet.setCircleColor(ContextCompat.getColor(requireContext(), R.color.mdc_primary));
+        diaSet.setLineWidth(2f);
+        diaSet.setMode(LineDataSet.Mode.CUBIC_BEZIER);
+
+        LineData lineData = new LineData(sysSet, diaSet);
+        chartBloodPressure.setData(lineData);
+        chartBloodPressure.invalidate();
+    }
+
+    private void updateAllChartsData() {
+        if (!isAdded()) return;
+
+        int primaryColor = ContextCompat.getColor(requireContext(), R.color.mdc_primary);
+
+        float sugarVal = parseInput(edtBloodSugar, 90f);
+        updateSingleChart(chartBloodSugar, "Đường huyết (mg/dL)", sugarVal, 1.0f, primaryColor);
+
+        float sysVal = parseInput(edtSystolic, 120f);
+        float diaVal = parseInput(edtDiastolic, 80f);
+        updateBloodPressureChart(sysVal, diaVal);
+
+        float ldlVal = parseInput(edtLdl, 95f);
+        updateSingleChart(chartLdl, "LDL-Cholesterol (mg/dL)", ldlVal, 1.0f, primaryColor);
+
+        float altVal = parseInput(edtAlt, 28f);
+        updateSingleChart(chartAlt, "ALT (U/L)", altVal, 1.0f, primaryColor);
+
+        float egfrVal = parseInput(edtEgfr, 95f);
+        updateSingleChart(chartEgfr, "eGFR (mL/min)", egfrVal, 1.0f, primaryColor);
+
+        float uricVal = parseInput(edtUric, 350f);
+        updateSingleChart(chartUric, "Acid Uric (µmol/L)", uricVal, 1.0f, primaryColor);
+    }
+
+    private float parseInput(EditText edt, float defaultVal) {
+        try {
+            return Float.parseFloat(edt.getText().toString());
+        } catch (Exception e) {
+            return defaultVal;
+        }
     }
 
     private void evaluateAll() {
@@ -225,6 +611,7 @@ public class MedicalProfileDetailFragment extends Fragment {
         edtUric.setText(prefs.getString("uric_acid", "350"));
 
         evaluateAll();
+        updateAllChartsData();
     }
 
     private void saveData() {
