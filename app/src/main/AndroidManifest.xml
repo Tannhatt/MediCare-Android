@@ -11,6 +11,8 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" tools:ignore="SelectedPhotoAccess" />
+    <!-- Quyền đọc Cảm biến Bước chân cho Android 10+ -->
+    <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
 
 
     <application

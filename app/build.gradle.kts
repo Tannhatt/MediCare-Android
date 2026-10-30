@@ -52,4 +52,8 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation(libs.espresso.core)
+
+    // Thư viện kết nối Wear OS với Phone
+    implementation("com.google.android.gms:play-services-wearable:18.1.0")
+
 }

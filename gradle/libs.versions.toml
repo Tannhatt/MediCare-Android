@@ -10,6 +10,7 @@ constraintlayout = "2.1.4"
 playServicesMaps = "18.2.0"
 playServicesLocation = "21.0.1"
 mpandroidchart = "v3.1.0"
+playServicesWearable = "20.0.1"
 
 [libraries]
 appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
@@ -22,6 +23,7 @@ mpandroidchart = { group = "com.github.PhilJay", name = "MPAndroidChart", versio
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 ext-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
 espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espressoCore" }
+play-services-wearable = { group = "com.google.android.gms", name = "play-services-wearable", version.ref = "playServicesWearable" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

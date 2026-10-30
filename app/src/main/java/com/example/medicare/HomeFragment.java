@@ -115,20 +115,21 @@ public class HomeFragment extends Fragment {
             });
         }
 
+        // 1. Nút "Đơn thuốc / Mua thuốc" -> Chuyển sang Nhà thuốc Trực tuyến (E-Pharmacy)
         if (btnDonThuoc != null) {
             btnDonThuoc.setOnClickListener(v -> {
                 getParentFragmentManager().beginTransaction()
-                        .replace(R.id.fragment_container, new PrescriptionFragment())
+                        .replace(R.id.fragment_container, new EPharmacyFragment())
                         .addToBackStack(null)
                         .commit();
             });
         }
 
-        // Nút "Nhà thuốc" chuyển đến Danh sách GPS auto-sort
-        if (btnNhaThuoc != null) {
-            btnNhaThuoc.setOnClickListener(v -> {
+        // 2. Nút "Hồ sơ / Đặt lịch bác sĩ" -> Mở màn hình Đặt lịch Bác sĩ
+        if (btnHoSo != null) {
+            btnHoSo.setOnClickListener(v -> {
                 getParentFragmentManager().beginTransaction()
-                        .replace(R.id.fragment_container, new PharmacyListFragment())
+                        .replace(R.id.fragment_container, new DoctorBookingFragment())
                         .addToBackStack(null)
                         .commit();
             });
@@ -147,6 +148,19 @@ public class HomeFragment extends Fragment {
                 @Override public void afterTextChanged(Editable s) {}
             });
         }
+
+        // event run
+        View cardStepCounter = view.findViewById(R.id.cardStepCounter);
+        if (cardStepCounter != null) {
+            cardStepCounter.setOnClickListener(v -> {
+                getParentFragmentManager().beginTransaction()
+                        .replace(R.id.fragment_container, new StepCounterFragment())
+                        .addToBackStack(null)
+                        .commit();
+            });
+        }
+
+
     }
 
     private void filter(String text) {
