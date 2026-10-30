@@ -32,12 +32,18 @@ public class PharmacyAdapter extends RecyclerView.Adapter<PharmacyAdapter.ViewHo
     @Override
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         Pharmacy p = list.get(position);
+
         holder.tvName.setText("🏥 " + p.getName());
         holder.tvAddressDistance.setText("📍 " + p.getAddress() + "\n• " + p.getFormattedDistance());
         holder.tvDoctorOrStock.setText("👨‍⚕️ " + p.getDoctorOrStock());
         holder.tvPhone.setText("📞 Hotline: " + p.getPhone());
 
-        holder.itemView.setOnClickListener(v -> listener.onClick(p));
+        // FIX LỖI CLICK: Đảm bảo toàn bộ thẻ Card bấm được
+        holder.itemView.setOnClickListener(v -> {
+            if (listener != null) {
+                listener.onClick(p);
+            }
+        });
     }
 
     @Override

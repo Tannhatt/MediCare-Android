@@ -16,14 +16,31 @@ import java.util.List;
 public class MedicationAdapter extends RecyclerView.Adapter<MedicationAdapter.MedicationViewHolder> {
 
     private List<Medication> medicationList = new ArrayList<>();
+    private OnMedicationCheckedChangeListener onCheckedChangeListener;
+
+    public interface OnMedicationCheckedChangeListener {
+        void onCheckChanged(Medication medication, boolean isChecked, int position);
+    }
 
     public MedicationAdapter() {
         super();
     }
 
+    public void setOnCheckedChangeListener(OnMedicationCheckedChangeListener listener) {
+        this.onCheckedChangeListener = listener;
+    }
+
     public void setMedications(List<Medication> medications) {
         this.medicationList = medications;
         notifyDataSetChanged();
+    }
+
+    public void removeItem(int position) {
+        if (position >= 0 && position < medicationList.size()) {
+            medicationList.remove(position);
+            notifyItemRemoved(position);
+            notifyItemRangeChanged(position, medicationList.size());
+        }
     }
 
     @NonNull
@@ -42,12 +59,14 @@ public class MedicationAdapter extends RecyclerView.Adapter<MedicationAdapter.Me
         holder.tvDosage.setText("💊 " + currentMed.dosage);
         holder.tvTime.setText(currentMed.time);
 
-        // FIX LỖI TRÁO CHECKBOX KHI CUỘN RECYCLERVIEW
         holder.cbTaken.setOnCheckedChangeListener(null);
         holder.cbTaken.setChecked(currentMed.isTaken);
 
         holder.cbTaken.setOnCheckedChangeListener((buttonView, isChecked) -> {
             currentMed.isTaken = isChecked;
+            if (onCheckedChangeListener != null) {
+                onCheckedChangeListener.onCheckChanged(currentMed, isChecked, holder.getAdapterPosition());
+            }
         });
     }
 
@@ -57,9 +76,7 @@ public class MedicationAdapter extends RecyclerView.Adapter<MedicationAdapter.Me
     }
 
     class MedicationViewHolder extends RecyclerView.ViewHolder {
-        private TextView tvName;
-        private TextView tvDosage;
-        private TextView tvTime;
+        private TextView tvName, tvDosage, tvTime;
         private CheckBox cbTaken;
 
         public MedicationViewHolder(View itemView) {
@@ -69,10 +86,5 @@ public class MedicationAdapter extends RecyclerView.Adapter<MedicationAdapter.Me
             tvTime = itemView.findViewById(R.id.tvTime);
             cbTaken = itemView.findViewById(R.id.cbTaken);
         }
-    }
-
-    public void filterList(List<Medication> filteredList) {
-        this.medicationList = filteredList;
-        notifyDataSetChanged();
     }
 }

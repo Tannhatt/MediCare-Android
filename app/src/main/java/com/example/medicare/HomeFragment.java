@@ -18,11 +18,6 @@ import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.concurrent.Executors;
-
-import com.example.medicare.Alarm.AlarmScheduler;
 import com.example.medicare.Disease.Disease;
 import com.example.medicare.Disease.DiseaseDetailFragment;
 import com.example.medicare.Disease.DiseaseRepository;
@@ -32,11 +27,14 @@ import com.example.medicare.MedicationD.Medication;
 import com.example.medicare.MedicationD.MedicationAdapter;
 import com.example.medicare.SOSTips.SosAndTipsFragment;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.Executors;
+
 public class HomeFragment extends Fragment {
 
     private RecyclerView rvMedications;
     private MedicationAdapter adapter;
-    private List<Medication> originalList = new ArrayList<>();
     private AppDatabase db;
 
     private RecyclerView rvSearchResults;
@@ -53,7 +51,7 @@ public class HomeFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        // 1. Ánh xạ & Hiển thị Tên người dùng từ SharedPreferences
+        // 1. Ánh xạ & Hiển thị Tên người dùng từ Session
         tvUserName = view.findViewById(R.id.tvUserName);
         if (tvUserName != null) {
             SharedPreferences userPrefs = requireActivity().getSharedPreferences("MediCare_UserSession", Context.MODE_PRIVATE);
@@ -61,27 +59,35 @@ public class HomeFragment extends Fragment {
             tvUserName.setText(username);
         }
 
-        // 2. Bấm Avatar góc trên cùng chuyển đến Quản lý tài khoản
+        // 2. Bấm Avatar mở Quản lý tài khoản
         ImageView imgAccountProfile = view.findViewById(R.id.imgAccountProfile);
         if (imgAccountProfile != null) {
-            imgAccountProfile.setOnClickListener(v -> {
-                getParentFragmentManager().beginTransaction()
-                        .replace(R.id.fragment_container, new AccountManageFragment())
-                        .addToBackStack(null)
-                        .commit();
-            });
+            imgAccountProfile.setOnClickListener(v -> navigateToFragment(new AccountManageFragment()));
         }
 
-        // 3. Khởi tạo Database & RecyclerViews
+        // 3. Khởi tạo Database & RecyclerView Lịch uống thuốc
         db = AppDatabase.getInstance(requireContext());
 
         rvMedications = view.findViewById(R.id.rvMedications);
         if (rvMedications != null) {
             rvMedications.setLayoutManager(new LinearLayoutManager(requireContext()));
             adapter = new MedicationAdapter();
+
+            // SỰ KIỆN TICK CHỌN: Tự xóa thuốc khỏi Trang chủ & dồn thuốc khác lên
+            adapter.setOnCheckedChangeListener((medication, isChecked, position) -> {
+                Executors.newSingleThreadExecutor().execute(() -> {
+                    db.medicationDao().update(medication);
+                });
+
+                if (isChecked) {
+                    view.postDelayed(() -> adapter.removeItem(position), 300);
+                }
+            });
+
             rvMedications.setAdapter(adapter);
         }
 
+        // Khởi tạo Tìm kiếm Bệnh
         rvSearchResults = view.findViewById(R.id.rvSearchResults);
         if (rvSearchResults != null) {
             rvSearchResults.setLayoutManager(new LinearLayoutManager(requireContext()));
@@ -91,55 +97,56 @@ public class HomeFragment extends Fragment {
 
         loadMedications();
 
-        // 4. Xử lý các nút tiện ích nhanh
+        // 4. Xử lý các nút Tiện ích Nhanh (Không trùng lặp)
         View btnDonThuoc = view.findViewById(R.id.btnDonThuoc);
         View btnHoSo = view.findViewById(R.id.btnHoSo);
-        View btnKhanCap = view.findViewById(R.id.btnKhanCap);
+        View btnDoctorBooking = view.findViewById(R.id.btnDoctorBooking);
         View btnNhaThuoc = view.findViewById(R.id.btnNhaThuoc);
+        View btnMuaThuocOnline = view.findViewById(R.id.btnMuaThuocOnline);
+        View btnKhanCap = view.findViewById(R.id.btnKhanCap);
 
-        if (btnKhanCap != null) {
-            btnKhanCap.setOnClickListener(v -> {
-                getParentFragmentManager().beginTransaction()
-                        .replace(R.id.fragment_container, new SosAndTipsFragment())
-                        .addToBackStack(null)
-                        .commit();
-            });
+        if (btnDonThuoc != null) btnDonThuoc.setOnClickListener(v -> navigateToFragment(new PrescriptionFragment()));
+        if (btnHoSo != null) btnHoSo.setOnClickListener(v -> navigateToFragment(new MedicalProfileOverviewFragment()));
+        if (btnDoctorBooking != null) btnDoctorBooking.setOnClickListener(v -> navigateToFragment(new DoctorBookingFragment()));
+        if (btnNhaThuoc != null) btnNhaThuoc.setOnClickListener(v -> navigateToFragment(new PharmacyListFragment()));
+        if (btnMuaThuocOnline != null) btnMuaThuocOnline.setOnClickListener(v -> navigateToFragment(new EPharmacyFragment()));
+        if (btnKhanCap != null) btnKhanCap.setOnClickListener(v -> navigateToFragment(new SosAndTipsFragment()));
+
+        // 5. Thẻ Chạy bộ
+        View cardStepCounter = view.findViewById(R.id.cardStepCounter);
+        if (cardStepCounter != null) {
+            cardStepCounter.setOnClickListener(v -> navigateToFragment(new StepCounterFragment()));
         }
 
-        if (btnHoSo != null) {
-            btnHoSo.setOnClickListener(v -> {
-                getParentFragmentManager().beginTransaction()
-                        .replace(R.id.fragment_container, new MedicalProfileOverviewFragment())
-                        .addToBackStack(null)
-                        .commit();
+        // 6. RecyclerView Tin tức Y tế Nổi bật
+        RecyclerView rvHomeNews = view.findViewById(R.id.rvHomeNews);
+        if (rvHomeNews != null) {
+            rvHomeNews.setLayoutManager(new LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false));
+            List<NewsArticle> sampleNews = getSampleNews();
+
+            NewsAdapter newsAdapter = new NewsAdapter(sampleNews, new NewsAdapter.OnNewsClickListener() {
+                @Override
+                public void onNewsClick(NewsArticle article) {
+                    navigateToFragment(NewsDetailFragment.newInstance(article));
+                }
+
+                @Override
+                public void onBookmarkClick(NewsArticle article, int position) {
+                    article.setSaved(!article.isSaved());
+                }
             });
+            rvHomeNews.setAdapter(newsAdapter);
         }
 
-        // 1. Nút "Đơn thuốc / Mua thuốc" -> Chuyển sang Nhà thuốc Trực tuyến (E-Pharmacy)
-        if (btnDonThuoc != null) {
-            btnDonThuoc.setOnClickListener(v -> {
-                getParentFragmentManager().beginTransaction()
-                        .replace(R.id.fragment_container, new EPharmacyFragment())
-                        .addToBackStack(null)
-                        .commit();
-            });
+        // Nút "Xem tất cả" Tin tức
+        View btnSeeAllNewsHome = view.findViewById(R.id.btnSeeAllNewsHome);
+        if (btnSeeAllNewsHome != null) {
+            btnSeeAllNewsHome.setOnClickListener(v -> navigateToFragment(new NewsFeedFragment()));
         }
 
-        // 2. Nút "Hồ sơ / Đặt lịch bác sĩ" -> Mở màn hình Đặt lịch Bác sĩ
-        if (btnHoSo != null) {
-            btnHoSo.setOnClickListener(v -> {
-                getParentFragmentManager().beginTransaction()
-                        .replace(R.id.fragment_container, new DoctorBookingFragment())
-                        .addToBackStack(null)
-                        .commit();
-            });
-        }
-
-        // 5. Ô Tìm kiếm Bệnh/Thuốc trực tiếp ngay tại Trang chủ
+        // 7. Ô Tìm kiếm Bệnh/Thuốc
         EditText edtSearch = view.findViewById(R.id.edtSearch);
         if (edtSearch != null) {
-            edtSearch.setFocusable(true);
-            edtSearch.setFocusableInTouchMode(true);
             edtSearch.addTextChangedListener(new TextWatcher() {
                 @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
                 @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
@@ -148,19 +155,13 @@ public class HomeFragment extends Fragment {
                 @Override public void afterTextChanged(Editable s) {}
             });
         }
+    }
 
-        // event run
-        View cardStepCounter = view.findViewById(R.id.cardStepCounter);
-        if (cardStepCounter != null) {
-            cardStepCounter.setOnClickListener(v -> {
-                getParentFragmentManager().beginTransaction()
-                        .replace(R.id.fragment_container, new StepCounterFragment())
-                        .addToBackStack(null)
-                        .commit();
-            });
-        }
-
-
+    private void navigateToFragment(Fragment fragment) {
+        getParentFragmentManager().beginTransaction()
+                .replace(R.id.fragment_container, fragment)
+                .addToBackStack(null)
+                .commit();
     }
 
     private void filter(String text) {
@@ -180,10 +181,7 @@ public class HomeFragment extends Fragment {
     }
 
     private void openDiseaseDetail(Disease disease) {
-        getParentFragmentManager().beginTransaction()
-                .replace(R.id.fragment_container, DiseaseDetailFragment.newInstance(disease))
-                .addToBackStack(null)
-                .commit();
+        navigateToFragment(DiseaseDetailFragment.newInstance(disease));
     }
 
     private void loadMedications() {
@@ -191,37 +189,41 @@ public class HomeFragment extends Fragment {
             if (!isAdded() || getContext() == null) return;
 
             MedicationDao dao = db.medicationDao();
-            List<Medication> currentList = dao.getAllMedications();
+            List<Medication> allList = dao.getAllMedications();
 
-            if (currentList.isEmpty()) {
-                dao.insert(new Medication("Amoxicillin 500mg", "1 Viên (Sau ăn)", "08:00"));
-                dao.insert(new Medication("Paracetamol", "1 Viên (Khi sốt)", "13:00"));
-                dao.insert(new Medication("Vitamin C Zinc", "Sủi 1 viên", "20:00"));
-                currentList = dao.getAllMedications();
-            }
-
-            final List<Medication> finalList = currentList;
-            Context appContext = requireContext().getApplicationContext();
-
-            for (Medication med : finalList) {
-                AlarmScheduler.scheduleNotification(appContext, med);
+            List<Medication> pendingList = new ArrayList<>();
+            for (Medication m : allList) {
+                if (!m.isTaken) {
+                    pendingList.add(m);
+                }
             }
 
             if (getActivity() != null) {
                 getActivity().runOnUiThread(() -> {
                     if (!isAdded()) return;
-                    originalList = new ArrayList<>(finalList);
-                    adapter.setMedications(finalList);
+                    adapter.setMedications(pendingList);
                 });
             }
         });
     }
 
-    public void updateMedicationStatus(Medication med) {
-        Executors.newSingleThreadExecutor().execute(() -> {
-            if (db != null) {
-                db.medicationDao().update(med);
-            }
-        });
+    // Dữ liệu Tin Tức Mẫu cho Trang chủ
+    private List<NewsArticle> getSampleNews() {
+        List<NewsArticle> list = new ArrayList<>();
+        list.add(new NewsArticle("1", "10 Thực phẩm vàng ổn định huyết áp", "Dinh dưỡng",
+                "Bổ sung rau xanh, cá béo và ngũ cốc giúp bảo vệ tim mạch hiệu quả...",
+                "Huyết áp cao là nguyên nhân hàng đầu dẫn đến các bệnh lý tim mạch. Bổ sung các thực phẩm lành mạnh giúp duy trì huyết áp ổn định.\n\n1. Rau lá xanh đậm\n2. Cá hồi & cá béo\n3. Hạt ngũ cốc\n4. Tỏi",
+                "31/10/2026", "4 phút", "🥦"));
+
+        list.add(new NewsArticle("2", "Cảnh báo dịch sốt xuất huyết mùa mưa", "Cảnh báo",
+                "Số ca mắc sốt xuất huyết có xu hướng gia tăng, cần chủ động phòng tránh...",
+                "Mùa mưa tạo điều kiện cho muỗi vằn sinh sản. Khuyến cáo người dân đậy kín lu vại, diệt lăng quăng và ngủ mùng.",
+                "30/10/2026", "3 phút", "🦟"));
+
+        list.add(new NewsArticle("3", "Lợi ích của việc đi bộ 30 phút mỗi ngày", "Sống khỏe",
+                "Đi bộ đều đặn giúp cải thiện tim mạch, đốt cháy calo và giảm stress...",
+                "Đi bộ 30 phút mỗi ngày mang lại nhiều lợi ích tuyệt vời cho sức khỏe tim mạch và tinh thần.",
+                "28/10/2026", "5 phút", "🏃"));
+        return list;
     }
 }
