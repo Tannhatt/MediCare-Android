@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.android.application)
+    alias(libs.plugins.google.gms.google.services)
 }
 
 android {
@@ -34,6 +35,7 @@ android {
 
 dependencies {
     implementation(libs.appcompat)
+    implementation(libs.firebase.auth)
     implementation(libs.material)
     implementation(libs.activity.ktx)
     implementation(libs.constraintlayout)

@@ -55,58 +55,29 @@ public class ForgotPasswordActivity extends AppCompatActivity {
     private void handleResetPassword() {
         clearErrors();
 
-        String inputId = edtForgotIdentifier.getText() != null ? edtForgotIdentifier.getText().toString().trim().toLowerCase() : "";
-        String newPassword = edtForgotNewPassword.getText() != null ? edtForgotNewPassword.getText().toString().trim() : "";
-        String confirmPassword = edtForgotConfirmPassword.getText() != null ? edtForgotConfirmPassword.getText().toString().trim() : "";
+        String email = edtForgotIdentifier.getText() != null ? edtForgotIdentifier.getText().toString().trim().toLowerCase() : "";
 
-        if (TextUtils.isEmpty(inputId)) {
-            layoutForgotIdentifier.setError("Vui lòng nhập Email hoặc Username");
+        if (TextUtils.isEmpty(email) || !Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+            layoutForgotIdentifier.setError("Vui lòng nhập Email hợp lệ đã đăng ký");
             edtForgotIdentifier.requestFocus();
             return;
         }
 
-        if (TextUtils.isEmpty(newPassword)) {
-            layoutForgotNewPassword.setError("Vui lòng nhập mật khẩu mới");
-            edtForgotNewPassword.requestFocus();
-            return;
-        }
+        // --- TÍCH HỢP FIREBASE ---
+        com.google.firebase.auth.FirebaseAuth mAuth = com.google.firebase.auth.FirebaseAuth.getInstance();
 
-        if (newPassword.length() < 6) {
-            layoutForgotNewPassword.setError("Mật khẩu phải từ 6 ký tự trở lên");
-            edtForgotNewPassword.requestFocus();
-            return;
-        }
-
-        if (TextUtils.isEmpty(confirmPassword)) {
-            layoutForgotConfirmPassword.setError("Vui lòng xác nhận lại mật khẩu");
-            edtForgotConfirmPassword.requestFocus();
-            return;
-        }
-
-        if (!newPassword.equals(confirmPassword)) {
-            layoutForgotConfirmPassword.setError("Mật khẩu xác nhận không khớp");
-            edtForgotConfirmPassword.requestFocus();
-            return;
-        }
-
-        SharedPreferences userAccounts = getSharedPreferences("MediCare_Users", Context.MODE_PRIVATE);
-
-        // Kiểm tra tài khoản tồn tại (qua Email hoặc Username)
-        String targetEmail = inputId;
-        if (!Patterns.EMAIL_ADDRESS.matcher(inputId).matches()) {
-            targetEmail = userAccounts.getString("user_" + inputId, null);
-        }
-
-        if (targetEmail == null || !userAccounts.contains(targetEmail)) {
-            layoutForgotIdentifier.setError("Không tìm thấy tài khoản tương ứng!");
-            edtForgotIdentifier.requestFocus();
-            return;
-        }
-
-        // Cập nhật mật khẩu mới vào SharedPreferences
-        userAccounts.edit().putString(targetEmail, newPassword).apply();
-
-        Toast.makeText(this, "Đặt lại mật khẩu thành công!", Toast.LENGTH_SHORT).show();
-        finish(); // Đóng màn hình khôi phục
+        mAuth.sendPasswordResetEmail(email)
+                .addOnCompleteListener(task -> {
+                    if (task.isSuccessful()) {
+                        Toast.makeText(ForgotPasswordActivity.this,
+                                "Đã gửi hướng dẫn đặt lại mật khẩu về email " + email + ". Vui lòng kiểm tra hộp thư!",
+                                Toast.LENGTH_LONG).show();
+                        finish(); // Đóng màn hình
+                    } else {
+                        Toast.makeText(ForgotPasswordActivity.this,
+                                "Lỗi: " + task.getException().getMessage(),
+                                Toast.LENGTH_SHORT).show();
+                    }
+                });
     }
 }
