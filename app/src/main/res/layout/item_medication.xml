@@ -1,69 +1,87 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.cardview.widget.CardView
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    style="@style/Medicare.Card"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="12dp">
+    android:layout_marginHorizontal="4dp"
+    android:layout_marginVertical="4dp"
+    app:cardBackgroundColor="@color/mdc_surface"
+    app:cardCornerRadius="12dp"
+    app:cardElevation="1dp"
+    app:strokeWidth="0dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:padding="@dimen/spacing_md">
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="10dp">
 
-        <!-- Giờ uống -->
-        <LinearLayout
-            android:layout_width="70dp"
-            android:layout_height="wrap_content"
+        <!-- Icon Viên thuốc trong hình tròn nhỏ -->
+        <TextView
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="#E8F5E9"
             android:gravity="center"
-            android:orientation="vertical">
+            android:text="💊"
+            android:textSize="18sp" />
 
-            <TextView
-                android:id="@+id/tvTime"
-                style="@style/Medicare.Text.Title"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="08:00" />
-        </LinearLayout>
-
-        <View
-            android:layout_width="1dp"
-            android:layout_height="match_parent"
-            android:background="#E0E0E0" />
-
-        <!-- Tên và liều lượng -->
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
             android:layout_weight="1"
-            android:orientation="vertical"
-            android:paddingStart="@dimen/spacing_md"
-            android:paddingEnd="@dimen/spacing_md">
+            android:orientation="vertical">
 
             <TextView
                 android:id="@+id/tvName"
-                style="@style/Medicare.Text.Title"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Tên thuốc"
-                android:textSize="16sp" />
+                android:textColor="#212121"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                tools:text="Paracetamol 500mg" />
 
-            <TextView
-                android:id="@+id/tvDosage"
-                style="@style/Medicare.Text.Body"
+            <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:text="Liều lượng" />
+                android:layout_marginTop="2dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvDosage"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="#757575"
+                    android:textSize="12sp"
+                    tools:text="1 viên • Uống sau ăn" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingHorizontal="6dp"
+                    android:text="•"
+                    android:textColor="#BDBDBD" />
+
+                <TextView
+                    android:id="@+id/tvTime"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/mdc_primary"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    tools:text="⏰ 08:00" />
+            </LinearLayout>
         </LinearLayout>
 
-        <!-- Checkbox trạng thái -->
+        <!-- Checkbox đánh dấu gọn gàng -->
         <CheckBox
             android:id="@+id/cbTaken"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_vertical" />
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:buttonTint="@color/mdc_primary" />
     </LinearLayout>
-</androidx.cardview.widget.CardView>
+</com.google.android.material.card.MaterialCardView>

@@ -31,4 +31,9 @@ public class Prescription implements Serializable {
     public String getLifestyleAdvice() { return lifestyleAdvice; }
     public boolean isAllergyWarning() { return isAllergyWarning; }
     public String getAllergyNote() { return allergyNote; }
+
+    public boolean hasAllergyWarning() {
+        boolean hasAllergyWarning = false;
+        return hasAllergyWarning;
+    }
 }

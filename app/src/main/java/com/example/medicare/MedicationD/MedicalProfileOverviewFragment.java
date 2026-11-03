@@ -62,6 +62,17 @@ public class MedicalProfileOverviewFragment extends Fragment {
         setupAllergyRecyclerView();
         setupListeners();
         loadMedicalProfileData();
+
+        // Trong onViewCreated của MedicalProfileOverviewFragment.java:
+        View btnNavToDetail = view.findViewById(R.id.btnNavToDetail);
+        if (btnNavToDetail != null) {
+            btnNavToDetail.setOnClickListener(v -> {
+                getParentFragmentManager().beginTransaction()
+                        .replace(R.id.fragment_container, new MedicalProfileDetailFragment())
+                        .addToBackStack(null)
+                        .commit();
+            });
+        }
     }
 
     private void initViews(View view) {

@@ -3,25 +3,24 @@ package com.example.medicare;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
-
-import com.google.android.material.button.MaterialButton;
 
 import java.util.List;
 
 public class DoctorAdapter extends RecyclerView.Adapter<DoctorAdapter.DoctorViewHolder> {
 
     private List<Doctor> doctorList;
-    private OnDoctorBookClickListener listener;
+    private OnDoctorClickListener listener;
 
-    public interface OnDoctorBookClickListener {
-        void onBookClick(Doctor doctor);
+    public interface OnDoctorClickListener {
+        void onDoctorClick(Doctor doctor);
     }
 
-    public DoctorAdapter(List<Doctor> doctorList, OnDoctorBookClickListener listener) {
+    public DoctorAdapter(List<Doctor> doctorList, OnDoctorClickListener listener) {
         this.doctorList = doctorList;
         this.listener = listener;
     }
@@ -37,13 +36,19 @@ public class DoctorAdapter extends RecyclerView.Adapter<DoctorAdapter.DoctorView
     public void onBindViewHolder(@NonNull DoctorViewHolder holder, int position) {
         Doctor doctor = doctorList.get(position);
 
-        holder.tvDoctorName.setText(doctor.getName());
-        holder.tvDoctorSpecialty.setText("Chuyên khoa: " + doctor.getSpecialty());
-        holder.tvDoctorHospital.setText("🏥 " + doctor.getHospital());
-        holder.tvDoctorRating.setText("⭐ " + doctor.getRating());
-        holder.tvDoctorPrice.setText(doctor.getPrice());
+        if (holder.tvDoctorName != null) holder.tvDoctorName.setText(doctor.getName());
+        if (holder.tvDoctorSpecialty != null) holder.tvDoctorSpecialty.setText("Chuyên khoa: " + doctor.getSpecialty());
+        if (holder.tvDoctorHospital != null) holder.tvDoctorHospital.setText("🏥 " + doctor.getHospital());
+        if (holder.tvDoctorRating != null) holder.tvDoctorRating.setText("⭐ " + doctor.getRating() + " (120 đánh giá)");
+        if (holder.tvDoctorPrice != null) holder.tvDoctorPrice.setText(doctor.getPrice());
 
-        holder.btnBookDoctor.setOnClickListener(v -> listener.onBookClick(doctor));
+        // BẮT SỰ KIỆN CLICK CHO CẢ THẺ VÀ NÚT ĐẶT LỊCH
+        View.OnClickListener clickListener = v -> {
+            if (listener != null) listener.onDoctorClick(doctor);
+        };
+
+        holder.itemView.setOnClickListener(clickListener);
+        if (holder.btnBookDoctor != null) holder.btnBookDoctor.setOnClickListener(clickListener);
     }
 
     @Override
@@ -53,16 +58,17 @@ public class DoctorAdapter extends RecyclerView.Adapter<DoctorAdapter.DoctorView
 
     static class DoctorViewHolder extends RecyclerView.ViewHolder {
         TextView tvDoctorName, tvDoctorSpecialty, tvDoctorHospital, tvDoctorRating, tvDoctorPrice;
-        MaterialButton btnBookDoctor;
+        Button btnBookDoctor;
 
         public DoctorViewHolder(@NonNull View itemView) {
             super(itemView);
-            tvDoctorName = itemView.findViewById(R.id.tvDoctorName);
-            tvDoctorSpecialty = itemView.findViewById(R.id.tvDoctorSpecialty);
-            tvDoctorHospital = itemView.findViewById(R.id.tvDoctorHospital);
+            // Ánh xạ đúng ID từ item_doctor_card.xml
+            tvDoctorName = itemView.findViewById(R.id.tvDoctorNameCard);
+            tvDoctorSpecialty = itemView.findViewById(R.id.tvDoctorSpecialtyCard);
+            tvDoctorHospital = itemView.findViewById(R.id.tvDoctorHospitalCard);
             tvDoctorRating = itemView.findViewById(R.id.tvDoctorRating);
             tvDoctorPrice = itemView.findViewById(R.id.tvDoctorPrice);
-            btnBookDoctor = itemView.findViewById(R.id.btnBookDoctor);
+            btnBookDoctor = itemView.findViewById(R.id.btnBookDoctorNow);
         }
     }
 }

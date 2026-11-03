@@ -1,12 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="6dp"
-    app:cardCornerRadius="14dp"
-    app:cardElevation="3dp"
-    app:cardBackgroundColor="@color/mdc_surface">
+    android:layout_marginHorizontal="4dp"
+    android:layout_marginVertical="6dp"
+    app:cardBackgroundColor="@color/mdc_surface"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="2dp"
+    app:strokeWidth="0dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -14,73 +17,79 @@
         android:orientation="vertical"
         android:padding="16dp">
 
-        <!-- Dòng Header Thẻ -->
+        <!-- Tiêu đề đơn + Cảnh báo dị ứng + Nút Xóa -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical">
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textColor="#212121"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                tools:text="Đơn thuốc Viêm Dạ Dày Cấp" />
 
             <TextView
                 android:id="@+id/tvBadgeAllergy"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="⚠️ CẢNH BÁO DỊ ỨNG"
+                android:background="#FFEBEE"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="3dp"
+                android:text="⚠️ Có cảnh báo dị ứng"
+                android:textColor="#C62828"
                 android:textSize="11sp"
                 android:textStyle="bold"
-                android:textColor="@color/white"
-                android:background="#D32F2F"
-                android:paddingHorizontal="8dp"
-                android:paddingVertical="4dp"
-                android:visibility="gone"/>
+                android:visibility="gone"
+                tools:visibility="visible" />
+
+            <ImageView
+                android:id="@+id/btnDeleteRx"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:layout_marginStart="8dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Xóa đơn thuốc"
+                android:padding="4dp"
+                android:src="@android:drawable/ic_menu_delete"
+                app:tint="#D32F2F" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginVertical="10dp"
+            android:background="#F0F0F0" />
+
+        <!-- Thông tin Bác sĩ kê đơn & Ngày kê -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
             <TextView
-                android:id="@+id/tvDate"
+                android:id="@+id/tvDoctor"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Ngày kê: 15/10/2026"
-                android:textSize="12sp"
-                android:textColor="@color/mdc_text_body"
-                android:gravity="end"/>
+                android:textColor="#616161"
+                android:textSize="13sp"
+                tools:text="👨‍⚕️ BS. CKII Lê Hoàng Nam" />
 
-            <!-- Nút Xóa đơn thuốc -->
-            <ImageView
-                android:id="@+id/btnDeleteRx"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:layout_marginStart="12dp"
-                android:src="@android:drawable/ic_menu_delete"
-                app:tint="#D32F2F"/>
+            <TextView
+                android:id="@+id/tvDate"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="#9E9E9E"
+                android:textSize="12sp"
+                tools:text="🗓 Ngày kê: 28/10/2026" />
         </LinearLayout>
 
-        <!-- Tên Đơn Thuốc -->
-        <TextView
-            android:id="@+id/tvTitle"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Đơn thuốc Sốt cảm cúm mùa"
-            android:textSize="17sp"
-            android:textStyle="bold"
-            android:textColor="@color/mdc_text_title"
-            android:layout_marginTop="8dp"/>
-
-        <TextView
-            android:id="@+id/tvDoctor"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Bác sĩ kê đơn: Bác sĩ Chuyên khoa MediCare"
-            android:textSize="13sp"
-            android:textColor="@color/mdc_text_body"
-            android:layout_marginTop="2dp"/>
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="👉 Bấm để xem chi tiết bệnh án &amp; lời dặn"
-            android:textSize="12sp"
-            android:textStyle="italic"
-            android:textColor="@color/mdc_primary"
-            android:layout_marginTop="10dp"/>
     </LinearLayout>
-</androidx.cardview.widget.CardView>
+</com.google.android.material.card.MaterialCardView>

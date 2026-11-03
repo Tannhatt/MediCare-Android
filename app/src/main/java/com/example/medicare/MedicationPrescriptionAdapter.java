@@ -9,27 +9,26 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
-
+import java.util.ArrayList;
 import java.util.List;
 
 public class MedicationPrescriptionAdapter extends RecyclerView.Adapter<MedicationPrescriptionAdapter.ViewHolder> {
 
+    private List<Prescription> prescriptionList = new ArrayList<>();
+    private OnPrescriptionClickListener listener;
+
     public interface OnPrescriptionClickListener {
-        void onItemClick(Prescription prescription);
-        void onDeleteClick(Prescription prescription, int position);
+        void onItemClick(Prescription item);
+        void onDeleteClick(Prescription item, int position);
     }
 
-    private List<Prescription> prescriptionList;
-    private final OnPrescriptionClickListener listener;
-
-    public MedicationPrescriptionAdapter(List<Prescription> prescriptionList, OnPrescriptionClickListener listener) {
-        this.prescriptionList = prescriptionList;
+    public MedicationPrescriptionAdapter(List<Prescription> list, OnPrescriptionClickListener listener) {
+        this.prescriptionList = list != null ? list : new ArrayList<>();
         this.listener = listener;
     }
 
-    public void updateData(List<Prescription> list) {
-        this.prescriptionList = list;
+    public void setPrescriptions(List<Prescription> list) {
+        this.prescriptionList = list != null ? list : new ArrayList<>();
         notifyDataSetChanged();
     }
 
@@ -44,29 +43,31 @@ public class MedicationPrescriptionAdapter extends RecyclerView.Adapter<Medicati
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         Prescription item = prescriptionList.get(position);
 
-        holder.tvTitle.setText(item.getTitle());
-        holder.tvDate.setText(item.getDate());
-        holder.tvDoctor.setText("Kê đơn: " + item.getDoctorName());
-
-        // Hiện cảnh báo dị ứng nếu phát hiện thuốc trùng với tiền sử dị ứng
-        if (item.isAllergyWarning()) {
-            holder.tvBadgeAllergy.setVisibility(View.VISIBLE);
-        } else {
-            holder.tvBadgeAllergy.setVisibility(View.GONE);
+        if (holder.tvTitle != null) {
+            String title = item.getTitle() != null ? item.getTitle() : "Đơn thuốc";
+            holder.tvTitle.setText(title);
+        }
+        if (holder.tvDate != null) {
+            String date = item.getDate() != null ? item.getDate() : "";
+            holder.tvDate.setText("🗓 " + date);
+        }
+        if (holder.tvBadgeAllergy != null) {
+            if (item.hasAllergyWarning()) { // Sử dụng hasAllergyWarning()
+                holder.tvBadgeAllergy.setVisibility(View.VISIBLE);
+            } else {
+                holder.tvBadgeAllergy.setVisibility(View.GONE);
+            }
         }
 
-        // Bấm vào thẻ -> Xem chi tiết
-        holder.itemView.setOnClickListener(v -> listener.onItemClick(item));
-
-        // Bấm nút xóa -> Hỏi xác nhận
-        holder.btnDelete.setOnClickListener(v -> {
-            new MaterialAlertDialogBuilder(holder.itemView.getContext())
-                    .setTitle("Xóa đơn thuốc")
-                    .setMessage("Bạn có chắc chắn muốn xóa " + item.getTitle() + " khỏi tủ đơn thuốc?")
-                    .setPositiveButton("Xóa", (dialog, which) -> listener.onDeleteClick(item, position))
-                    .setNegativeButton("Hủy", null)
-                    .show();
+        holder.itemView.setOnClickListener(v -> {
+            if (listener != null) listener.onItemClick(item);
         });
+
+        if (holder.btnDelete != null) {
+            holder.btnDelete.setOnClickListener(v -> {
+                if (listener != null) listener.onDeleteClick(item, holder.getAdapterPosition());
+            });
+        }
     }
 
     @Override
@@ -78,7 +79,7 @@ public class MedicationPrescriptionAdapter extends RecyclerView.Adapter<Medicati
         TextView tvTitle, tvDate, tvDoctor, tvBadgeAllergy;
         ImageView btnDelete;
 
-        ViewHolder(@NonNull View itemView) {
+        public ViewHolder(@NonNull View itemView) {
             super(itemView);
             tvTitle = itemView.findViewById(R.id.tvTitle);
             tvDate = itemView.findViewById(R.id.tvDate);

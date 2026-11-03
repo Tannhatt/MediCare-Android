@@ -19,7 +19,7 @@ import java.util.List;
 
 public class DoctorBookingFragment extends Fragment {
 
-    private RecyclerView rvDoctors;
+    private RecyclerView rvDoctorList;
     private DoctorAdapter adapter;
     private List<Doctor> doctorList = new ArrayList<>();
 
@@ -33,36 +33,40 @@ public class DoctorBookingFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        ImageView btnBack = view.findViewById(R.id.btnBackBooking);
+        // Ánh xạ ID chuẩn từ fragment_doctor_booking.xml
+        ImageView btnBack = view.findViewById(R.id.btnBackDoctorBooking);
         if (btnBack != null) btnBack.setOnClickListener(v -> getParentFragmentManager().popBackStack());
 
-        rvDoctors = view.findViewById(R.id.rvDoctors);
-        rvDoctors.setLayoutManager(new LinearLayoutManager(requireContext()));
+        rvDoctorList = view.findViewById(R.id.rvDoctorList);
+        if (rvDoctorList != null) {
+            rvDoctorList.setLayoutManager(new LinearLayoutManager(requireContext()));
+        }
 
         initDoctorData();
 
+        // Click từng Bác sĩ -> Bật Dialog Xác Nhận Đặt Lịch
         adapter = new DoctorAdapter(doctorList, this::showBookingConfirmDialog);
-        rvDoctors.setAdapter(adapter);
+        if (rvDoctorList != null) {
+            rvDoctorList.setAdapter(adapter);
+        }
     }
 
     private void initDoctorData() {
+        doctorList.clear();
         doctorList.add(new Doctor("BS. CKII Lê Hoàng Nam", "Tim Mạch", "Bệnh viện Chợ Rẫy", 4.9, "350.000đ", "08:00 - 11:30"));
         doctorList.add(new Doctor("ThS. BS Trần Thị Minh", "Nhi Khoa", "Bệnh viện Nhi Đồng 1", 4.8, "250.000đ", "13:30 - 17:00"));
-        doctorList.add(new Doctor("PGS. TS Nguyễn Quốc Bảo", "Nội Khoa & Tiêu Hóa", "Bệnh viện Đại học Y Dược", 5.0, "500.000đ", "09:00 - 16:00"));
-        doctorList.add(new Doctor("BS. CKI Phạm Thanh Thảo", "Da Liễu", "Phòng khám MediCare Trung Sơn", 4.7, "200.000đ", "08:00 - 20:00"));
+        doctorList.add(new Doctor("PGS. TS Nguyễn Quốc Bảo", "Nội Khoa & Tiêu Hóa", "Bệnh viện Đại học Y Dược", 5.0, "500.000đ", "08:00 - 16:00"));
+        doctorList.add(new Doctor("BS. CKI Phạm Thanh Thảo", "Da Liễu", "Phòng khám MediCare Trung Sơn", 4.7, "200.000đ", "08:00 - 17:30"));
     }
 
     private void showBookingConfirmDialog(Doctor doctor) {
         new AlertDialog.Builder(requireContext())
-                .setTitle("Xác nhận Đặt lịch Khám")
-                .setMessage("Bạn muốn đặt lịch khám với:\n\n• Bác sĩ: " + doctor.getName() +
-                        "\n• Chuyên khoa: " + doctor.getSpecialty() +
-                        "\n• Nơi khám: " + doctor.getHospital() +
-                        "\n• Chi phí: " + doctor.getPrice())
-                .setPositiveButton("XÁC NHẬN DỊCH VỤ", (dialog, which) -> {
-                    Toast.makeText(getContext(), "🎉 Đặt lịch thành công! Mã khám đã lưu vào Hồ Sơ.", Toast.LENGTH_LONG).show();
+                .setTitle("📅 Xác nhận đặt lịch khám")
+                .setMessage("Bạn có chắc chắn muốn đặt lịch khám với:\n\n• " + doctor.getName() + "\n• Chuyên khoa: " + doctor.getSpecialty() + "\n• Tại: " + doctor.getHospital() + "\n• Chi phí: " + doctor.getPrice())
+                .setPositiveButton("Xác nhận", (dialog, which) -> {
+                    Toast.makeText(getContext(), "🎉 Đặt lịch thành công! Phiếu khám đã được lưu vào Hồ sơ.", Toast.LENGTH_LONG).show();
                 })
-                .setNegativeButton("HỦY", null)
+                .setNegativeButton("Hủy", null)
                 .show();
     }
 }

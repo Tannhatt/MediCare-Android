@@ -34,7 +34,7 @@ public class PharmacyAdapter extends RecyclerView.Adapter<PharmacyAdapter.ViewHo
         Pharmacy p = list.get(position);
 
         holder.tvName.setText("🏥 " + p.getName());
-        holder.tvAddressDistance.setText("📍 " + p.getAddress() + "\n• " + p.getFormattedDistance());
+        holder.tvAddressDistance.setText("📍 " + p.getAddress() + "\n• ");
         holder.tvDoctorOrStock.setText("👨‍⚕️ " + p.getDoctorOrStock());
         holder.tvPhone.setText("📞 Hotline: " + p.getPhone());
 

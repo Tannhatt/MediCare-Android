@@ -1,170 +1,162 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/mdc_background"
-    android:paddingTop="36dp"
+    android:background="#F8F9FA"
     android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:paddingBottom="24dp">
 
-        <!-- Header với Nút Back -->
-        <LinearLayout
+        <!-- HEADER TOOLBAR -->
+        <RelativeLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingBottom="16dp">
+            android:layout_height="56dp"
+            android:background="@color/mdc_surface"
+            android:elevation="2dp"
+            android:paddingHorizontal="16dp">
 
             <ImageView
-                android:id="@+id/btnBack"
-                android:layout_width="28dp"
-                android:layout_height="28dp"
-                android:contentDescription="Quay lại"
+                android:id="@+id/btnBackDetail"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_centerVertical="true"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:padding="4dp"
                 android:src="@android:drawable/ic_menu_revert"
                 app:tint="@color/mdc_primary" />
 
             <TextView
-                style="@style/Medicare.Text.Title"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
-                android:text="Chi Tiết Đơn Thuốc &amp; Bệnh Án"
-                android:textSize="20sp" />
+                android:layout_centerInParent="true"
+                android:text="Chi Tiết Đơn Thuốc"
+                android:textColor="@color/mdc_primary"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+        </RelativeLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- CARD CHẨN ĐOÁN & THÔNG TIN KHÁM -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                app:cardBackgroundColor="@color/mdc_surface"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="2dp"
+                app:strokeWidth="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:id="@+id/tvDetailDiagnosis"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/mdc_primary"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        tools:text="Chẩn đoán: Viêm dạ dày trào ngược" />
+
+                    <TextView
+                        android:id="@+id/tvDetailDoctorAndHospital"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:textColor="#616161"
+                        android:textSize="13sp"
+                        tools:text="Kê bởi: BS. CKII Lê Hoàng Nam • BV Chợ Rẫy" />
+
+                    <TextView
+                        android:id="@+id/tvDetailDate"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:textColor="#9E9E9E"
+                        android:textSize="12sp"
+                        tools:text="Ngày khám: 28/10/2026 • Thời gian điều trị: 14 ngày" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- TIÊU ĐỀ THUỐC ĐƯỢC KÊ -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:text="Danh sách thuốc &amp; Liều dùng"
+                android:textColor="#212121"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <!-- RECYCLERVIEW DANH SÁCH THUỐC TRONG ĐƠN -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvPrescriptionMeds"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:nestedScrollingEnabled="false" />
+
+            <!-- LỜI DẶN CỦA BÁC SĨ -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="20dp"
+                app:cardBackgroundColor="#FFF8E1"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:strokeColor="#FFE082"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="💡 Lời dặn từ Bác sĩ:"
+                        android:textColor="#F57F17"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvDoctorNotes"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:lineSpacingExtra="3dp"
+                        android:textColor="#5D4037"
+                        android:textSize="13sp"
+                        tools:text="Uống Nexium trước khi ăn sáng 30 phút. Kiêng đồ cay nóng, bia rượu và đồ uống có gas trong quá trình điều trị." />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- NÚT NẠP VÀO LỊCH UỐNG THUỐC -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSyncToSchedule"
+                style="@style/Widget.MaterialComponents.Button"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:text="⚡ Nạp toàn bộ vào Lịch uống thuốc"
+                android:textSize="14sp"
+                app:cornerRadius="26dp" />
+
         </LinearLayout>
-
-        <!-- Card Cảnh báo Dị ứng (Mặc định ẩn, bật lên nếu trùng thuốc dị ứng) -->
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/cardAllergyAlert"
-            style="@style/MediCare.Card.Alert"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"
-            android:visibility="gone">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <ImageView
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
-                    android:contentDescription="Cảnh báo"
-                    android:src="@drawable/ic_warning_shield"
-                    app:tint="@color/mdc_error" />
-
-                <TextView
-                    android:id="@+id/tvAllergyAlertText"
-                    style="@style/MediCare.Text.Caption"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
-                    android:textColor="@color/mdc_error"
-                    android:textStyle="bold" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <!-- Card Thông tin chỉ số & Chẩn đoán -->
-        <com.google.android.material.card.MaterialCardView
-            style="@style/MediCare.Card"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical">
-
-                <TextView
-                    android:id="@+id/tvDiagnosis"
-                    style="@style/Medicare.Text.Title"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Chẩn đoán: --" />
-
-                <TextView
-                    android:id="@+id/tvPatientStats"
-                    style="@style/Medicare.Text.Body"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="Chỉ số: --" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <!-- Card Danh sách Thuốc Kê đơn -->
-        <com.google.android.material.card.MaterialCardView
-            style="@style/MediCare.Card"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical">
-
-                <TextView
-                    style="@style/Medicare.Text.Title"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="💊 Chi tiết đơn thuốc"
-                    android:textColor="@color/mdc_primary" />
-
-                <TextView
-                    android:id="@+id/tvMedsTable"
-                    style="@style/Medicare.Text.Body"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:lineSpacingExtra="4dp"
-                    android:textColor="@color/mdc_text_title" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <!-- Card Lời dặn chế độ sinh hoạt -->
-        <com.google.android.material.card.MaterialCardView
-            style="@style/MediCare.Card"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="24dp">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical">
-
-                <TextView
-                    style="@style/Medicare.Text.Title"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="📋 Lời dặn chế độ sinh hoạt" />
-
-                <TextView
-                    android:id="@+id/tvLifestyleAdvice"
-                    style="@style/Medicare.Text.Body"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:lineSpacingExtra="4dp" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <!-- Nút Tìm Nhà thuốc & Phòng khám -->
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnFindPharmacies"
-            style="@style/MediCare.Button.Primary"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="🏥 Tìm phòng khám &amp; nhà thuốc có sẵn" />
-
     </LinearLayout>
-</ScrollView>
+</androidx.core.widget.NestedScrollView>
