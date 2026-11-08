@@ -341,11 +341,12 @@
                     android:textSize="14sp"
                     android:textStyle="bold" />
 
+
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/layoutOldPassword"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="8dp"
+                    android:layout_marginBottom="12dp"
                     android:hint="Mật khẩu hiện tại"
                     app:endIconMode="password_toggle">
 
@@ -356,27 +357,13 @@
                         android:inputType="textPassword" />
                 </com.google.android.material.textfield.TextInputLayout>
 
-                <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/layoutNewPassword"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="12dp"
-                    android:hint="Mật khẩu mới (ít nhất 6 ký tự)"
-                    app:endIconMode="password_toggle">
-
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/edtNewPassword_manager"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:inputType="textPassword" />
-                </com.google.android.material.textfield.TextInputLayout>
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnUpdatePassword_manager"
                     style="@style/Widget.MaterialComponents.Button"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Cập nhật mật khẩu" />
+                    android:text="Gửi link đổi mật khẩu" />
 
                 <View
                     android:layout_width="match_parent"
