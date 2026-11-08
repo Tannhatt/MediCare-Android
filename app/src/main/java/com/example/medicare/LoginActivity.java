@@ -83,54 +83,55 @@ public class LoginActivity extends AppCompatActivity {
     }
 
     private void handleLogin() {
-        String inputId = edtEmail.getText() != null ? edtEmail.getText().toString().trim().toLowerCase() : "";
+        String email = edtEmail.getText() != null ? edtEmail.getText().toString().trim().toLowerCase() : "";
         String password = edtPassword.getText() != null ? edtPassword.getText().toString().trim() : "";
 
-        if (TextUtils.isEmpty(inputId)) {
-            edtEmail.setError("Vui lòng nhập Email hoặc Username");
-            edtEmail.requestFocus();
+        if (TextUtils.isEmpty(email)) {
+            edtEmail.setError("Vui lòng nhập Email");
             return;
         }
-
         if (TextUtils.isEmpty(password)) {
             edtPassword.setError("Vui lòng nhập mật khẩu");
-            edtPassword.requestFocus();
             return;
         }
 
-        // Đọc danh sách tài khoản đã đăng ký từ SharedPreferences
-        SharedPreferences userAccounts = getSharedPreferences("MediCare_Users", Context.MODE_PRIVATE);
+        // --- TÍCH HỢP FIREBASE ---
+        com.google.firebase.auth.FirebaseAuth mAuth = com.google.firebase.auth.FirebaseAuth.getInstance();
 
-        String targetEmail = inputId;
+        mAuth.signInWithEmailAndPassword(email, password)
+                .addOnCompleteListener(this, task -> {
+                    if (task.isSuccessful()) {
+                        com.google.firebase.auth.FirebaseUser user = mAuth.getCurrentUser();
 
-        // Nếu người dùng nhập không phải là định dạng email, coi đó là Username và tìm Email đích tương ứng
-        if (!Patterns.EMAIL_ADDRESS.matcher(inputId).matches()) {
-            targetEmail = userAccounts.getString("user_" + inputId, null);
-        }
+                        if (user != null) {
+                            // Kiểm tra xem Email đã được kích hoạt chưa
+                            if (user.isEmailVerified()) {
+                                String username = user.getDisplayName() != null ? user.getDisplayName() : "Người dùng";
 
-        // Lấy password và username đã lưu dựa trên targetEmail
-        String savedPassword = targetEmail != null ? userAccounts.getString(targetEmail, null) : null;
-        String savedUsername = targetEmail != null ? userAccounts.getString(targetEmail + "_username", "User") : "User";
+                                // Lưu Session vào SharedPreferences để dùng ở HomeFragment
+                                userPrefs.edit()
+                                        .putBoolean("is_logged_in", true)
+                                        .putString("logged_in_email", user.getEmail())
+                                        .putString("logged_in_username", username)
+                                        .apply();
 
-        // Đăng nhập hợp lệ nếu: là admin mặc định HOẶC khớp thông tin đã đăng ký
-        boolean isAdmin = targetEmail != null && targetEmail.equals("admin@health.com") && password.equals("123456");
-        boolean isRegisteredUser = savedPassword != null && savedPassword.equals(password);
+                                Toast.makeText(LoginActivity.this, "Đăng nhập thành công!", Toast.LENGTH_SHORT).show();
 
-        if (isAdmin || isRegisteredUser) {
-            // Lưu trạng thái đã đăng nhập kèm Email và Username người dùng
-            userPrefs.edit()
-                    .putBoolean("is_logged_in", true)
-                    .putString("logged_in_email", targetEmail)
-                    .putString("logged_in_username", isAdmin ? "Admin" : savedUsername)
-                    .apply();
-
-            Toast.makeText(this, "Đăng nhập thành công!", Toast.LENGTH_SHORT).show();
-
-            Intent intent = new Intent(LoginActivity.this, MainActivity.class);
-            startActivity(intent);
-            finish();
-        } else {
-            Toast.makeText(this, "Sai tài khoản hoặc mật khẩu", Toast.LENGTH_SHORT).show();
-        }
+                                startActivity(new Intent(LoginActivity.this, MainActivity.class));
+                                finish();
+                            } else {
+                                // Chưa xác thực -> Đăng xuất tạm thời và thông báo
+                                mAuth.signOut();
+                                Toast.makeText(LoginActivity.this,
+                                        "Tài khoản chưa được xác thực! Vui lòng kiểm tra hộp thư Email để kích hoạt.",
+                                        Toast.LENGTH_LONG).show();
+                            }
+                        }
+                    } else {
+                        Toast.makeText(LoginActivity.this,
+                                "Sai tài khoản hoặc mật khẩu!",
+                                Toast.LENGTH_SHORT).show();
+                    }
+                });
     }
 }
