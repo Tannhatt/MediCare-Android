@@ -1,6 +1,5 @@
 package com.example.medicare;
-import android.content.Context;
-import android.content.SharedPreferences;
+
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.util.Patterns;
@@ -12,10 +11,12 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
+import com.google.firebase.auth.FirebaseAuth;
 
 public class ForgotPasswordActivity extends AppCompatActivity {
-    private TextInputLayout layoutForgotIdentifier, layoutForgotNewPassword, layoutForgotConfirmPassword;
-    private TextInputEditText edtForgotIdentifier, edtForgotNewPassword, edtForgotConfirmPassword;
+
+    private TextInputLayout layoutForgotEmail;
+    private TextInputEditText edtForgotEmail;
     private MaterialButton btnResetPasswordSubmit;
     private TextView tvBackToLoginFromForgot;
 
@@ -29,14 +30,8 @@ public class ForgotPasswordActivity extends AppCompatActivity {
     }
 
     private void initViews() {
-        layoutForgotIdentifier = findViewById(R.id.layoutForgotIdentifier);
-        layoutForgotNewPassword = findViewById(R.id.layoutForgotNewPassword);
-        layoutForgotConfirmPassword = findViewById(R.id.layoutForgotConfirmPassword);
-
-        edtForgotIdentifier = findViewById(R.id.edtForgotIdentifier);
-        edtForgotNewPassword = findViewById(R.id.edtForgotNewPassword);
-        edtForgotConfirmPassword = findViewById(R.id.edtForgotConfirmPassword);
-
+        layoutForgotEmail = findViewById(R.id.layoutForgotEmail);
+        edtForgotEmail = findViewById(R.id.edtForgotEmail);
         btnResetPasswordSubmit = findViewById(R.id.btnResetPasswordSubmit);
         tvBackToLoginFromForgot = findViewById(R.id.tvBackToLoginFromForgot);
     }
@@ -46,67 +41,49 @@ public class ForgotPasswordActivity extends AppCompatActivity {
         tvBackToLoginFromForgot.setOnClickListener(v -> finish());
     }
 
-    private void clearErrors() {
-        layoutForgotIdentifier.setError(null);
-        layoutForgotNewPassword.setError(null);
-        layoutForgotConfirmPassword.setError(null);
-    }
-
     private void handleResetPassword() {
-        clearErrors();
+        if (layoutForgotEmail != null) {
+            layoutForgotEmail.setError(null);
+        }
 
-        String inputId = edtForgotIdentifier.getText() != null ? edtForgotIdentifier.getText().toString().trim().toLowerCase() : "";
-        String newPassword = edtForgotNewPassword.getText() != null ? edtForgotNewPassword.getText().toString().trim() : "";
-        String confirmPassword = edtForgotConfirmPassword.getText() != null ? edtForgotConfirmPassword.getText().toString().trim() : "";
+        String email = edtForgotEmail.getText() != null ? edtForgotEmail.getText().toString().trim().toLowerCase() : "";
 
-        if (TextUtils.isEmpty(inputId)) {
-            layoutForgotIdentifier.setError("Vui lòng nhập Email hoặc Username");
-            edtForgotIdentifier.requestFocus();
+        // 1. Kiểm tra trống
+        if (TextUtils.isEmpty(email)) {
+            layoutForgotEmail.setError("Vui lòng nhập Email");
+            edtForgotEmail.requestFocus();
             return;
         }
 
-        if (TextUtils.isEmpty(newPassword)) {
-            layoutForgotNewPassword.setError("Vui lòng nhập mật khẩu mới");
-            edtForgotNewPassword.requestFocus();
+        // 2. Kiểm tra định dạng Email
+        if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+            layoutForgotEmail.setError("Email không đúng định dạng (VD: user@gmail.com)");
+            edtForgotEmail.requestFocus();
             return;
         }
 
-        if (newPassword.length() < 6) {
-            layoutForgotNewPassword.setError("Mật khẩu phải từ 6 ký tự trở lên");
-            edtForgotNewPassword.requestFocus();
-            return;
-        }
+        // 3. Gửi yêu cầu đến Firebase
+        FirebaseAuth.getInstance().sendPasswordResetEmail(email)
+                .addOnCompleteListener(task -> {
+                    if (task.isSuccessful()) {
+                        Toast.makeText(ForgotPasswordActivity.this,
+                                "Đã gửi email khôi phục! Vui lòng kiểm tra hộp thư " + email,
+                                Toast.LENGTH_LONG).show();
+                        finish();
+                    } else {
+                        Exception exception = task.getException();
 
-        if (TextUtils.isEmpty(confirmPassword)) {
-            layoutForgotConfirmPassword.setError("Vui lòng xác nhận lại mật khẩu");
-            edtForgotConfirmPassword.requestFocus();
-            return;
-        }
-
-        if (!newPassword.equals(confirmPassword)) {
-            layoutForgotConfirmPassword.setError("Mật khẩu xác nhận không khớp");
-            edtForgotConfirmPassword.requestFocus();
-            return;
-        }
-
-        SharedPreferences userAccounts = getSharedPreferences("MediCare_Users", Context.MODE_PRIVATE);
-
-        // Kiểm tra tài khoản tồn tại (qua Email hoặc Username)
-        String targetEmail = inputId;
-        if (!Patterns.EMAIL_ADDRESS.matcher(inputId).matches()) {
-            targetEmail = userAccounts.getString("user_" + inputId, null);
-        }
-
-        if (targetEmail == null || !userAccounts.contains(targetEmail)) {
-            layoutForgotIdentifier.setError("Không tìm thấy tài khoản tương ứng!");
-            edtForgotIdentifier.requestFocus();
-            return;
-        }
-
-        // Cập nhật mật khẩu mới vào SharedPreferences
-        userAccounts.edit().putString(targetEmail, newPassword).apply();
-
-        Toast.makeText(this, "Đặt lại mật khẩu thành công!", Toast.LENGTH_SHORT).show();
-        finish(); // Đóng màn hình khôi phục
+                        // Hiển thị lỗi trực tiếp lên giao diện TextInputLayout
+                        if (exception instanceof com.google.firebase.auth.FirebaseAuthInvalidUserException) {
+                            layoutForgotEmail.setError("Email này chưa được đăng ký tài khoản!");
+                            edtForgotEmail.requestFocus();
+                        } else if (exception instanceof com.google.firebase.auth.FirebaseAuthInvalidCredentialsException) {
+                            layoutForgotEmail.setError("Địa chỉ Email không hợp lệ!");
+                            edtForgotEmail.requestFocus();
+                        } else {
+                            layoutForgotEmail.setError("Không thể gửi email. Vui lòng kiểm tra kết nối mạng!");
+                        }
+                    }
+                });
     }
 }

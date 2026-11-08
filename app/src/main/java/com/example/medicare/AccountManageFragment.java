@@ -23,8 +23,8 @@ public class AccountManageFragment extends Fragment {
 
     private TextView tvProfileDisplayName, tvProfileUsername, tvProfileEmail, tvProfilePhone;
     private TextView tvHeightValue, tvWeightValue, tvBloodTypeValue;
-    private TextInputEditText edtOldPassword, edtNewPassword;
-    private TextInputLayout layoutOldPassword, layoutNewPassword;
+    private TextInputEditText edtOldPassword;
+    private TextInputLayout layoutOldPassword;
     private MaterialButton btnUpdatePassword, btnLogout;
 
     private SharedPreferences userPrefs, userAccounts;
@@ -83,9 +83,7 @@ public class AccountManageFragment extends Fragment {
         tvBloodTypeValue = view.findViewById(R.id.tvBloodTypeValue);
 
         edtOldPassword = view.findViewById(R.id.edtOldPassword_manager);
-        edtNewPassword = view.findViewById(R.id.edtNewPassword_manager);
         layoutOldPassword = view.findViewById(R.id.layoutOldPassword);
-        layoutNewPassword = view.findViewById(R.id.layoutNewPassword);
 
         btnUpdatePassword = view.findViewById(R.id.btnUpdatePassword_manager);
         btnLogout = view.findViewById(R.id.btnLogout_manager);
@@ -110,37 +108,56 @@ public class AccountManageFragment extends Fragment {
 
     private void handleChangePassword() {
         String oldPass = edtOldPassword.getText() != null ? edtOldPassword.getText().toString().trim() : "";
-        String newPass = edtNewPassword.getText() != null ? edtNewPassword.getText().toString().trim() : "";
 
         if (layoutOldPassword != null) layoutOldPassword.setError(null);
-        if (layoutNewPassword != null) layoutNewPassword.setError(null);
 
         if (TextUtils.isEmpty(oldPass)) {
-            if (layoutOldPassword != null) layoutOldPassword.setError("Vui lòng nhập mật khẩu cũ");
+            if (layoutOldPassword != null) layoutOldPassword.setError("Vui lòng nhập mật khẩu cũ để xác nhận");
             return;
         }
 
-        if (TextUtils.isEmpty(newPass) || newPass.length() < 6) {
-            if (layoutNewPassword != null) layoutNewPassword.setError("Mật khẩu mới phải từ 6 ký tự trở lên");
-            return;
-        }
+        com.google.firebase.auth.FirebaseUser user = com.google.firebase.auth.FirebaseAuth.getInstance().getCurrentUser();
 
-        String savedPass = userAccounts.getString(currentEmail, "");
+        if (user != null && user.getEmail() != null) {
+            com.google.firebase.auth.AuthCredential credential =
+                    com.google.firebase.auth.EmailAuthProvider.getCredential(user.getEmail(), oldPass);
 
-        if (oldPass.equals(savedPass)) {
-            userAccounts.edit().putString(currentEmail, newPass).apply();
-            Toast.makeText(getContext(), "Đổi mật khẩu thành công!", Toast.LENGTH_SHORT).show();
+            // 1. Xác thực lại bằng mật khẩu cũ
+            user.reauthenticate(credential).addOnCompleteListener(task -> {
+                if (task.isSuccessful()) {
 
-            edtOldPassword.setText("");
-            edtNewPassword.setText("");
-        } else {
-            if (layoutOldPassword != null) layoutOldPassword.setError("Mật khẩu cũ không chính xác");
+                    // 2. Gửi Email chứa link đổi mật khẩu
+                    com.google.firebase.auth.FirebaseAuth.getInstance()
+                            .sendPasswordResetEmail(user.getEmail())
+                            .addOnCompleteListener(emailTask -> {
+                                if (emailTask.isSuccessful()) {
+                                    Toast.makeText(getContext(), "Đã gửi link đổi mật khẩu! Vui lòng kiểm tra Email của bạn.", Toast.LENGTH_LONG).show();
+
+                                    // Xóa trống ô nhập
+                                    edtOldPassword.setText("");
+                                    edtOldPassword.clearFocus();
+                                } else {
+                                    Toast.makeText(getContext(), "Lỗi gửi email: " + emailTask.getException().getMessage(), Toast.LENGTH_SHORT).show();
+                                }
+                            });
+
+                } else {
+                    if (layoutOldPassword != null) layoutOldPassword.setError("Mật khẩu cũ không chính xác");
+                }
+            });
         }
     }
 
     private void handleLogout() {
-        userPrefs.edit().clear().apply();
+        // 1. Đăng xuất khỏi Firebase
+        com.google.firebase.auth.FirebaseAuth.getInstance().signOut();
 
+        // 2. Xóa trạng thái đăng nhập ở SharedPreferences
+        if (userPrefs != null) {
+            userPrefs.edit().clear().apply();
+        }
+
+        // 3. Chuyển về màn hình Login
         Intent intent = new Intent(requireActivity(), LoginActivity.class);
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         startActivity(intent);
