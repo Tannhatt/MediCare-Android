@@ -150,4 +150,59 @@
         <item name="android:textColorHint">@color/mdc_text_hint</item>
     </style>
 
+
+
+    <style name="MediCare.Text.SOS" parent="MediCare.Text.Title">
+        <item name="android:textColor">@color/mdc_error</item>
+        <item name="android:textSize">@dimen/text_display_size</item>
+    </style>
+
+
+
+    <style name="MediCare.Text.Subtitle" parent="MediCare.Text.Body">
+        <item name="android:textSize">@dimen/text_subtitle_size</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/mdc_text_title</item>
+    </style>
+
+    <style name="MediCare.Text.Heading" parent="MediCare.Text.Title">
+        <item name="android:textSize">@dimen/text_heading_size</item>
+    </style>
+
+
+
+
+    <style name="MediCare.Button.SOS" parent="Widget.AppCompat.Button">
+        <item name="android:backgroundTint">@color/mdc_error</item>
+        <item name="android:textColor">@color/mdc_sos_text</item>
+        <item name="android:textSize">@dimen/sos_button_text_size</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:elevation">@dimen/sos_button_elevation</item>
+        <item name="cornerRadius">@dimen/button_corner_radius_large</item>
+        <item name="android:letterSpacing">0.05</item>
+    </style>
+
+    <style name="MediCare.Button.Outline" parent="Widget.AppCompat.Button.Borderless">
+        <item name="android:background">@drawable/bg_button_outline</item>
+        <item name="android:textColor">@color/mdc_primary</item>
+        <item name="android:textSize">@dimen/text_body_size</item>
+        <item name="android:minHeight">@dimen/button_height_small</item>
+        <item name="android:paddingStart">@dimen/spacing_md</item>
+        <item name="android:paddingEnd">@dimen/spacing_md</item>
+    </style>
+
+    <style name="MediCare.Button.Danger" parent="MediCare.Button.Primary">
+        <item name="android:backgroundTint">@color/mdc_error</item>
+    </style>
+
+    <!-- ========== CARD STYLE ========== -->
+
+
+    <!-- ========== TOOLBAR ========== -->
+    <style name="MediCare.Toolbar" parent="Widget.AppCompat.Toolbar">
+        <item name="android:background">@color/mdc_primary</item>
+        <item name="titleTextColor">@color/mdc_white</item>
+        <item name="android:elevation">@dimen/spacing_xs</item>
+    </style>
+
 </resources>

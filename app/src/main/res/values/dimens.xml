@@ -41,4 +41,48 @@
     <dimen name="margin_padding">16dp</dimen>
     <dimen name="margin_padding_small">8dp</dimen>
 
+
+
+    <dimen name="margin_padding_large">24dp</dimen>
+    <dimen name="text_title_size">22sp</dimen>
+    <dimen name="text_body_size">14sp</dimen>
+
+
+    <dimen name="sos_button_size">220dp</dimen>
+    <dimen name="sos_button_inner_size">180dp</dimen>
+    <dimen name="sos_button_text_size">28sp</dimen>
+    <dimen name="sos_button_elevation">12dp</dimen>
+
+
+
+    <dimen name="button_height_small">40dp</dimen>
+
+    <dimen name="button_corner_radius_large">100dp</dimen>
+
+
+
+    <dimen name="icon_size_large">48dp</dimen>
+    <dimen name="icon_size_xlarge">64dp</dimen>
+    <dimen name="icon_size_huge">96dp</dimen>
+
+
+
+    <dimen name="card_padding">16dp</dimen>
+
+
+
+    <dimen name="spacing_xl">32dp</dimen>
+
+
+    <dimen name="text_caption_size">12sp</dimen>
+    <dimen name="text_subtitle_size">16sp</dimen>
+    <dimen name="text_heading_size">20sp</dimen>
+    <dimen name="text_display_size">32sp</dimen>
+
+
+    <dimen name="item_tip_height">88dp</dimen>
+    <dimen name="divider_height">1dp</dimen>
+    <dimen name="image_detail_height">200dp</dimen>
+
+
 </resources>
