@@ -9,7 +9,7 @@ import androidx.room.RoomDatabase;
 import java.util.ArrayList;
 import java.util.List;
 
-@Database(entities = {ProductEntity.class, OrderEntity.class}, version = 1, exportSchema = false)
+@Database(entities = {ProductEntity.class, OrderEntity.class}, version = 2, exportSchema = false)
 public abstract class PharmacyDatabase extends RoomDatabase {
 
     private static PharmacyDatabase instance;
@@ -37,15 +37,15 @@ public abstract class PharmacyDatabase extends RoomDatabase {
         List<ProductEntity> list = new ArrayList<>();
 
         // 1. NHÓM THUỐC KHÔNG KÊ ĐƠN (6 sản phẩm)
-        list.add(new ProductEntity("OTC01", "Panadol Extra Giảm Đau Hạ Sốt", "Thuốc không kê đơn", 45000, 52000, "💊", "Hộp 15 vỉ x 10 viên", 13, "Giảm đau đầu, đau cơ, hạ sốt nhanh chứa Paracetamol & Caffeine."));
-        list.add(new ProductEntity("OTC02", "Efferalgan 500mg Viên Sủi Hạ Sốt", "Thuốc không kê đơn", 68000, 75000, "🫧", "Hộp 4 vỉ x 4 viên sủi", 9, "Viên sủi giảm đau hạ sốt vị cam dễ uống, hấp thu nhanh."));
-        list.add(new ProductEntity("OTC03", "Gaviscon Hỗn Dịch Dạ Dày", "Thuốc không kê đơn", 145000, 165000, "🧪", "Hộp 24 gói x 10ml", 12, "Giảm nhanh triệu chứng trào ngược dạ dày, ợ nóng, khó tiêu."));
-        list.add(new ProductEntity("OTC04", "Siro Ho Bảo Thanh NS", "Thuốc không kê đơn", 55000, 62000, "🍯", "Chai 125ml", 11, "Bổ phế, trừ ho, hóa đờm, giảm đau rát họng từ thảo dược."));
-        list.add(new ProductEntity("OTC05", "Nước Muối Sinh Lý Natri Clorid 0.9%", "Thuốc không kê đơn", 15000, 18000, "💧", "Chai 500ml", 16, "Súc miệng họng, rửa vết thương và vệ sinh mũi hàng ngày."));
-        list.add(new ProductEntity("OTC06", "Thuốc Nhỏ Mắt V.Rohto Vitamin", "Thuốc không kê đơn", 52000, 60000, "👁️", "Chai 13ml", 13, "Bổ sung Vitamin E, B6 giúp giảm mỏi mắt, khô mắt khi dùng máy tính."));
+        list.add(new ProductEntity("OTC01", "Panadol Extra Giảm Đau Hạ Sốt", "Thuốc không kê đơn", 45000, 52000, "💊", "panadol.jpge", 13, "Giảm đau đầu, đau cơ, hạ sốt nhanh chứa Paracetamol & Caffeine."));
+        list.add(new ProductEntity("OTC02", "Efferalgan 500mg Viên Sủi Hạ Sốt", "Thuốc không kê đơn", 68000, 75000, "🫧", "efferalgan.jpg", 9, "Viên sủi giảm đau hạ sốt vị cam dễ uống, hấp thu nhanh."));
+        list.add(new ProductEntity("OTC03", "Gaviscon Hỗn Dịch Dạ Dày", "Thuốc không kê đơn", 145000, 165000, "🧪", "gaviscon.jpg", 12, "Giảm nhanh triệu chứng trào ngược dạ dày, ợ nóng, khó tiêu."));
+        list.add(new ProductEntity("OTC04", "Siro Ho Bảo Thanh NS", "Thuốc không kê đơn", 55000, 62000, "🍯", "sirohons.jpg", 11, "Bổ phế, trừ ho, hóa đờm, giảm đau rát họng từ thảo dược."));
+        list.add(new ProductEntity("OTC05", "Nước Muối Sinh Lý Natri Clorid 0.9%", "Thuốc không kê đơn", 15000, 18000, "💧", "nuocmuoisinhly.jpg", 16, "Súc miệng họng, rửa vết thương và vệ sinh mũi hàng ngày."));
+        list.add(new ProductEntity("OTC06", "Thuốc Nhỏ Mắt V.Rohto Vitamin", "Thuốc không kê đơn", 52000, 60000, "👁️", "vrohto.jpg", 13, "Bổ sung Vitamin E, B6 giúp giảm mỏi mắt, khô mắt khi dùng máy tính."));
 
         // 2. NHÓM VITAMIN & TPCN (5 sản phẩm)
-        list.add(new ProductEntity("VIT01", "Vitamin C 1000mg Tăng Đề Kháng", "Vitamin & TPCN", 120000, 150000, "🍊", "Tuýp 20 viên sủi", 20, "Tăng cường hệ miễn dịch, chống oxy hóa và giảm mệt mỏi."));
+        list.add(new ProductEntity("VIT01", "Vitamin C 1000mg Tăng Đề Kháng", "Vitamin & TPCN", 120000, 150000, "🍊", "vitamincdekhang.jpg", 20, "Tăng cường hệ miễn dịch, chống oxy hóa và giảm mệt mỏi."));
         list.add(new ProductEntity("VIT02", "Dầu Cá Omega 3 Fish Oil 1000mg", "Vitamin & TPCN", 320000, 380000, "🐟", "Lọ 100 viên nang mềm", 15, "Bổ sung EPA & DHA tốt cho tim mạch, trí não và thị lực."));
         list.add(new ProductEntity("VIT03", "Viên Uống Bổ Não Hoạt Huyết Dưỡng Não", "Vitamin & TPCN", 115000, 135000, "🧠", "Hộp 5 vỉ x 20 viên", 14, "Tăng cường tuần hoàn máu não, cải thiện trí nhớ và giấc ngủ."));
         list.add(new ProductEntity("VIT04", "Canxi Hữu Cơ & Vitamin D3 K2", "Vitamin & TPCN", 260000, 310000, "🦴", "Lọ 60 viên nén", 16, "Hỗ trợ xương chắc khỏe, phòng ngừa loãng xương cho người lớn."));

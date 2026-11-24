@@ -90,7 +90,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
-                            android:background="#E0F2F1"
+                            android:background="#FFFFFF "
                             android:paddingHorizontal="12dp"
                             android:paddingVertical="4dp"
                             android:textColor="@color/mdc_primary"

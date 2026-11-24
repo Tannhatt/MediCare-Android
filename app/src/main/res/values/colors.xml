@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="mdc_primary">#00897B</color>          <!-- Xanh Ngọc - Màu chủ đạo -->
+    <color name="mdc_primary">#007A6E</color>          <!-- Xanh Ngọc - Màu chủ đạo -->
     <color name="mdc_primary_dark">#00695C</color>     <!-- Xanh Ngọc đậm (Status bar) -->
     <color name="mdc_primary_light">#E0F2F1</color>    <!-- Xanh Ngọc nhạt (Background phụ, chip) -->
     <color name="mdc_background">#F5F7FA</color>       <!-- Nền chính của ứng dụng -->
