@@ -57,9 +57,12 @@ public class AccountManageFragment extends Fragment {
         }
 
         if (btnHistoryOrders != null) {
-            btnHistoryOrders.setOnClickListener(v ->
-                    Toast.makeText(getContext(), "Tính năng Lịch sử đặt hàng đang phát triển", Toast.LENGTH_SHORT).show()
-            );
+            btnHistoryOrders.setOnClickListener(v -> {
+                getParentFragmentManager().beginTransaction()
+                        .replace(R.id.fragment_container, new OrderHistoryFragment())
+                        .addToBackStack(null)
+                        .commit();
+            });
         }
 
         if (btnSavedArticles != null) {

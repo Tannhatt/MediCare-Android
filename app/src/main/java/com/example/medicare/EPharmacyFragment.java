@@ -1,5 +1,6 @@
 package com.example.medicare;
 
+import android.app.AlertDialog;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -17,6 +18,8 @@ import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.material.chip.Chip;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -24,9 +27,11 @@ public class EPharmacyFragment extends Fragment {
 
     private RecyclerView rvProducts;
     private PharmacyProductAdapter adapter;
-    private List<MedicineProduct> allProducts = new ArrayList<>();
+    private List<ProductEntity> allDbProducts = new ArrayList<>();
     private TextView tvCartBadge;
-    private int cartItemCount = 0;
+
+    private String selectedCategory = "ALL";
+    private String searchKeyword = "";
 
     @Nullable
     @Override
@@ -43,10 +48,14 @@ public class EPharmacyFragment extends Fragment {
 
         tvCartBadge = view.findViewById(R.id.tvCartBadge);
 
+        // Nút mở màn hình Giỏ hàng
         View btnOpenCart = view.findViewById(R.id.btnOpenCart);
         if (btnOpenCart != null) {
             btnOpenCart.setOnClickListener(v -> {
-                Toast.makeText(getContext(), "🛒 Giỏ hàng hiện có " + cartItemCount + " sản phẩm", Toast.LENGTH_SHORT).show();
+                getParentFragmentManager().beginTransaction()
+                        .replace(R.id.fragment_container, new CartFragment())
+                        .addToBackStack(null)
+                        .commit();
             });
         }
 
@@ -55,19 +64,21 @@ public class EPharmacyFragment extends Fragment {
             rvProducts.setLayoutManager(new GridLayoutManager(requireContext(), 2));
         }
 
-        initProductData();
+        // Tải toàn bộ danh mục sản phẩm từ Room Database
+        PharmacyDatabase db = PharmacyDatabase.getInstance(requireContext());
+        allDbProducts = db.pharmacyDao().getAllProducts();
 
-        adapter = new PharmacyProductAdapter(allProducts, new PharmacyProductAdapter.OnProductClickListener() {
+        adapter = new PharmacyProductAdapter(convertToMedicineList(allDbProducts), new PharmacyProductAdapter.OnProductClickListener() {
             @Override
             public void onProductClick(MedicineProduct product) {
-                Toast.makeText(getContext(), "🔍 " + product.getName() + " - Giá: " + product.getFormattedPrice(), Toast.LENGTH_SHORT).show();
+                showProductDetailDialog(product);
             }
 
             @Override
             public void onAddToCartClick(MedicineProduct product) {
-                cartItemCount++;
+                CartManager.getInstance().addToCart(product);
                 updateCartBadge();
-                Toast.makeText(getContext(), "✅ Đã thêm 1 " + product.getName() + " vào giỏ!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(getContext(), "✅ Đã thêm " + product.getName() + " vào giỏ!", Toast.LENGTH_SHORT).show();
             }
         });
 
@@ -75,50 +86,118 @@ public class EPharmacyFragment extends Fragment {
             rvProducts.setAdapter(adapter);
         }
 
+        // Kích hoạt bộ lọc Chip theo chuyên mục
+        setupCategoryChips(view);
+
+        // Kích hoạt thanh tìm kiếm
         EditText edtSearch = view.findViewById(R.id.edtSearchProduct);
         if (edtSearch != null) {
             edtSearch.addTextChangedListener(new TextWatcher() {
                 @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
                 @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
-                    filterProducts(s.toString());
+                    searchKeyword = s.toString().trim().toLowerCase();
+                    applyFilter();
                 }
                 @Override public void afterTextChanged(Editable s) {}
             });
         }
+
+        updateCartBadge();
     }
 
-    private void updateCartBadge() {
-        if (tvCartBadge != null) {
-            if (cartItemCount > 0) {
-                tvCartBadge.setText(String.valueOf(cartItemCount));
-                tvCartBadge.setVisibility(View.VISIBLE);
-            } else {
-                tvCartBadge.setVisibility(View.GONE);
-            }
+    @Override
+    public void onResume() {
+        super.onResume();
+        updateCartBadge();
+    }
+
+    private void setupCategoryChips(View view) {
+        Chip chipAll = view.findViewById(R.id.chipCatAll);
+        Chip chipOTC = view.findViewById(R.id.chipCatOTC);
+        Chip chipVitamins = view.findViewById(R.id.chipCatVitamins);
+        Chip chipDevice = view.findViewById(R.id.chipCatDevice);
+
+        if (chipAll != null) {
+            chipAll.setOnClickListener(v -> {
+                selectedCategory = "ALL";
+                applyFilter();
+            });
+        }
+        if (chipOTC != null) {
+            chipOTC.setOnClickListener(v -> {
+                selectedCategory = "Thuốc không kê đơn";
+                applyFilter();
+            });
+        }
+        if (chipVitamins != null) {
+            chipVitamins.setOnClickListener(v -> {
+                selectedCategory = "Vitamin & TPCN";
+                applyFilter();
+            });
+        }
+        if (chipDevice != null) {
+            chipDevice.setOnClickListener(v -> {
+                selectedCategory = "Thiết bị y tế";
+                applyFilter();
+            });
         }
     }
 
-    private void filterProducts(String query) {
-        if (query.trim().isEmpty()) {
-            adapter.updateList(allProducts);
-            return;
-        }
-
+    private void applyFilter() {
         List<MedicineProduct> filtered = new ArrayList<>();
-        for (MedicineProduct p : allProducts) {
-            if (p.getName().toLowerCase().contains(query.toLowerCase()) || p.getCategory().toLowerCase().contains(query.toLowerCase())) {
-                filtered.add(p);
+        for (ProductEntity entity : allDbProducts) {
+            boolean matchCategory = selectedCategory.equals("ALL") || entity.getCategory().equalsIgnoreCase(selectedCategory);
+            boolean matchKeyword = searchKeyword.isEmpty()
+                    || entity.getName().toLowerCase().contains(searchKeyword)
+                    || entity.getCategory().toLowerCase().contains(searchKeyword);
+
+            if (matchCategory && matchKeyword) {
+                filtered.add(entity.toMedicineProduct());
             }
         }
         adapter.updateList(filtered);
     }
 
-    private void initProductData() {
-        allProducts.clear();
-        allProducts.add(new MedicineProduct("1", "Panadol Extra Giảm Đau Hạ Sốt", "Thuốc không kê đơn", 45000, 52000, "💊", "Hộp 15 vỉ x 10 viên", 13));
-        allProducts.add(new MedicineProduct("2", "Vitamin C 1000mg Tăng Đề Kháng", "Vitamin & TPCN", 120000, 150000, "🍊", "Lọ 60 viên sủi", 20));
-        allProducts.add(new MedicineProduct("3", "Máy Đo Huyết Áp Bắp Tay Omron", "Thiết bị y tế", 850000, 980000, "🩺", "Bộ thiết bị chính hãng", 13));
-        allProducts.add(new MedicineProduct("4", "Nước Muối Sinh Lý Natri Clorid 0.9%", "Chăm sóc cá nhân", 15000, 18000, "💧", "Chai 500ml", 16));
-        allProducts.add(new MedicineProduct("5", "Khẩu Trang Y Tế 4 Lớp Kháng Khuẩn", "Thiết bị y tế", 35000, 45000, "😷", "Hộp 50 cái", 22));
+    private List<MedicineProduct> convertToMedicineList(List<ProductEntity> entities) {
+        List<MedicineProduct> list = new ArrayList<>();
+        for (ProductEntity e : entities) {
+            list.add(e.toMedicineProduct());
+        }
+        return list;
+    }
+
+    private void showProductDetailDialog(MedicineProduct product) {
+        String desc = "";
+        for (ProductEntity e : allDbProducts) {
+            if (e.getId().equals(product.getId())) {
+                desc = e.getDescription();
+                break;
+            }
+        }
+        new AlertDialog.Builder(requireContext())
+                .setTitle(product.getIcon() + " " + product.getName())
+                .setMessage("• Phân loại: " + product.getCategory()
+                        + "\n• Quy cách: " + product.getUnit()
+                        + "\n• Giá bán: " + product.getFormattedPrice()
+                        + "\n\n📋 Công dụng:\n" + desc)
+                .setPositiveButton("🛒 Thêm vào giỏ", (dialog, which) -> {
+                    CartManager.getInstance().addToCart(product);
+                    updateCartBadge();
+                    Toast.makeText(getContext(), "✅ Đã thêm vào giỏ hàng!", Toast.LENGTH_SHORT).show();
+                })
+                .setNegativeButton("Đóng", null)
+                .show();
+    }
+
+    private void updateCartBadge() {
+        int count = CartManager.getInstance().getTotalItemCount();
+        if (tvCartBadge != null) {
+            if (count > 0) {
+                tvCartBadge.setText(String.valueOf(count));
+                tvCartBadge.setVisibility(View.VISIBLE);
+            } else {
+                tvCartBadge.setVisibility(View.GONE);
+            }
+        }
     }
 }
