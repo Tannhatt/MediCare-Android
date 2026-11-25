@@ -73,7 +73,7 @@
                     android:textColor="@color/mdc_primary"
                     android:textSize="12sp"
                     android:textStyle="bold"
-                    tools:text="⏰ 08:00" />
+                    tools:text="08:00" />
             </LinearLayout>
         </LinearLayout>
 

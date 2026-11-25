@@ -92,7 +92,7 @@
                 android:layout_weight="1"
                 android:textColor="#757575"
                 android:textSize="12sp"
-                tools:text="👨‍⚕️ BS. Nguyễn Văn B • 15/10/2026" />
+                tools:text="BS. Nguyễn Văn B • 15/10/2026" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnViewRecordDetail"

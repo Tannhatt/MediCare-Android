@@ -115,7 +115,7 @@
                     android:layout_marginStart="6dp"
                     android:layout_weight="1.2"
                     android:backgroundTint="@color/mdc_primary"
-                    android:text="🚀 Bật Chỉ Đường"
+                    android:text="Bật Chỉ Đường"
                     android:textSize="13sp"
                     app:cornerRadius="23dp" />
             </LinearLayout>

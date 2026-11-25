@@ -137,7 +137,7 @@
                         android:layout_marginBottom="6dp"
                         android:textColor="#212121"
                         android:textSize="13sp"
-                        tools:text="🏥 Nơi làm việc: Bệnh viện Đại học Y Dược TP.HCM" />
+                        tools:text="Nơi làm việc: Bệnh viện Đại học Y Dược TP.HCM" />
 
                     <TextView
                         android:id="@+id/tvDetailDoctorDepartment"
@@ -145,7 +145,7 @@
                         android:layout_height="wrap_content"
                         android:textColor="#212121"
                         android:textSize="13sp"
-                        tools:text="🏢 Khoa công tác: Khoa Tim mạch Can thiệp - Khu A" />
+                        tools:text="Khoa công tác: Khoa Tim mạch Can thiệp - Khu A" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 

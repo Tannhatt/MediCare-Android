@@ -67,6 +67,7 @@
                 android:background="@null"
                 android:hint="Tìm theo tên bác sĩ, chuyên khoa..."
                 android:inputType="text"
+                android:textColor="#212121"
                 android:textColorHint="#9E9E9E"
                 android:textSize="13sp" />
         </LinearLayout>

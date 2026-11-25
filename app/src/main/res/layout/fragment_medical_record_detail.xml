@@ -248,7 +248,7 @@
                 style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
-                android:text="📥 Xuất File Kết Quả PDF / Chia Sẻ Bác Sĩ"
+                android:text="Xuất File Kết Quả PDF / Chia Sẻ Bác Sĩ"
                 android:textColor="@color/mdc_primary"
                 android:textSize="13sp"
                 app:cornerRadius="25dp"

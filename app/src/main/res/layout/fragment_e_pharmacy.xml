@@ -135,21 +135,21 @@
                 style="@style/Widget.MaterialComponents.Chip.Choice"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="💊 Thuốc không kê đơn" />
+                android:text="Thuốc không kê đơn" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipCatVitamins"
                 style="@style/Widget.MaterialComponents.Chip.Choice"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="🍊 Vitamin &amp; TPCN" />
+                android:text="Vitamin &amp; TPCN" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipCatDevice"
                 style="@style/Widget.MaterialComponents.Chip.Choice"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="🩺 Thiết bị y tế" />
+                android:text="Thiết bị y tế" />
         </com.google.android.material.chip.ChipGroup>
     </HorizontalScrollView>
 

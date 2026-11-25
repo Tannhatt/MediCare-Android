@@ -40,7 +40,7 @@
         android:layout_height="match_parent"
         android:gravity="center"
         android:padding="32dp"
-        android:text="📦 Bạn chưa có đơn hàng thuốc nào.\nHãy đặt mua thuốc tại Nhà thuốc trực tuyến nhé!"
+        android:text="Bạn chưa có đơn hàng thuốc nào.\nHãy đặt mua thuốc tại Nhà thuốc trực tuyến nhé!"
         android:textColor="#757575"
         android:textSize="14sp"
         android:visibility="gone" />

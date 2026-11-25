@@ -54,7 +54,7 @@
                 android:layout_height="72dp"
                 android:background="#E8F5E9"
                 android:gravity="center"
-                android:text="💊"
+                android:text=""
                 android:textSize="36sp" />
 
             <TextView

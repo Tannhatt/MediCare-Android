@@ -41,7 +41,7 @@
                 android:background="#FFEBEE"
                 android:paddingHorizontal="8dp"
                 android:paddingVertical="3dp"
-                android:text="⚠️ Có cảnh báo dị ứng"
+                android:text="Có cảnh báo dị ứng"
                 android:textColor="#C62828"
                 android:textSize="11sp"
                 android:textStyle="bold"
@@ -88,7 +88,7 @@
                 android:layout_height="wrap_content"
                 android:textColor="#9E9E9E"
                 android:textSize="12sp"
-                tools:text="🗓 Ngày kê: 28/10/2026" />
+                tools:text="Ngày kê: 28/10/2026" />
         </LinearLayout>
 
     </LinearLayout>

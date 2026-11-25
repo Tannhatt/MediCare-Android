@@ -56,7 +56,7 @@ public abstract class PharmacyDatabase extends RoomDatabase {
         list.add(new ProductEntity("DEV02", "Nhiệt Kế Hồng Ngoại Đo Trán Microlife", "Thiết bị y tế", 690000, 790000, "microlife", "Hộp 1 thiết bị", 12, "Đo thân nhiệt không tiếp xúc trong 1 giây, cảnh báo sốt bằng màn hình đổi màu."));
         list.add(new ProductEntity("DEV03", "Máy Đo Nồng Độ Oxy Máu SpO2 Đầu Ngón Tay", "Thiết bị y tế", 240000, 300000, "oxygenspo2", "Hộp 1 máy + Pin", 20, "Đo nhanh chỉ số SpO2 và nhịp tim PR với màn hình OLED sắc nét."));
         list.add(new ProductEntity("DEV04", "Khẩu Trang Y Tế 4 Lớp Kháng Khuẩn", "Thiết bị y tế", 35000, 45000, "khautrangyte", "Hộp 50 cái", 22, "Lọc bụi mịn và vi khuẩn hiệu quả, quai đeo co giãn êm tai."));
-        list.add(new ProductEntity("DEV05", "Bộ Bông Băng Gạc Sơ Cứu Cá Nhân", "Thiết bị y tế", 65000, 80000, "banggacsocuu", "Hộp 100 miếng đa kích cỡ", 18, "Băng keo y tế vô trùng, thoáng khí, chống thấm nước cho gia đình."));
+        list.add(new ProductEntity("DEV05", "Bộ Bông Băng Gạc Sơ Cứu Cá Nhân", "Thiết bị y tế", 65000, 80000, "banggac", "Hộp 100 miếng đa kích cỡ", 18, "Băng keo y tế vô trùng, thoáng khí, chống thấm nước cho gia đình."));
 
         pharmacyDao().insertAllProducts(list);
     }

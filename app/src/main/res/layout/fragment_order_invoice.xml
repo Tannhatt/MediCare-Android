@@ -113,7 +113,7 @@
                         android:layout_marginBottom="6dp"
                         android:textColor="#616161"
                         android:textSize="13sp"
-                        tools:text="🕒 Thời gian: 24/11/2026 17:55" />
+                        tools:text="Thời gian: 24/11/2026 17:55" />
 
                     <TextView
                         android:id="@+id/tvInvoiceStatus"
@@ -123,7 +123,7 @@
                         android:textColor="#2E7D32"
                         android:textSize="13sp"
                         android:textStyle="bold"
-                        tools:text="📌 Trạng thái: Đã thanh toán trực tuyến" />
+                        tools:text="Trạng thái: Đã thanh toán trực tuyến" />
 
                     <TextView
                         android:id="@+id/tvInvoicePayment"
@@ -132,7 +132,7 @@
                         android:layout_marginBottom="6dp"
                         android:textColor="#616161"
                         android:textSize="13sp"
-                        tools:text="💳 Thanh toán: Ví điện tử MoMo / ZaloPay" />
+                        tools:text="Thanh toán: Ví điện tử MoMo / ZaloPay" />
 
                     <TextView
                         android:id="@+id/tvInvoiceCustomerInfo"
@@ -141,7 +141,7 @@
                         android:lineSpacingExtra="2dp"
                         android:textColor="#616161"
                         android:textSize="13sp"
-                        tools:text="📍 Người nhận: Nguyễn Văn A (0901234567)\nĐịa chỉ: 123 Nguyễn Văn Cừ, Q.5, TP.HCM" />
+                        tools:text="Người nhận: Nguyễn Văn A (0901234567)\nĐịa chỉ: 123 Nguyễn Văn Cừ, Q.5, TP.HCM" />
 
                     <View
                         android:layout_width="match_parent"
@@ -154,7 +154,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="8dp"
-                        android:text="💊 Danh mục sản phẩm đã mua:"
+                        android:text="Danh mục sản phẩm đã mua:"
                         android:textColor="#212121"
                         android:textSize="14sp"
                         android:textStyle="bold" />
@@ -256,7 +256,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
                 android:layout_marginTop="16dp"
-                android:text="📜 Xem Lịch Sử Đơn Hàng"
+                android:text="Xem Lịch Sử Đơn Hàng"
                 android:textColor="@color/mdc_primary"
                 app:cornerRadius="24dp"
                 app:strokeColor="@color/mdc_primary" />
@@ -268,7 +268,7 @@
                 android:layout_height="48dp"
                 android:layout_marginTop="8dp"
                 android:backgroundTint="@color/mdc_primary"
-                android:text="💊 Tiếp Tục Mua Thuốc"
+                android:text="Tiếp Tục Mua Thuốc"
                 app:cornerRadius="24dp" />
 
         </LinearLayout>

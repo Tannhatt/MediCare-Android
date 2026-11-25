@@ -1,5 +1,6 @@
 package com.example.medicare;
 
+import android.content.Context;
 import android.graphics.Color;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -43,21 +44,19 @@ public class NewsAdapter extends RecyclerView.Adapter<NewsAdapter.NewsViewHolder
         holder.tvNewsTitle.setText(article.getTitle());
         holder.tvNewsSummary.setText(article.getSummary());
 
-        // Gán hình ảnh cố định theo ID của từng bài viết
-        String id = article.getId() != null ? article.getId() : "";
-        switch (id) {
-            case "1":
-                holder.ivNewsImage.setImageResource(R.drawable.news_10thucpham);
-                break;
-            case "2":
-                holder.ivNewsImage.setImageResource(R.drawable.news_canhbaosotxuathuyet);
-                break;
-            case "3":
-                holder.ivNewsImage.setImageResource(R.drawable.news_loiichcuaviecdibo);
-                break;
-            default:
-                holder.ivNewsImage.setImageResource(R.drawable.news_10thucpham);
-                break;
+        // Tự động nạp ảnh theo tên file trong article.getIconEmoji()
+        Context context = holder.itemView.getContext();
+        String imgName = article.getIconEmoji();
+        int resId = 0;
+        if (imgName != null && !imgName.isEmpty()) {
+            resId = context.getResources().getIdentifier(imgName, "drawable", context.getPackageName());
+        }
+
+        if (resId != 0) {
+            holder.ivNewsImage.setImageResource(resId);
+        } else {
+            // Ảnh dự phòng nếu bạn chưa kịp dán file .png mới vào drawable
+            holder.ivNewsImage.setImageResource(R.drawable.news_10thucpham);
         }
 
         if (article.isSaved()) {

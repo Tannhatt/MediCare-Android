@@ -71,6 +71,7 @@
                     android:background="@null"
                     android:hint="Nhập tên nhà thuốc hoặc quận/huyện..."
                     android:inputType="text"
+                    android:textColor="#212121"
                     android:textColorHint="#9E9E9E"
                     android:textSize="13sp" />
             </LinearLayout>
