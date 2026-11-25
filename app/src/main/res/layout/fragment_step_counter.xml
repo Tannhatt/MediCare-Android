@@ -107,7 +107,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="📍 Quãng đường"
+                        android:text="Quãng đường"
                         android:textSize="12sp" />
 
                     <TextView
@@ -140,7 +140,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="🔥 Calo tiêu hao"
+                        android:text="Calo tiêu hao"
                         android:textSize="12sp" />
 
                     <TextView
@@ -173,7 +173,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="⏱️ Thời gian"
+                        android:text="Thời gian"
                         android:textSize="12sp" />
 
                     <TextView

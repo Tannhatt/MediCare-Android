@@ -97,28 +97,28 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:checked="true"
-                    android:text="📍 Gần bạn nhất" />
+                    android:text="Gần bạn nhất" />
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipOpen247"
                     style="@style/Widget.MaterialComponents.Chip.Choice"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="🌙 Mở cửa 24/7" />
+                    android:text="Mở cửa 24/7" />
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipPharmacity"
                     style="@style/Widget.MaterialComponents.Chip.Choice"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="💊 Pharmacity" />
+                    android:text="Pharmacity" />
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipLongChau"
                     style="@style/Widget.MaterialComponents.Chip.Choice"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="💙 Long Châu" />
+                    android:text="Long Châu" />
             </com.google.android.material.chip.ChipGroup>
         </HorizontalScrollView>
 
@@ -142,7 +142,7 @@
         android:layout_gravity="bottom|center_horizontal"
         android:layout_marginBottom="20dp"
         android:backgroundTint="@color/mdc_primary"
-        android:text="🗺️ Xem Bản Đồ GPS"
+        android:text="Xem Bản Đồ GPS"
         android:textColor="@color/mdc_surface"
         app:icon="@android:drawable/ic_menu_mapmode"
         app:iconTint="@color/mdc_surface" />

@@ -20,7 +20,7 @@ public class NewsFeedFragment extends Fragment {
 
     private RecyclerView rvNews;
     private NewsAdapter adapter;
-    private List<NewsArticle> newsList = new ArrayList<>();
+    private final List<NewsArticle> newsList = new ArrayList<>();
 
     @Nullable
     @Override
@@ -62,6 +62,9 @@ public class NewsFeedFragment extends Fragment {
     }
 
     private void initNewsData() {
+        // Nếu danh sách đã được nạp trước đó (khi quay lại từ trang chi tiết) thì không nạp trùng nữa
+        if (!newsList.isEmpty()) return;
+
         newsList.add(new NewsArticle("1", "10 Thực phẩm vàng giúp ổn định huyết áp cho người cao tuổi", "Dinh dưỡng",
                 "Bổ sung các loại rau xanh, cá hồi và hạt ngũ cốc giúp bảo vệ tim mạch hiệu quả...",
                 "Huyết áp cao là nguyên nhân hàng đầu dẫn đến các bệnh lý tim mạch nguy hiểm. Theo các chuyên gia y tế, chế độ ăn uống đóng vai trò 50% trong việc kiểm soát huyết áp.\n\n1. Rau lá xanh đậm: Chứa nhiều kali giúp thận đào thải bớt natri.\n2. Cá hồi & cá béo: Giàu Omega-3 giảm viêm và hạ huyết áp.\n3. Hạt hướng dương, hạt óc chó: Bổ sung Magie cho mạch máu co giãn mượt mà.\n4. Tỏi: Chứa Allicin tăng cường tuần hoàn máu.",

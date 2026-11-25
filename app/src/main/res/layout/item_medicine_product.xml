@@ -21,14 +21,14 @@
             android:layout_height="90dp">
 
             <!-- Icon minh họa sản phẩm -->
-            <TextView
-                android:id="@+id/tvProductIcon"
+            <ImageView
+                android:id="@+id/ivProductImage"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:background="#F5F5F5"
-                android:gravity="center"
-                android:text="💊"
-                android:textSize="40sp" />
+                android:padding="8dp"
+                android:scaleType="fitCenter"
+                android:src="@android:drawable/ic_menu_gallery" />
 
             <!-- Tag Giảm Giá % -->
             <TextView

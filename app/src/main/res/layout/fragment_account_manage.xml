@@ -70,7 +70,7 @@
                         android:id="@+id/tvProfileEmail"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="📧 email@gmail.com"
+                        android:text="email@gmail.com"
                         android:textColor="#424242"
                         android:textSize="13sp" />
 
@@ -226,14 +226,14 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="🎯 Mục tiêu: Duy trì cân nặng"
+                        android:text="Mục tiêu: Duy trì cân nặng"
                         android:textColor="#37474F"
                         android:textSize="13sp" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="💧 Nước: 2.5 Lit/ngày"
+                        android:text="Nước: 2.5 Lit/ngày"
                         android:textColor="#0288D1"
                         android:textSize="13sp"
                         android:textStyle="bold" />
@@ -271,7 +271,7 @@
                     android:layout_height="wrap_content"
                     android:background="?attr/selectableItemBackground"
                     android:padding="16dp"
-                    android:text="📋 Lịch sử đơn thuốc đã sử dụng"
+                    android:text="Lịch sử đơn thuốc đã sử dụng"
                     android:textColor="#212121"
                     android:textSize="14sp" />
 
@@ -286,7 +286,7 @@
                     android:layout_height="wrap_content"
                     android:background="?attr/selectableItemBackground"
                     android:padding="16dp"
-                    android:text="🛒 Lịch sử đặt thuốc &amp; Đơn hàng"
+                    android:text="Lịch sử đặt thuốc &amp; Đơn hàng"
                     android:textColor="#212121"
                     android:textSize="14sp" />
 
@@ -301,7 +301,7 @@
                     android:layout_height="wrap_content"
                     android:background="?attr/selectableItemBackground"
                     android:padding="16dp"
-                    android:text="🔖 Bài viết Y tế đã lưu"
+                    android:text="Bài viết Y tế đã lưu"
                     android:textColor="#212121"
                     android:textSize="14sp" />
             </LinearLayout>

@@ -5,6 +5,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -77,6 +78,22 @@ public class PharmacyProductAdapter extends RecyclerView.Adapter<PharmacyProduct
                 if (listener != null) listener.onAddToCartClick(p);
             });
         }
+
+        // Trong onBindViewHolder: nạp ảnh theo tên file lưu trong p.getIcon()
+        android.content.Context context = holder.itemView.getContext();
+        String imageName = p.getIcon(); // Ví dụ: "img_panadol"
+        int resId = 0;
+
+        if (imageName != null && !imageName.isEmpty()) {
+            resId = context.getResources().getIdentifier(imageName, "drawable", context.getPackageName());
+        }
+
+        if (resId != 0) {
+            holder.ivProductImage.setImageResource(resId);
+        } else {
+            // Ảnh mặc định nếu sản phẩm chưa được gắn ảnh thật
+            holder.ivProductImage.setImageResource(android.R.drawable.ic_menu_gallery);
+        }
     }
 
     @Override
@@ -86,11 +103,12 @@ public class PharmacyProductAdapter extends RecyclerView.Adapter<PharmacyProduct
 
     static class ProductViewHolder extends RecyclerView.ViewHolder {
         TextView tvIcon, tvDiscountTag, tvName, tvUnit, tvPrice, tvOriginalPrice;
+        ImageView ivProductImage;
         Button btnAddToCart;
 
         public ProductViewHolder(@NonNull View itemView) {
             super(itemView);
-            tvIcon = itemView.findViewById(R.id.tvProductIcon);
+            ivProductImage = itemView.findViewById(R.id.ivProductImage);
             tvDiscountTag = itemView.findViewById(R.id.tvDiscountTag);
             tvName = itemView.findViewById(R.id.tvProductName);
             tvUnit = itemView.findViewById(R.id.tvProductUnit);

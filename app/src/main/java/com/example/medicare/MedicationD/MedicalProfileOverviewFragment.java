@@ -10,6 +10,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -71,6 +72,25 @@ public class MedicalProfileOverviewFragment extends Fragment {
                         .replace(R.id.fragment_container, new MedicalProfileDetailFragment())
                         .addToBackStack(null)
                         .commit();
+            });
+        }
+
+        ImageView btnBack = view.findViewById(R.id.btnBackMedicalProfile);
+        if (btnBack != null) {
+            btnBack.setOnClickListener(v -> {
+                if (getParentFragmentManager().getBackStackEntryCount() > 0) {
+                    // Trường hợp 1: Mở từ Trang chủ -> Lùi về Trang chủ
+                    getParentFragmentManager().popBackStack();
+                } else if (getActivity() != null) {
+                    // Trường hợp 2: Mở từ thanh BottomNavigation -> Chuyển về tab Trang chủ
+                    com.google.android.material.bottomnavigation.BottomNavigationView bottomNav =
+                            getActivity().findViewById(R.id.bottom_navigation); // Đổi đúng ID BottomNav của bạn nếu khác
+                    if (bottomNav != null) {
+                        bottomNav.setSelectedItemId(R.id.nav_home); // Đổi đúng ID menu Trang chủ của bạn nếu khác
+                    } else {
+                        getActivity().getOnBackPressedDispatcher().onBackPressed();
+                    }
+                }
             });
         }
     }

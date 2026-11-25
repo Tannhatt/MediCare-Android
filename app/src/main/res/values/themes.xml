@@ -6,6 +6,11 @@
         <item name="colorPrimaryVariant">@color/mdc_primary_dark</item>
         <item name="colorOnPrimary">@color/white</item>
         <item name="colorError">@color/mdc_error</item>
+
+        <!-- ÉP MÀU CHỮ NHẬP LIỆU & CHỮ CHÍNH LUÔN LÀ MÀU ĐEN RÕ NÉT -->
+        <item name="android:textColorPrimary">#212121</item>
+        <item name="android:editTextColor">#212121</item>
+        <item name="android:textColorHint">#757575</item>
     </style>
 
     <style name="Theme.MediCare" parent="Base.Theme.MediCare" />

@@ -14,8 +14,8 @@ import java.util.List;
 
 public class NewsAdapter extends RecyclerView.Adapter<NewsAdapter.NewsViewHolder> {
 
-    private List<NewsArticle> newsList;
-    private OnNewsClickListener listener;
+    private final List<NewsArticle> newsList;
+    private final OnNewsClickListener listener;
 
     public interface OnNewsClickListener {
         void onNewsClick(NewsArticle article);
@@ -40,14 +40,30 @@ public class NewsAdapter extends RecyclerView.Adapter<NewsAdapter.NewsViewHolder
 
         holder.tvNewsCategory.setText(article.getCategory().toUpperCase());
         holder.tvNewsDate.setText(article.getDate() + " • " + article.getReadTime());
-        holder.tvNewsIcon.setText(article.getIconEmoji());
         holder.tvNewsTitle.setText(article.getTitle());
         holder.tvNewsSummary.setText(article.getSummary());
 
+        // Gán hình ảnh cố định theo ID của từng bài viết
+        String id = article.getId() != null ? article.getId() : "";
+        switch (id) {
+            case "1":
+                holder.ivNewsImage.setImageResource(R.drawable.news_10thucpham);
+                break;
+            case "2":
+                holder.ivNewsImage.setImageResource(R.drawable.news_canhbaosotxuathuyet);
+                break;
+            case "3":
+                holder.ivNewsImage.setImageResource(R.drawable.news_loiichcuaviecdibo);
+                break;
+            default:
+                holder.ivNewsImage.setImageResource(R.drawable.news_10thucpham);
+                break;
+        }
+
         if (article.isSaved()) {
-            holder.btnBookmarkNews.setColorFilter(Color.parseColor("#FFC107")); // Vàng ngôi sao
+            holder.btnBookmarkNews.setColorFilter(Color.parseColor("#FFC107"));
         } else {
-            holder.btnBookmarkNews.setColorFilter(Color.parseColor("#BDBDBD")); // Xám
+            holder.btnBookmarkNews.setColorFilter(Color.parseColor("#BDBDBD"));
         }
 
         holder.itemView.setOnClickListener(v -> listener.onNewsClick(article));
@@ -60,14 +76,14 @@ public class NewsAdapter extends RecyclerView.Adapter<NewsAdapter.NewsViewHolder
     }
 
     static class NewsViewHolder extends RecyclerView.ViewHolder {
-        TextView tvNewsCategory, tvNewsDate, tvNewsIcon, tvNewsTitle, tvNewsSummary;
-        ImageView btnBookmarkNews;
+        TextView tvNewsCategory, tvNewsDate, tvNewsTitle, tvNewsSummary;
+        ImageView ivNewsImage, btnBookmarkNews;
 
         public NewsViewHolder(@NonNull View itemView) {
             super(itemView);
             tvNewsCategory = itemView.findViewById(R.id.tvNewsCategory);
             tvNewsDate = itemView.findViewById(R.id.tvNewsDate);
-            tvNewsIcon = itemView.findViewById(R.id.tvNewsIcon);
+            ivNewsImage = itemView.findViewById(R.id.ivNewsImage);
             tvNewsTitle = itemView.findViewById(R.id.tvNewsTitle);
             tvNewsSummary = itemView.findViewById(R.id.tvNewsSummary);
             btnBookmarkNews = itemView.findViewById(R.id.btnBookmarkNews);

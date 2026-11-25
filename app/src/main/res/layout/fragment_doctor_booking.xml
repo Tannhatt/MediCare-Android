@@ -80,7 +80,7 @@
         android:paddingHorizontal="16dp"
         android:paddingVertical="8dp"
         android:scrollbars="none">
-ff
+
         <com.google.android.material.chip.ChipGroup
             android:id="@+id/chipGroupSpecialty"
             android:layout_width="wrap_content"
@@ -100,28 +100,28 @@ ff
                 style="@style/Widget.MaterialComponents.Chip.Choice"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="🫀 Tim mạch" />
+                android:text="Tim mạch" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipSpecGastro"
                 style="@style/Widget.MaterialComponents.Chip.Choice"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="🩺 Tiêu hóa" />
+                android:text="Tiêu hóa" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipSpecPediatrics"
                 style="@style/Widget.MaterialComponents.Chip.Choice"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="👶 Nhi khoa" />
+                android:text="Nhi khoa" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipSpecDermatology"
                 style="@style/Widget.MaterialComponents.Chip.Choice"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="🧴 Da liễu" />
+                android:text="Da liễu" />
         </com.google.android.material.chip.ChipGroup>
     </HorizontalScrollView>
 

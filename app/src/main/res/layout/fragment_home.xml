@@ -154,13 +154,13 @@
                     android:gravity="center"
                     android:orientation="vertical">
 
-                    <TextView
-                        android:layout_width="52dp"
-                        android:layout_height="52dp"
-                        android:background="#E8F5E9"
-                        android:gravity="center"
-                        android:text="📋"
-                        android:textSize="24sp" />
+                    <!-- Thay thẻ TextView cũ bằng ImageView này -->
+                    <ImageView
+                        android:id="@+id/ivServicePrescription"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/prescription" />
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -182,13 +182,13 @@
                     android:gravity="center"
                     android:orientation="vertical">
 
-                    <TextView
-                        android:layout_width="52dp"
-                        android:layout_height="52dp"
-                        android:background="#E3F2FD"
-                        android:gravity="center"
-                        android:text="📑"
-                        android:textSize="24sp" />
+                    <!-- Thay thẻ TextView cũ bằng ImageView này -->
+                    <ImageView
+                        android:id="@+id/ivPatient"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/patient" />
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -210,13 +210,13 @@
                     android:gravity="center"
                     android:orientation="vertical">
 
-                    <TextView
-                        android:layout_width="52dp"
-                        android:layout_height="52dp"
-                        android:background="#FFF3E0"
-                        android:gravity="center"
-                        android:text="👨‍⚕️"
-                        android:textSize="24sp" />
+                    <!-- Thay thẻ TextView cũ bằng ImageView này -->
+                    <ImageView
+                        android:id="@+id/ivDoctor"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/doctor" />
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -237,13 +237,13 @@
                     android:gravity="center"
                     android:orientation="vertical">
 
-                    <TextView
-                        android:layout_width="52dp"
-                        android:layout_height="52dp"
-                        android:background="#E0F2F1"
-                        android:gravity="center"
-                        android:text="🏥"
-                        android:textSize="24sp" />
+                    <!-- Thay thẻ TextView cũ bằng ImageView này -->
+                    <ImageView
+                        android:id="@+id/ivPharmacy"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/pharmacy" />
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -264,13 +264,13 @@
                     android:gravity="center"
                     android:orientation="vertical">
 
-                    <TextView
-                        android:layout_width="52dp"
-                        android:layout_height="52dp"
-                        android:background="#F3E5F5"
-                        android:gravity="center"
-                        android:text="🛒"
-                        android:textSize="24sp" />
+                    <!-- Thay thẻ TextView cũ bằng ImageView này -->
+                    <ImageView
+                        android:id="@+id/ivShopping"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/shoppingcart" />
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -291,13 +291,13 @@
                     android:gravity="center"
                     android:orientation="vertical">
 
-                    <TextView
-                        android:layout_width="52dp"
-                        android:layout_height="52dp"
-                        android:background="#FFEBEE"
-                        android:gravity="center"
-                        android:text="🚨"
-                        android:textSize="24sp" />
+                    <!-- Thay thẻ TextView cũ bằng ImageView này -->
+                    <ImageView
+                        android:id="@+id/ivEmergency"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/emergency" />
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -330,13 +330,12 @@
                     android:orientation="horizontal"
                     android:padding="14dp">
 
-                    <TextView
-                        android:layout_width="44dp"
-                        android:layout_height="44dp"
-                        android:background="#E8F5E9"
-                        android:gravity="center"
-                        android:text="🏃"
-                        android:textSize="22sp" />
+                    <ImageView
+                        android:id="@+id/ivRunning"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/running" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -385,7 +384,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="💊 Lịch uống thuốc hôm nay"
+                    android:text="Lịch uống thuốc hôm nay"
                     android:textColor="#212121"
                     android:textSize="16sp"
                     android:textStyle="bold" />

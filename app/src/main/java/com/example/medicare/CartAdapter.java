@@ -3,6 +3,7 @@ package com.example.medicare;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -42,7 +43,21 @@ public class CartAdapter extends RecyclerView.Adapter<CartAdapter.CartViewHolder
     public void onBindViewHolder(@NonNull CartViewHolder holder, int position) {
         MedicineProduct item = cartList.get(position);
 
-        holder.tvIcon.setText(item.getIcon() != null ? item.getIcon() : "💊");
+        // Trong onBindViewHolder: thay dòng holder.tvIcon.setText(...) bằng đoạn nạp ảnh này
+        android.content.Context context = holder.itemView.getContext();
+        String imageName = item.getIcon();
+        int resId = 0;
+
+        if (imageName != null && !imageName.isEmpty()) {
+            resId = context.getResources().getIdentifier(imageName, "drawable", context.getPackageName());
+        }
+
+        if (resId != 0) {
+            holder.ivImage.setImageResource(resId);
+        } else {
+            holder.ivImage.setImageResource(android.R.drawable.ic_menu_gallery);
+        }
+
         holder.tvName.setText(item.getName());
         holder.tvUnit.setText(item.getUnit());
         holder.tvQty.setText(String.valueOf(item.getQuantity()));
@@ -81,10 +96,14 @@ public class CartAdapter extends RecyclerView.Adapter<CartAdapter.CartViewHolder
     static class CartViewHolder extends RecyclerView.ViewHolder {
         TextView tvIcon, tvName, tvUnit, tvPrice, tvQty;
         TextView btnDecrease, btnIncrease, btnRemove;
+        // Trong CartViewHolder: đổi TextView tvIcon thành ImageView ivImage
+        ImageView ivImage;
+
 
         public CartViewHolder(@NonNull View itemView) {
             super(itemView);
-            tvIcon = itemView.findViewById(R.id.tvCartItemIcon);
+            // Trong constructor CartViewHolder:
+            ivImage = itemView.findViewById(R.id.ivCartItemImage);
             tvName = itemView.findViewById(R.id.tvCartItemName);
             tvUnit = itemView.findViewById(R.id.tvCartItemUnit);
             tvPrice = itemView.findViewById(R.id.tvCartItemPrice);

@@ -175,15 +175,15 @@ public class EPharmacyFragment extends Fragment {
             }
         }
         new AlertDialog.Builder(requireContext())
-                .setTitle(product.getIcon() + " " + product.getName())
+                .setTitle(product.getName())
                 .setMessage("• Phân loại: " + product.getCategory()
                         + "\n• Quy cách: " + product.getUnit()
                         + "\n• Giá bán: " + product.getFormattedPrice()
                         + "\n\n📋 Công dụng:\n" + desc)
-                .setPositiveButton("🛒 Thêm vào giỏ", (dialog, which) -> {
+                .setPositiveButton("Thêm vào giỏ", (dialog, which) -> {
                     CartManager.getInstance().addToCart(product);
                     updateCartBadge();
-                    Toast.makeText(getContext(), "✅ Đã thêm vào giỏ hàng!", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(getContext(), "Đã thêm vào giỏ hàng!", Toast.LENGTH_SHORT).show();
                 })
                 .setNegativeButton("Đóng", null)
                 .show();

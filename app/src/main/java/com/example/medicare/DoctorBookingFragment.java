@@ -60,13 +60,15 @@ public class DoctorBookingFragment extends Fragment {
     }
 
     private void showBookingConfirmDialog(Doctor doctor) {
-        new AlertDialog.Builder(requireContext())
-                .setTitle("📅 Xác nhận đặt lịch khám")
-                .setMessage("Bạn có chắc chắn muốn đặt lịch khám với:\n\n• " + doctor.getName() + "\n• Chuyên khoa: " + doctor.getSpecialty() + "\n• Tại: " + doctor.getHospital() + "\n• Chi phí: " + doctor.getPrice())
-                .setPositiveButton("Xác nhận", (dialog, which) -> {
-                    Toast.makeText(getContext(), "🎉 Đặt lịch thành công! Phiếu khám đã được lưu vào Hồ sơ.", Toast.LENGTH_LONG).show();
-                })
-                .setNegativeButton("Hủy", null)
-                .show();
+        // Thay thế đoạn hiện AlertDialog cũ khi bấm Đặt lịch bằng đoạn mở màn hình chi tiết này:
+        getParentFragmentManager().beginTransaction()
+                .replace(R.id.fragment_container, DoctorDetailBookingFragment.newInstance(
+                        doctor.getName(),
+                        doctor.getSpecialty(),
+                        doctor.getHospital(),
+                        doctor.getPrice()
+                ))
+                .addToBackStack(null)
+                .commit();
     }
 }
