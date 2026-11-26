@@ -8,45 +8,26 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
-import com.google.android.gms.maps.CameraUpdateFactory;
-import com.google.android.gms.maps.GoogleMap;
-import com.google.android.gms.maps.OnMapReadyCallback;
-import com.google.android.gms.maps.SupportMapFragment;
-import com.google.android.gms.maps.model.LatLng;
-import com.google.android.gms.maps.model.MarkerOptions;
 import com.google.android.material.button.MaterialButton;
 
-public class PharmacyMapFragment extends Fragment implements OnMapReadyCallback {
+import java.io.Serializable;
 
-    private String pharmacyName, pharmacyAddress;
-    private double lat, lng;
+public class PharmacyMapFragment extends Fragment {
 
-    public static PharmacyMapFragment newInstance(String name, String address, double lat, double lng) {
+    private static final String ARG_PHARMACY = "pharmacy";
+    private Pharmacy selectedPharmacy;
+
+    public static PharmacyMapFragment newInstance(Pharmacy pharmacy) {
         PharmacyMapFragment fragment = new PharmacyMapFragment();
         Bundle args = new Bundle();
-        args.putString("name", name);
-        args.putString("address", address);
-        args.putDouble("lat", lat);
-        args.putDouble("lng", lng);
+        args.putSerializable(ARG_PHARMACY, (Serializable) pharmacy);
         fragment.setArguments(args);
         return fragment;
-    }
-
-    @Override
-    public void onCreate(@Nullable Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        if (getArguments() != null) {
-            pharmacyName = getArguments().getString("name");
-            pharmacyAddress = getArguments().getString("address");
-            lat = getArguments().getDouble("lat");
-            lng = getArguments().getDouble("lng");
-        }
     }
 
     @Nullable
@@ -59,59 +40,52 @@ public class PharmacyMapFragment extends Fragment implements OnMapReadyCallback 
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        ImageView btnBack = view.findViewById(R.id.btnBackMap);
-        TextView tvTitle = view.findViewById(R.id.tvMapTitle);
-        MaterialButton btnDirections = view.findViewById(R.id.btnDirections);
+        if (getArguments() != null) {
+            selectedPharmacy = (Pharmacy) getArguments().getSerializable(ARG_PHARMACY);
+        }
 
+        ImageView btnBack = view.findViewById(R.id.btnBackPharmacyMap);
         if (btnBack != null) btnBack.setOnClickListener(v -> getParentFragmentManager().popBackStack());
-        if (tvTitle != null && pharmacyName != null) tvTitle.setText(pharmacyName);
 
-        // Nút bấm mở ứng dụng Google Maps ngoài để chỉ đường giọng nói GPS
-        if (btnDirections != null) {
-            btnDirections.setOnClickListener(v -> openExternalGoogleMapsNavigation());
-        }
+        TextView tvName = view.findViewById(R.id.tvMapPharmacyName);
+        TextView tvAddress = view.findViewById(R.id.tvMapPharmacyAddress);
+        TextView tvDistance = view.findViewById(R.id.tvMapDistanceBadge);
+        MaterialButton btnCall = view.findViewById(R.id.btnCallPharmacy);
+        MaterialButton btnStartNav = view.findViewById(R.id.btnStartNavigation);
 
-        // Tích hợp Google Maps trực tiếp trong Fragment
-        SupportMapFragment mapFragment = (SupportMapFragment) getChildFragmentManager().findFragmentById(R.id.fullMapFragment);
-        if (mapFragment != null) {
-            mapFragment.getMapAsync(this);
-        }
-    }
+        if (selectedPharmacy != null) {
+            if (tvName != null) tvName.setText(selectedPharmacy.getName());
+            if (tvAddress != null) tvAddress.setText(selectedPharmacy.getAddress());
+            if (tvDistance != null) tvDistance.setText("📍 " + selectedPharmacy.getFormattedDistance());
 
-    @Override
-    public void onMapReady(@NonNull GoogleMap googleMap) {
-        LatLng location = new LatLng(lat, lng);
-
-        // Tùy chỉnh hiển thị Bản đồ nhúng trong app
-        googleMap.getUiSettings().setZoomControlsEnabled(true);
-        googleMap.getUiSettings().setCompassEnabled(true);
-
-        // Cắm Marker hiển thị Tên & Địa chỉ nhà thuốc
-        googleMap.addMarker(new MarkerOptions()
-                        .position(location)
-                        .title(pharmacyName)
-                        .snippet(pharmacyAddress))
-                .showInfoWindow();
-
-        // Di chuyển camera phóng to vị trí nhà thuốc (Zoom level 16.5f)
-        googleMap.animateCamera(CameraUpdateFactory.newLatLngZoom(location, 16.5f));
-    }
-
-    private void openExternalGoogleMapsNavigation() {
-        try {
-            Uri gmmIntentUri = Uri.parse("google.navigation:q=" + lat + "," + lng + "&mode=d");
-            Intent mapIntent = new Intent(Intent.ACTION_VIEW, gmmIntentUri);
-            mapIntent.setPackage("com.google.android.apps.maps");
-
-            if (mapIntent.resolveActivity(requireActivity().getPackageManager()) != null) {
-                startActivity(mapIntent);
-            } else {
-                // Fallback nếu máy không cài app Google Maps
-                Uri webUri = Uri.parse("https://www.google.com/maps/dir/?api=1&destination=" + lat + "," + lng);
-                startActivity(new Intent(Intent.ACTION_VIEW, webUri));
+            if (btnCall != null) {
+                btnCall.setOnClickListener(v -> {
+                    Intent intent = new Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + selectedPharmacy.getPhone()));
+                    startActivity(intent);
+                });
             }
-        } catch (Exception e) {
-            Toast.makeText(requireContext(), "Không thể mở chỉ đường!", Toast.LENGTH_SHORT).show();
+
+            if (btnStartNav != null) {
+                btnStartNav.setOnClickListener(v -> openExternalGoogleMapsNavigation(selectedPharmacy.getAddress()));
+            }
+        } else {
+            if (tvName != null) tvName.setText("Nhà thuốc MediCare GPS");
+            if (tvAddress != null) tvAddress.setText("Vị trí quầy thuốc gần nhất trong bán kính 1km");
+            if (btnStartNav != null) {
+                btnStartNav.setOnClickListener(v -> openExternalGoogleMapsNavigation("Nhà thuốc gần đây"));
+            }
+        }
+    }
+
+    private void openExternalGoogleMapsNavigation(String destination) {
+        Uri gmmIntentUri = Uri.parse("google.navigation:q=" + Uri.encode(destination));
+        Intent mapIntent = new Intent(Intent.ACTION_VIEW, gmmIntentUri);
+        mapIntent.setPackage("com.google.android.apps.maps");
+        if (mapIntent.resolveActivity(requireActivity().getPackageManager()) != null) {
+            startActivity(mapIntent);
+        } else {
+            Intent webMapIntent = new Intent(Intent.ACTION_VIEW, Uri.parse("https://www.google.com/maps/search/?api=1&query=" + Uri.encode(destination)));
+            startActivity(webMapIntent);
         }
     }
 }

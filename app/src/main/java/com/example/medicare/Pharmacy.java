@@ -1,37 +1,50 @@
 package com.example.medicare;
 
-public class Pharmacy {
+import java.io.Serializable;
+
+public class Pharmacy implements Serializable {
+    private String id;
     private String name;
     private String address;
-    private String doctorOrStock;
-    private String phone;
     private double latitude;
     private double longitude;
-    private float distanceInMeters;
+    private double distance;
+    private String operatingHours;
+    private String phone;
+    private String doctorOrStock;
 
-    public Pharmacy(String name, String address, String doctorOrStock, String phone, double latitude, double longitude) {
+    // Constructor đầy đủ có Tọa độ GPS (Latitude, Longitude)
+    public Pharmacy(String id, String name, String address, double latitude, double longitude, double distance, String operatingHours, String phone, String doctorOrStock) {
+        this.id = id;
         this.name = name;
         this.address = address;
-        this.doctorOrStock = doctorOrStock;
-        this.phone = phone;
         this.latitude = latitude;
         this.longitude = longitude;
+        this.distance = distance;
+        this.operatingHours = operatingHours;
+        this.phone = phone;
+        this.doctorOrStock = doctorOrStock;
     }
 
+    // Constructor linh hoạt dành cho danh sách đơn giản
+    public Pharmacy(String id, String name, String address, double distance, String operatingHours, String phone, String doctorOrStock) {
+        this(id, name, address, 10.7769, 106.7009, distance, operatingHours, phone, doctorOrStock);
+    }
+
+    public String getId() { return id; }
     public String getName() { return name; }
     public String getAddress() { return address; }
-    public String getDoctorOrStock() { return doctorOrStock; }
-    public String getPhone() { return phone; }
     public double getLatitude() { return latitude; }
     public double getLongitude() { return longitude; }
-    public float getDistanceInMeters() { return distanceInMeters; }
-    public void setDistanceInMeters(float distanceInMeters) { this.distanceInMeters = distanceInMeters; }
+    public double getDistance() { return distance; }
+    public String getOperatingHours() { return operatingHours; }
+    public String getPhone() { return phone; }
+    public String getDoctorOrStock() { return doctorOrStock; }
 
     public String getFormattedDistance() {
-        if (distanceInMeters <= 0) return "Đang định vị...";
-        if (distanceInMeters < 1000) {
-            return String.format("Cách bạn %d m", Math.round(distanceInMeters));
+        if (distance < 1.0) {
+            return (int) (distance * 1000) + "m";
         }
-        return String.format("Cách bạn %.1f km", distanceInMeters / 1000f);
+        return String.format("%.1f km", distance);
     }
 }

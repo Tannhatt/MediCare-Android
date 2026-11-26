@@ -1,30 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/mdc_background"
+    android:background="#F8F9FA"
     tools:context=".MainActivity">
 
-    <!-- Header App Bar cố định ở trên -->
+    <!-- HEADER TOP BAR: Màu Teal sang trọng -->
     <LinearLayout
         android:id="@+id/header_layout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/mdc_primary"
         android:orientation="vertical"
-        android:padding="@dimen/spacing_md"
-        app:layout_constraintTop_toTopOf="parent"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="24dp"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
+        app:layout_constraintTop_toTopOf="parent">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical">
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
             <LinearLayout
                 android:layout_width="0dp"
@@ -33,215 +34,399 @@
                 android:orientation="vertical">
 
                 <TextView
-                    style="@style/Medicare.Text.SubTitle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Xin chào,"
-                    android:textColor="#E0F2F1" />
+                    android:text="Xin chào"
+                    android:textColor="#E0F2F1"
+                    android:textSize="13sp" />
 
                 <TextView
                     android:id="@+id/tvUserName"
-                    style="@style/Medicare.Text.Title"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    tools:text="Nguyễn Văn A"
+                    android:layout_marginTop="2dp"
                     android:textColor="@color/mdc_surface"
-                    android:textSize="20sp" />
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    tools:text="Nguyễn Văn A" />
             </LinearLayout>
+
+            <!-- Nút Chuông Thông Báo Hoạt Động -->
+            <RelativeLayout
+                android:id="@+id/btnHomeNotifications"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_marginEnd="6dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:focusable="true">
+
+                <ImageView
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:layout_centerInParent="true"
+                    android:src="@android:drawable/ic_popup_reminder"
+                    app:tint="@color/mdc_surface" />
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/viewNotificationDot"
+                    android:layout_width="10dp"
+                    android:layout_height="10dp"
+                    android:layout_alignParentTop="true"
+                    android:layout_alignParentEnd="true"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginEnd="8dp"
+                    app:cardBackgroundColor="#E53935"
+                    app:cardCornerRadius="5dp"
+                    app:cardElevation="0dp"
+                    app:strokeColor="@color/mdc_primary"
+                    app:strokeWidth="1.5dp" />
+            </RelativeLayout>
 
             <ImageView
                 android:id="@+id/imgAccountProfile"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:contentDescription="Quản lý tài khoản"
-                app:srcCompat="@drawable/baseline_account_circle_24"
-                android:padding="8dp"
-                android:clickable="true"
-                android:focusable="true"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:contentDescription="Quản lý tài khoản"
+                android:focusable="true"
+                android:padding="2dp"
+                app:srcCompat="@drawable/baseline_account_circle_24"
                 app:tint="@color/mdc_surface" />
         </LinearLayout>
 
-        <!-- Thanh tìm kiếm -->
-        <EditText
-            android:id="@+id/edtSearch"
+        <!-- Thanh tìm kiếm bo cong tròn hiện đại -->
+        <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:layout_marginTop="@dimen/spacing_md"
-            android:background="@color/mdc_surface"
-            android:drawableStart="@android:drawable/ic_menu_search"
-            android:drawablePadding="12dp"
-            android:hint="Tìm kiếm thuốc, triệu chứng..."
-            android:inputType="text"
-            android:paddingHorizontal="@dimen/spacing_md"
-            android:textColorHint="@color/mdc_text_hint"
-            android:textSize="14sp" />
+            android:layout_height="46dp"
+            android:layout_marginTop="16dp"
+            app:cardBackgroundColor="@color/mdc_surface"
+            app:cardCornerRadius="23dp"
+            app:cardElevation="2dp"
+            app:strokeWidth="0dp">
 
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="16dp">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:src="@android:drawable/ic_menu_search"
+                    app:tint="#9E9E9E" />
+
+                <EditText
+                    android:id="@+id/edtSearch"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="10dp"
+                    android:background="@null"
+                    android:hint="Tìm kiếm thuốc, triệu chứng bệnh..."
+                    android:inputType="text"
+                    android:textColorHint="#9E9E9E"
+                    android:textSize="13sp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Kết quả tìm kiếm popup bên dưới search bar -->
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rvSearchResults"
             android:layout_width="match_parent"
-            android:layout_height="250dp"
+            android:layout_height="220dp"
+            android:layout_marginTop="8dp"
             android:background="@color/mdc_surface"
-            android:elevation="6dp"
-            android:visibility="gone"
-            android:padding="8dp"/>
-
+            android:elevation="8dp"
+            android:padding="8dp"
+            android:visibility="gone" />
     </LinearLayout>
 
-    <!-- Scrollable Content -->
-    <ScrollView
+    <!-- CONTENT CUỘN CHÍNH -->
+    <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:padding="@dimen/spacing_md"
-        app:layout_constraintTop_toBottomOf="@id/header_layout"
+        android:fillViewport="true"
         app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
+        app:layout_constraintTop_toBottomOf="@id/header_layout">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:padding="16dp">
 
-            <!-- Section Title 1 -->
+            <!-- LƯỚI TIỆN ÍCH NHANH (Grid 3 cột) -->
             <TextView
-                style="@style/Medicare.Text.Title"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Tiện ích nhanh"
-                android:layout_marginBottom="12dp" />
+                android:layout_marginBottom="12dp"
+                android:text="Dịch vụ nổi bật"
+                android:textColor="#212121"
+                android:textSize="16sp"
+                android:textStyle="bold" />
 
-            <!-- TableLayout cho 4 tiện ích -->
-            <TableLayout
+            <GridLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:stretchColumns="*">
+                android:columnCount="3"
+                android:rowCount="2">
 
-                <TableRow>
+                <!-- 1. Đơn thuốc -->
+                <LinearLayout
+                    android:id="@+id/btnDonThuoc"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_columnWeight="1"
+                    android:layout_marginBottom="12dp"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <!-- Thay thẻ TextView cũ bằng ImageView này -->
+                    <ImageView
+                        android:id="@+id/ivServicePrescription"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/prescription" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="Đơn thuốc"
+                        android:textColor="#424242"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <!-- 2. Hồ sơ bệnh -->
+                <LinearLayout
+                    android:id="@+id/btnHoSo"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_columnWeight="1"
+                    android:layout_marginBottom="12dp"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <!-- Thay thẻ TextView cũ bằng ImageView này -->
+                    <ImageView
+                        android:id="@+id/ivPatient"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/patient" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="Hồ sơ bệnh"
+                        android:textColor="#424242"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <!-- 3. Đặt khám -->
+                <LinearLayout
+                    android:id="@+id/btnDoctorBooking"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_columnWeight="1"
+                    android:layout_marginBottom="12dp"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <!-- Thay thẻ TextView cũ bằng ImageView này -->
+                    <ImageView
+                        android:id="@+id/ivDoctor"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/doctor" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="Đặt bác sĩ"
+                        android:textColor="#424242"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <!-- 4. Nhà thuốc GPS -->
+                <LinearLayout
+                    android:id="@+id/btnNhaThuoc"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_columnWeight="1"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <!-- Thay thẻ TextView cũ bằng ImageView này -->
+                    <ImageView
+                        android:id="@+id/ivPharmacy"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/pharmacy" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="Nhà thuốc GPS"
+                        android:textColor="#424242"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <!-- 5. Mua thuốc Online -->
+                <LinearLayout
+                    android:id="@+id/btnMuaThuocOnline"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_columnWeight="1"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <!-- Thay thẻ TextView cũ bằng ImageView này -->
+                    <ImageView
+                        android:id="@+id/ivShopping"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/shoppingcart" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="Mua thuốc"
+                        android:textColor="#424242"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <!-- 6. Khẩn cấp -->
+                <LinearLayout
+                    android:id="@+id/btnKhanCap"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_columnWeight="1"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <!-- Thay thẻ TextView cũ bằng ImageView này -->
+                    <ImageView
+                        android:id="@+id/ivEmergency"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/emergency" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="Khẩn cấp"
+                        android:textColor="#D32F2F"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </GridLayout>
+
+            <!-- BANNER CHẠY BỘ WIDGET -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardStepCounter"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginVertical="16dp"
+                android:clickable="true"
+                android:focusable="true"
+                app:cardBackgroundColor="@color/mdc_surface"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="2dp"
+                app:strokeWidth="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="14dp">
+
+                    <ImageView
+                        android:id="@+id/ivRunning"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/running" />
+
                     <LinearLayout
-                        android:id="@+id/btnDonThuoc"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:gravity="center"
-                        android:orientation="vertical"
-                        android:padding="8dp">
-
-                        <ImageView
-                            android:layout_width="48dp"
-                            android:layout_height="48dp"
-                            android:background="@color/mdc_surface"
-                            android:padding="12dp"
-                            android:src="@android:drawable/ic_menu_agenda"
-                            app:tint="@color/mdc_primary" />
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
 
                         <TextView
-                            style="@style/Medicare.Text.Body"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:text="Đơn thuốc"
+                            android:text="Chạy bộ &amp; Theo dõi bước chân"
+                            android:textColor="@color/mdc_primary"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvHomeStepSummary"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="Đo quãng đường, calo tiêu thụ"
+                            android:textColor="#757575"
                             android:textSize="12sp" />
                     </LinearLayout>
 
-                    <LinearLayout
-                        android:id="@+id/btnHoSo"
-                        android:layout_width="0dp"
+                    <TextView
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:gravity="center"
-                        android:orientation="vertical"
-                        android:padding="8dp">
+                        android:text="➔"
+                        android:textColor="@color/mdc_primary"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
-                        <ImageView
-                            android:layout_width="48dp"
-                            android:layout_height="48dp"
-                            android:background="@color/mdc_surface"
-                            android:padding="12dp"
-                            android:src="@android:drawable/ic_menu_edit"
-                            app:tint="@color/mdc_primary" />
-
-                        <TextView
-                            style="@style/Medicare.Text.Body"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:text="Hồ sơ bệnh"
-                            android:textSize="12sp" />
-                    </LinearLayout>
-
-                    <!-- ĐÃ BỔ SUNG ID NÚT NHÀ THUỐC -->
-                    <LinearLayout
-                        android:id="@+id/btnNhaThuoc"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:gravity="center"
-                        android:orientation="vertical"
-                        android:padding="8dp">
-
-                        <ImageView
-                            android:layout_width="48dp"
-                            android:layout_height="48dp"
-                            android:background="@color/mdc_surface"
-                            android:padding="12dp"
-                            android:src="@android:drawable/ic_menu_mylocation"
-                            app:tint="@color/mdc_primary" />
-
-                        <TextView
-                            style="@style/Medicare.Text.Body"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:text="Nhà thuốc"
-                            android:textSize="12sp" />
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:id="@+id/btnKhanCap"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:gravity="center"
-                        android:orientation="vertical"
-                        android:padding="8dp">
-
-                        <ImageView
-                            android:layout_width="48dp"
-                            android:layout_height="48dp"
-                            android:background="@color/mdc_surface"
-                            android:padding="12dp"
-                            android:src="@android:drawable/ic_menu_call"
-                            app:tint="@color/mdc_error" />
-
-                        <TextView
-                            style="@style/Medicare.Text.Body"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:text="Khẩn cấp"
-                            android:textSize="12sp" />
-                    </LinearLayout>
-                </TableRow>
-            </TableLayout>
-
-            <!-- Section Title 2 -->
+            <!-- MỤC 1: LỊCH UỐNG THUỐC HÔM NAY (ĐƯỢC ĐƯA LÊN TRƯỚC) -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:layout_marginBottom="12dp"
+                android:layout_marginBottom="8dp"
+                android:gravity="center_vertical"
                 android:orientation="horizontal">
 
                 <TextView
-                    style="@style/Medicare.Text.Title"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Lịch uống thuốc hôm nay" />
+                    android:text="Lịch uống thuốc hôm nay"
+                    android:textColor="#212121"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
 
                 <TextView
-                    style="@style/Medicare.Text.SubTitle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Tất cả"
                     android:textColor="@color/mdc_primary"
+                    android:textSize="12sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
@@ -249,9 +434,45 @@
                 android:id="@+id/rvMedications"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginBottom="20dp"
                 android:nestedScrollingEnabled="false" />
 
+            <!-- MỤC 2: TIN TỨC & MẸO Y TẾ NỔI BẬT (ĐƯỢC ĐƯA XUỐNG DƯỚI) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="📰 Tin tức &amp; Mẹo Y tế nổi bật"
+                    android:textColor="#212121"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/btnSeeAllNewsHome"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:padding="4dp"
+                    android:text="Xem tất cả"
+                    android:textColor="@color/mdc_primary"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvHomeNews"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:clipToPadding="false"
+                android:orientation="horizontal" />
+
         </LinearLayout>
-    </ScrollView>
+    </androidx.core.widget.NestedScrollView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

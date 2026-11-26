@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="mdc_primary">#00897B</color>          <!-- Xanh Ngọc - Màu chủ đạo -->
+    <color name="mdc_primary">#007A6E</color>          <!-- Xanh Ngọc - Màu chủ đạo -->
     <color name="mdc_primary_dark">#00695C</color>     <!-- Xanh Ngọc đậm (Status bar) -->
     <color name="mdc_primary_light">#E0F2F1</color>    <!-- Xanh Ngọc nhạt (Background phụ, chip) -->
     <color name="mdc_background">#F5F7FA</color>       <!-- Nền chính của ứng dụng -->
@@ -25,4 +25,21 @@
 
     <!-- Màu của Hồ sơ y tế-->
     <color name="Good">#057000</color>
+
+    <!-- ===== BỔ SUNG CHO MODULE SOS & TIPS ===== -->
+    <!-- Màu nền tối cho nút SOS khi nhấn -->
+    <color name="mdc_error_dark">#B71C1C</color>
+
+    <!-- Màu viền nhẹ cho Card -->
+    <color name="mdc_divider">#E0E0E0</color>
+    <!-- Màu overlay mờ cho dialog -->
+    <color name="mdc_overlay">#80000000</color>
+    <!-- Màu nền item tip khi được chọn -->
+    <color name="mdc_surface_variant">#E8F5F2</color>
+    <!-- Màu thành công / an toàn -->
+    <color name="mdc_success">#43A047</color>
+    <!-- Màu trắng tinh khiết -->
+    <color name="mdc_white">#FFFFFF</color>
+    <!-- Màu đen mờ cho text trên nút SOS -->
+    <color name="mdc_sos_text">#FFFFFF</color>
 </resources>

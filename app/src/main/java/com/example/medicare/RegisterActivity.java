@@ -64,83 +64,68 @@ public class RegisterActivity extends AppCompatActivity {
         clearErrors();
 
         String rawUsername = edtRegisterUsername.getText() != null ? edtRegisterUsername.getText().toString().trim() : "";
-        String username = rawUsername.toLowerCase();
-
-        String rawEmail = edtRegisterEmail.getText() != null ? edtRegisterEmail.getText().toString().trim() : "";
-        String email = rawEmail.toLowerCase();
-
+        String email = edtRegisterEmail.getText() != null ? edtRegisterEmail.getText().toString().trim().toLowerCase() : "";
         String password = edtRegisterPassword.getText() != null ? edtRegisterPassword.getText().toString().trim() : "";
         String confirmPassword = edtRegisterConfirmPassword.getText() != null ? edtRegisterConfirmPassword.getText().toString().trim() : "";
 
-        // Kiểm tra Username
-        if (TextUtils.isEmpty(username)) {
+        // Validation cơ bản
+        if (TextUtils.isEmpty(rawUsername)) {
             layoutRegisterUsername.setError("Vui lòng nhập Tên đăng nhập");
-            edtRegisterUsername.requestFocus();
             return;
         }
-
-        // Kiểm tra Email
-        if (TextUtils.isEmpty(email)) {
-            layoutRegisterEmail.setError("Vui lòng nhập Email");
-            edtRegisterEmail.requestFocus();
+        if (TextUtils.isEmpty(email) || !Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+            layoutRegisterEmail.setError("Email không hợp lệ");
             return;
         }
-
-        if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
-            layoutRegisterEmail.setError("Email không đúng định dạng (Ví dụ: user@gmail.com)");
-            edtRegisterEmail.requestFocus();
-            return;
-        }
-
-        // Kiểm tra Mật khẩu
-        if (TextUtils.isEmpty(password)) {
-            layoutRegisterPassword.setError("Vui lòng nhập mật khẩu");
-            edtRegisterPassword.requestFocus();
-            return;
-        }
-
-        if (password.length() < 6) {
+        if (TextUtils.isEmpty(password) || password.length() < 6) {
             layoutRegisterPassword.setError("Mật khẩu phải từ 6 ký tự trở lên");
-            edtRegisterPassword.requestFocus();
             return;
         }
-
-        // Kiểm tra Xác nhận mật khẩu
-        if (TextUtils.isEmpty(confirmPassword)) {
-            layoutRegisterConfirmPassword.setError("Vui lòng xác nhận lại mật khẩu");
-            edtRegisterConfirmPassword.requestFocus();
-            return;
-        }
-
         if (!password.equals(confirmPassword)) {
             layoutRegisterConfirmPassword.setError("Mật khẩu xác nhận không khớp");
-            edtRegisterConfirmPassword.requestFocus();
             return;
         }
 
-        // Đọc dữ liệu SharedPreferences
-        SharedPreferences userAccounts = getSharedPreferences("MediCare_Users", Context.MODE_PRIVATE);
+        // --- TÍCH HỢP FIREBASE ---
+        com.google.firebase.auth.FirebaseAuth mAuth = com.google.firebase.auth.FirebaseAuth.getInstance();
 
-        // Kiểm tra Username hoặc Email đã tồn tại chưa
-        if (userAccounts.contains(email) || userAccounts.contains("user_" + username)) {
-            Toast.makeText(this, "Email hoặc Tên đăng nhập đã được sử dụng!", Toast.LENGTH_SHORT).show();
-            return;
-        }
+        mAuth.createUserWithEmailAndPassword(email, password)
+                .addOnCompleteListener(this, task -> {
+                    if (task.isSuccessful()) {
+                        com.google.firebase.auth.FirebaseUser user = mAuth.getCurrentUser();
+                        if (user != null) {
+                            // 1. Cập nhật Username vào Firebase User Profile
+                            com.google.firebase.auth.UserProfileChangeRequest profileUpdates =
+                                    new com.google.firebase.auth.UserProfileChangeRequest.Builder()
+                                            .setDisplayName(rawUsername)
+                                            .build();
 
-        // Lưu tài khoản mới
-        userAccounts.edit()
-                .putString(email, password)
-                .putString(email + "_username", rawUsername)
-                .putString("user_" + username, email)
-                .apply();
+                            user.updateProfile(profileUpdates);
 
-        Toast.makeText(this, "Đăng ký thành công!", Toast.LENGTH_SHORT).show();
+                            // 2. Gửi Email Xác Thực
+                            user.sendEmailVerification()
+                                    .addOnCompleteListener(emailTask -> {
+                                        if (emailTask.isSuccessful()) {
+                                            Toast.makeText(RegisterActivity.this,
+                                                    "Đăng ký thành công! Vui lòng kiểm tra Email để kích hoạt tài khoản trước khi đăng nhập.",
+                                                    Toast.LENGTH_LONG).show();
 
-        // Gửi thông tin vừa đăng ký về LoginActivity
-        Intent resultIntent = new Intent();
-        resultIntent.putExtra("registered_email", rawEmail);
-        setResult(RESULT_OK, resultIntent);
-
-        finish();
+                                            Intent resultIntent = new Intent();
+                                            resultIntent.putExtra("registered_email", email);
+                                            setResult(RESULT_OK, resultIntent);
+                                            finish();
+                                        } else {
+                                            Toast.makeText(RegisterActivity.this,
+                                                    "Lỗi gửi email xác thực: " + emailTask.getException().getMessage(),
+                                                    Toast.LENGTH_SHORT).show();
+                                        }
+                                    });
+                        }
+                    } else {
+                        Toast.makeText(RegisterActivity.this,
+                                "Đăng ký thất bại: " + task.getException().getMessage(),
+                                Toast.LENGTH_SHORT).show();
+                    }
+                });
     }
 }

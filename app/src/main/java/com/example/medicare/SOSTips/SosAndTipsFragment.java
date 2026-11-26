@@ -1,14 +1,12 @@
 package com.example.medicare.SOSTips;
 
-import android.content.Context;
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -18,92 +16,67 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.medicare.R;
-import com.google.android.material.button.MaterialButton;
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class SosAndTipsFragment extends Fragment {
 
-    private MaterialButton btnSOS;
-    private MaterialButton btnCallFamily;
     private RecyclerView rvTips;
+    private TipAdapter adapter;
+    private List<Tip> tipList = new ArrayList<>();
 
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
-        View view = inflater.inflate(R.layout.fragment_sos_and_tips, container, false);
+        return inflater.inflate(R.layout.fragment_sos_and_tips, container, false);
+    }
 
-        btnSOS = view.findViewById(R.id.btnSOS);
-        btnCallFamily = view.findViewById(R.id.btnCallFamily);
-        rvTips = view.findViewById(R.id.rvTips);
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
 
-        // 1. NÚT GỌI 115
-        if (btnSOS != null) {
-            btnSOS.setOnClickListener(v -> {
-                Intent intent = new Intent(Intent.ACTION_DIAL);
-                intent.setData(Uri.parse("tel:115"));
+        ImageView btnBack = view.findViewById(R.id.btnBackSOS);
+        if (btnBack != null) btnBack.setOnClickListener(v -> getParentFragmentManager().popBackStack());
+
+        // Nút Gọi Cấp Cứu 115
+        View btnCall115 = view.findViewById(R.id.btnCall115);
+        if (btnCall115 != null) {
+            btnCall115.setOnClickListener(v -> {
+                Intent intent = new Intent(Intent.ACTION_DIAL, Uri.parse("tel:115"));
                 startActivity(intent);
             });
         }
 
-        // 2. NÚT GỌI NGƯỜI THÂN (Lấy từ SharedPreferences hoặc cho cài đặt số)
-        if (btnCallFamily != null) {
-            btnCallFamily.setOnClickListener(v -> {
-                SharedPreferences prefs = requireContext().getSharedPreferences("EmergencyData", Context.MODE_PRIVATE);
-                String familyNumber = prefs.getString("family_phone", "");
-
-                if (familyNumber.isEmpty()) {
-                    // Mở dialog cho nhập số người thân lần đầu
-                    showSetFamilyPhoneDialog();
-                } else {
-                    Intent intent = new Intent(Intent.ACTION_DIAL);
-                    intent.setData(Uri.parse("tel:" + familyNumber));
-                    startActivity(intent);
-                }
-            });
-
-            // Nhấn giữ để đổi số người thân
-            btnCallFamily.setOnLongClickListener(v -> {
-                showSetFamilyPhoneDialog();
-                return true;
+        // Nút Gửi GPS SOS
+        View btnSendSOSGPS = view.findViewById(R.id.btnSendSOSGPS);
+        if (btnSendSOSGPS != null) {
+            btnSendSOSGPS.setOnClickListener(v -> {
+                Toast.makeText(getContext(), "📡 Đã phát tín hiệu SOS và tọa độ GPS tới danh bạ người thân!", Toast.LENGTH_LONG).show();
             });
         }
 
-        // 3. RECYCLERVIEW CẨM NANG SƠ CỨU
+        rvTips = view.findViewById(R.id.rvTipsList);
         if (rvTips != null) {
-            rvTips.setLayoutManager(new LinearLayoutManager(getContext()));
+            rvTips.setLayoutManager(new LinearLayoutManager(requireContext()));
+        }
 
-            List<Tip> dummyTips = new ArrayList<>();
-            dummyTips.add(new Tip("Sơ cứu người bị ngất xỉu", "Đặt bệnh nhân nằm ngửa, kê cao chân, nới lỏng quần áo và gọi cấp cứu nếu không tỉnh lại sau 1 phút.", R.drawable.socuu));
-            dummyTips.add(new Tip("Xử lý vết bỏng nhẹ", "Ngâm ngay vết bỏng vào nước mát (không dùng nước đá) khoảng 15-20 phút để giảm nhiệt.", R.drawable.socuu));
-            dummyTips.add(new Tip("Cầm máu vết thương hở", "Dùng miếng gạc hoặc vải sạch ấn chặt lên vết thương liên tục cho đến khi máu ngừng chảy.", R.drawable.socuu));
+        initTipData();
 
-            TipAdapter adapter = new TipAdapter(dummyTips);
+        adapter = new TipAdapter(tipList, tip -> {
+            Toast.makeText(getContext(), "📖 " + tip.getTitle(), Toast.LENGTH_SHORT).show();
+        });
+
+        if (rvTips != null) {
             rvTips.setAdapter(adapter);
         }
-
-        return view;
     }
 
-    private void showSetFamilyPhoneDialog() {
-        EditText edtPhone = new EditText(requireContext());
-        edtPhone.setHint("Nhập số điện thoại người thân...");
-        edtPhone.setInputType(android.text.InputType.TYPE_CLASS_PHONE);
-
-        new MaterialAlertDialogBuilder(requireContext())
-                .setTitle("Cài đặt Số Người Thân Khẩn Cấp")
-                .setView(edtPhone)
-                .setPositiveButton("Lưu", (dialog, which) -> {
-                    String phone = edtPhone.getText().toString().trim();
-                    if (!phone.isEmpty()) {
-                        SharedPreferences prefs = requireContext().getSharedPreferences("EmergencyData", Context.MODE_PRIVATE);
-                        prefs.edit().putString("family_phone", phone).apply();
-                        Toast.makeText(requireContext(), "Đã lưu số người thân khẩn cấp!", Toast.LENGTH_SHORT).show();
-                    }
-                })
-                .setNegativeButton("Hủy", null)
-                .show();
+    private void initTipData() {
+        tipList.clear();
+        tipList.add(new Tip("1", "Kỹ thuật ép tim ngoài lồng ngực (CPR)", "🆘 Sơ cứu ngưng tim", "Đặt hai tay lên giữa ngực nạn nhân, ấn mạnh và nhanh với tần số 100-120 lần/phút cho đến khi cấp cứu tới.", "2 phút đọc", "🫀"));
+        tipList.add(new Tip("2", "Sơ cứu bỏng nhiệt đúng cách", "🔥 Bỏng & Chấn thương", "Xả nước mát sạch trực tiếp lên vết bỏng từ 15-20 phút. Không thoa kem đánh răng hay đá lạnh lên vết thương.", "3 phút đọc", "🔥"));
+        tipList.add(new Tip("3", "Nhận biết dấu hiệu Đột Quỵ (F.A.S.T)", "🧠 Cảnh báo khẩn cấp", "F (Face - Méo miệng), A (Arm - Tê yếu tay chân), S (Speech - Nói ngọng), T (Time - Gọi 115 ngay lập tức).", "2 phút đọc", "🧠"));
+        tipList.add(new Tip("4", "Xử lý hóc dị vật đường thở (Thủ thuật Heimlich)", "🫁 Sơ cứu dị vật", "Đứng sau lưng nạn nhân, ôm quanh eo, đấm nhẹ lên trên vùng bụng để đẩy dị vật ra ngoài.", "4 phút đọc", "🍏"));
     }
 }

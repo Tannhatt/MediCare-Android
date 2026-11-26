@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Màn hình SOS khẩn cấp.
+    - Nút SOS tròn lớn màu đỏ ở giữa.
+    - 2 nút phụ: Gọi 115 và Gọi người thân.
+    - Nút cài đặt số người thân ở dưới cùng.
+    - Layout dùng ConstraintLayout để tránh lồng sâu.
+-->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/mdc_background"
+    android:padding="@dimen/spacing_md">
+
+    <!-- Tiêu đề KHẨN CẤP -->
+    <TextView
+        android:id="@+id/tvSosTitle"
+        style="@style/MediCare.Text.SOS"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/sos_title"
+        android:letterSpacing="0.15"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="@dimen/spacing_xl" />
+
+    <!-- Phụ đề -->
+    <TextView
+        android:id="@+id/tvSosSubtitle"
+        style="@style/MediCare.Text.Body"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/sos_subtitle"
+        android:textAlignment="center"
+        android:layout_marginTop="@dimen/spacing_sm"
+        app:layout_constraintTop_toBottomOf="@id/tvSosTitle"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Nút SOS tròn lớn ở giữa màn hình -->
+    <!-- Dùng CardView tròn + TextView bên trong để dễ style -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cardSosButton"
+        android:layout_width="@dimen/sos_button_size"
+        android:layout_height="@dimen/sos_button_size"
+        app:cardCornerRadius="@dimen/button_corner_radius_large"
+        app:cardElevation="@dimen/sos_button_elevation"
+        app:cardBackgroundColor="@color/mdc_error"
+        android:clickable="true"
+        android:focusable="true"
+        android:foreground="?attr/selectableItemBackground"
+        app:layout_constraintTop_toBottomOf="@id/tvSosSubtitle"
+        app:layout_constraintBottom_toTopOf="@id/btnCall115"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:gravity="center"
+            tools:ignore="UseCompoundDrawables">
+
+            <!-- Icon SOS -->
+            <ImageView
+                android:layout_width="@dimen/icon_size_xlarge"
+                android:layout_height="@dimen/icon_size_xlarge"
+                android:src="@drawable/ic_sos"
+                android:contentDescription="@string/sos_button_text"
+                app:tint="@color/mdc_white" />
+
+            <!-- Chữ SOS -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/sos_button_text"
+                android:textColor="@color/mdc_white"
+                android:textSize="@dimen/sos_button_text_size"
+                android:textStyle="bold"
+                android:letterSpacing="0.2"
+                android:layout_marginTop="@dimen/spacing_xs" />
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+    <!-- Nút Gọi 115 -->
+    <Button
+        android:id="@+id/btnCall115"
+        style="@style/MediCare.Button.Danger"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/button_height"
+        android:text="@string/sos_call_115"
+        android:layout_marginBottom="@dimen/spacing_sm"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/btnCallContact" />
+
+    <!-- Nút Gọi người thân -->
+    <Button
+        android:id="@+id/btnCallContact"
+        style="@style/MediCare.Button.Outline"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/button_height"
+        android:text="@string/sos_call_contact"
+        android:background="@drawable/bg_button_outline"
+        android:layout_marginBottom="@dimen/spacing_md"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/btnSetContact" />
+
+    <!-- Nút cài đặt số người thân -->
+    <Button
+        android:id="@+id/btnSetContact"
+        style="@style/MediCare.Button.Primary"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/button_height"
+        android:text="@string/sos_set_contact"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

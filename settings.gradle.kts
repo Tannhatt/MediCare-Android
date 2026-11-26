@@ -19,10 +19,10 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
-        maven { url = java.net.URI("https://jitpack.io") }
+        maven { url = uri("https://www.jitpack.io") } // <-- THÊM DÒNG NÀY VÀO
     }
 }
 
 rootProject.name = "MediCare"
 include(":app")
- 
+include(":wear")

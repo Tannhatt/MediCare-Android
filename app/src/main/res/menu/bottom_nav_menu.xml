@@ -1,20 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- Nút Trang chủ / Thuốc -->
+
     <item
         android:id="@+id/nav_home"
-        android:icon="@android:drawable/ic_menu_today"
+        android:icon="@drawable/ic_nav_schedule"
         android:title="Lịch thuốc" />
 
-    <!-- Nút Hồ sơ y tế (Dùng icon trái tim bro vừa thêm) -->
+    <item
+        android:id="@+id/nav_clinic"
+        android:icon="@drawable/ic_nav_clinic"
+        android:title="Phòng khám" />
+
+    <item
+        android:id="@+id/nav_qr_placeholder"
+        android:enabled="false"
+        android:title="" />
+
     <item
         android:id="@+id/nav_profile"
-        android:icon="@drawable/ic_heart_pulse"
+        android:icon="@drawable/ic_nav_profile"
         android:title="Hồ sơ" />
-    <!-- THÊM MỚI: Nút Khẩn cấp & Cẩm nang -->
+
     <item
         android:id="@+id/nav_sos"
-        android:icon="@drawable/ic_warning_shield"
+        android:icon="@drawable/ic_nav_sos"
         android:title="Khẩn cấp" />
 
 </menu>
