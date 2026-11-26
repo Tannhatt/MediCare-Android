@@ -57,11 +57,11 @@ public class OrderInvoiceFragment extends Fragment {
             TextView tvTotal = view.findViewById(R.id.tvInvoiceTotal);
 
             if (tvCode != null) tvCode.setText("Mã hóa đơn: #" + order.getOrderCode());
-            if (tvDate != null) tvDate.setText("🕒 Thời gian: " + order.getCreatedAt());
-            if (tvStatus != null) tvStatus.setText("📌 Trạng thái: " + order.getStatus());
-            if (tvPayment != null) tvPayment.setText("💳 Thanh toán: " + order.getPaymentMethod());
+            if (tvDate != null) tvDate.setText("Thời gian: " + order.getCreatedAt());
+            if (tvStatus != null) tvStatus.setText("Trạng thái: " + order.getStatus());
+            if (tvPayment != null) tvPayment.setText("Thanh toán: " + order.getPaymentMethod());
             if (tvCustomer != null) {
-                tvCustomer.setText("📍 Người nhận: " + order.getCustomerName() + " (" + order.getPhoneNumber() + ")\nĐịa chỉ: " + order.getDeliveryAddress());
+                tvCustomer.setText("Người nhận: " + order.getCustomerName() + " (" + order.getPhoneNumber() + ")\nĐịa chỉ: " + order.getDeliveryAddress());
             }
             if (tvItems != null) tvItems.setText(order.getItemsSummary());
             if (tvSubtotal != null) tvSubtotal.setText(formatMoney(order.getSubtotal()));

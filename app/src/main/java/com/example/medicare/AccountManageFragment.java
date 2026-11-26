@@ -101,7 +101,7 @@ public class AccountManageFragment extends Fragment {
 
         if (tvProfileDisplayName != null) tvProfileDisplayName.setText(currentUsername);
         if (tvProfileUsername != null) tvProfileUsername.setText("@" + currentUsername.toLowerCase().replaceAll("\\s+", ""));
-        if (tvProfileEmail != null) tvProfileEmail.setText("📧 " + currentEmail);
+        if (tvProfileEmail != null) tvProfileEmail.setText("" + currentEmail);
         if (tvProfilePhone != null) tvProfilePhone.setText("📞 0988 123 456");
 
         if (tvHeightValue != null) tvHeightValue.setText("170 cm");

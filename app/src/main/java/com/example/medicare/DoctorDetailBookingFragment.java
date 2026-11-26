@@ -30,16 +30,23 @@ public class DoctorDetailBookingFragment extends Fragment {
     private static final String ARG_HOSPITAL = "doc_hospital";
     private static final String ARG_FEE = "doc_fee";
 
-    private String doctorName, specialty, hospital, fee;
+    private static final String ARG_TITLE = "toolbar_title";
+
+    private String doctorName, specialty, hospital, fee, title;
     private String selectedDateStr = "";
 
     public static DoctorDetailBookingFragment newInstance(String name, String specialty, String hospital, String fee) {
+        return newInstanceWithTitle(name, specialty, hospital, fee, "Đặt Lịch Bác Sĩ Chuyên Khoa");
+    }
+
+    public static DoctorDetailBookingFragment newInstanceWithTitle(String name, String specialty, String hospital, String fee, String toolbarTitle) {
         DoctorDetailBookingFragment fragment = new DoctorDetailBookingFragment();
         Bundle args = new Bundle();
         args.putString(ARG_NAME, name);
         args.putString(ARG_SPECIALTY, specialty);
         args.putString(ARG_HOSPITAL, hospital);
         args.putString(ARG_FEE, fee);
+        args.putString(ARG_TITLE, toolbarTitle);
         fragment.setArguments(args);
         return fragment;
     }
@@ -55,6 +62,7 @@ public class DoctorDetailBookingFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
 
         if (getArguments() != null) {
+            title = getArguments().getString(ARG_TITLE, "Đặt Lịch Bác Sĩ Chuyên Khoa");
             doctorName = getArguments().getString(ARG_NAME, "BS. Chuyên Khoa");
             specialty = getArguments().getString(ARG_SPECIALTY, "Đa khoa");
             hospital = getArguments().getString(ARG_HOSPITAL, "Bệnh viện Đa khoa MediCare");
@@ -73,7 +81,9 @@ public class DoctorDetailBookingFragment extends Fragment {
         TextView tvDept = view.findViewById(R.id.tvDetailDoctorDepartment);
         TextView tvSkills = view.findViewById(R.id.tvDetailDoctorSkills);
         TextView tvFee = view.findViewById(R.id.tvDetailDoctorFee);
+        TextView tvToolbarTitle = view.findViewById(R.id.tvDoctorDetailToolbarTitle);
 
+        tvToolbarTitle.setText(title);
         tvName.setText(doctorName);
         tvSpec.setText("Chuyên ngành: " + specialty);
         tvHosp.setText("🏥 Nơi làm việc: " + hospital);
@@ -107,11 +117,16 @@ public class DoctorDetailBookingFragment extends Fragment {
 
         MaterialButton btnConfirm = view.findViewById(R.id.btnConfirmDoctorBooking);
         btnConfirm.setOnClickListener(v -> {
-            String selectedTime = "08:30 - 09:00";
+            String selectedTime;
             int checkedChipId = chipGroupTime.getCheckedChipId();
             if (checkedChipId != View.NO_ID) {
                 Chip chip = view.findViewById(checkedChipId);
                 if (chip != null) selectedTime = chip.getText().toString();
+                else {
+                    selectedTime = "08:30 - 09:00";
+                }
+            } else {
+                selectedTime = "08:30 - 09:00";
             }
 
             String note = edtNote.getText() != null ? edtNote.getText().toString().trim() : "";
@@ -125,15 +140,43 @@ public class DoctorDetailBookingFragment extends Fragment {
                     + "\n💰 Chi phí dự kiến: " + fee
                     + (note.isEmpty() ? "" : "\n📝 Ghi chú: " + note);
 
+            ActivityNotificationManager.logActivity(
+                    requireContext(),
+                    "Đặt lịch Bác sĩ chuyên khoa (#" + bookingCode + ")",
+                    doctorName + " (" + specialty + ") • " + selectedTime + " ngày " + selectedDateStr,
+                    "DOCTOR"
+            );
+
             new AlertDialog.Builder(requireContext())
                     .setTitle("✅ Đặt Lịch Khám Thành Công!")
                     .setMessage(summary)
                     .setCancelable(false)
-                    .setPositiveButton("Hoàn Tất", (d, which) -> {
-                        Toast.makeText(getContext(), "🎉 Đã lưu lịch hẹn khám #" + bookingCode, Toast.LENGTH_LONG).show();
-                        // Quay về trang danh sách bác sĩ hoặc trang chủ
-                        getParentFragmentManager().popBackStack();
+                    .setNeutralButton("📱 Xem Mã QR Lịch Hẹn", (d, which) -> {
+                        QrCodeHelper.showQrDialog(
+                                requireContext(),
+                                "👨‍⚕️ Mã QR Lịch Hẹn Bác Sĩ",
+                                doctorName + " • " + hospital + "\n" + selectedTime + " ngày " + selectedDateStr,
+                                "DOC-" + bookingCode,
+                                "Dùng mã QR này để đối chiếu khi bác sĩ đến khám"
+                        );
                     })
+                    .setPositiveButton("Hoàn Tất", (d, which) -> getParentFragmentManager().popBackStack())
+                    .show();
+
+            new AlertDialog.Builder(requireContext())
+                    .setTitle("✅ Đặt Lịch Khám Thành Công!")
+                    .setMessage(summary)
+                    .setCancelable(false)
+                    .setNeutralButton("📱 Xem Mã QR Lịch Hẹn", (d, which) -> {
+                        QrCodeHelper.showQrDialog(
+                                requireContext(),
+                                "👨‍⚕️ Mã QR Lịch Hẹn Bác Sĩ",
+                                doctorName + " • " + hospital + "\n" + selectedTime + " ngày " + selectedDateStr,
+                                "DOC-" + bookingCode,
+                                "Dùng mã QR này để đối chiếu khi bác sĩ đến khám"
+                        );
+                    })
+                    .setPositiveButton("Hoàn Tất", (d, which) -> getParentFragmentManager().popBackStack())
                     .show();
         });
     }

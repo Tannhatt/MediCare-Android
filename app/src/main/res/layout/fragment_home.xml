@@ -51,6 +51,38 @@
                     tools:text="Nguyễn Văn A" />
             </LinearLayout>
 
+            <!-- Nút Chuông Thông Báo Hoạt Động -->
+            <RelativeLayout
+                android:id="@+id/btnHomeNotifications"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_marginEnd="6dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:focusable="true">
+
+                <ImageView
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:layout_centerInParent="true"
+                    android:src="@android:drawable/ic_popup_reminder"
+                    app:tint="@color/mdc_surface" />
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/viewNotificationDot"
+                    android:layout_width="10dp"
+                    android:layout_height="10dp"
+                    android:layout_alignParentTop="true"
+                    android:layout_alignParentEnd="true"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginEnd="8dp"
+                    app:cardBackgroundColor="#E53935"
+                    app:cardCornerRadius="5dp"
+                    app:cardElevation="0dp"
+                    app:strokeColor="@color/mdc_primary"
+                    app:strokeWidth="1.5dp" />
+            </RelativeLayout>
+
             <ImageView
                 android:id="@+id/imgAccountProfile"
                 android:layout_width="44dp"

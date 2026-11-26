@@ -27,6 +27,17 @@ public class MainActivity extends AppCompatActivity {
             }
         }
 
+        android.view.View btnCenterQrScan = findViewById(R.id.btnCenterQrScan);
+        if (btnCenterQrScan != null) {
+            btnCenterQrScan.bringToFront();
+            btnCenterQrScan.setOnClickListener(v -> {
+                getSupportFragmentManager().beginTransaction()
+                        .replace(R.id.fragment_container, new QrScannerFragment())
+                        .addToBackStack(null)
+                        .commit();
+            });
+        }
+
         // 2. Khởi tạo thanh Bottom Navigation
         BottomNavigationView bottomNav = findViewById(R.id.bottom_navigation);
         bottomNav.setOnItemSelectedListener(item -> {
@@ -35,6 +46,8 @@ public class MainActivity extends AppCompatActivity {
 
             if (itemId == R.id.nav_home) {
                 selectedFragment = new HomeFragment();
+            } else if (itemId == R.id.nav_clinic) {
+                selectedFragment = new ClinicBookingFragment();
             } else if (itemId == R.id.nav_profile) {
                 selectedFragment = new MedicalProfileOverviewFragment();
             } else if (itemId == R.id.nav_sos) {

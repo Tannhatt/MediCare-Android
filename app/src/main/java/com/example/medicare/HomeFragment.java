@@ -155,6 +155,18 @@ public class HomeFragment extends Fragment {
                 @Override public void afterTextChanged(Editable s) {}
             });
         }
+
+        View btnNotifications = view.findViewById(R.id.btnHomeNotifications);
+        if (btnNotifications != null) {
+            btnNotifications.setOnClickListener(v -> {
+                View dot = view.findViewById(R.id.viewNotificationDot);
+                if (dot != null) dot.setVisibility(View.GONE);
+                getParentFragmentManager().beginTransaction()
+                        .replace(R.id.fragment_container, new NotificationsFragment())
+                        .addToBackStack(null)
+                        .commit();
+            });
+        }
     }
 
     private void navigateToFragment(Fragment fragment) {
