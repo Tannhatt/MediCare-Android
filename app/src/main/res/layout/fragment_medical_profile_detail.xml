@@ -1,466 +1,1037 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/mdc_background"
-    android:fillViewport="true">
+    android:orientation="vertical">
 
-    <LinearLayout
+    <!-- BẢNG KHOẢNG THỜI GIAN ĐƯỢC NEO CỐ ĐỊNH TRÊN MÀN HÌNH & THU GỌN ĐƯỢC -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardPinnedTimeFilter"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="@dimen/spacing_medium">
+        android:layout_marginHorizontal="12dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="4dp"
+        app:cardBackgroundColor="@color/mdc_surface"
+        app:cardCornerRadius="@dimen/card_corner_radius"
+        app:cardElevation="4dp"
+        app:contentPadding="12dp">
 
-        <!-- Header -->
-        <TextView
-            style="@style/MediCare.Text.Title"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/title_medical_profile_detail" />
-
-        <TextView
-            style="@style/MediCare.Text.Body"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/spacing_tiny"
-            android:text="@string/subtitle_medical_profile_detail" />
-
-        <!-- CHỌN KHOẢNG THỜI GIAN THEO DÕI BIỂU ĐỒ -->
-        <com.google.android.material.card.MaterialCardView
-            style="@style/MediCare.Card"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/spacing_medium"
-            android:layout_margin="4dp">
+            android:orientation="vertical">
 
+            <!-- Thanh tiêu đề luôn hiển thị kể cả khi thu gọn -->
             <LinearLayout
+                android:id="@+id/layoutTimeFilterHeader"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical">
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
-                <TextView
-                    style="@style/MediCare.Text.Section"
-                    android:text="Khoảng thời gian theo dõi" />
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/MediCare.Text.Section"
+                        android:text="Khoảng thời gian theo dõi"
+                        android:textSize="15sp" />
+
+                    <TextView
+                        android:id="@+id/tvFilterCollapsedSummary"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="Hàng ngày • Hôm nay • Sáng"
+                        android:textColor="@color/mdc_primary"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnToggleTimeFilter"
+                    style="@style/Widget.MaterialComponents.Button.TextButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minWidth="0dp"
+                    android:minHeight="36dp"
+                    android:paddingHorizontal="8dp"
+                    android:text="Thu gọn ▲"
+                    android:textColor="@color/mdc_primary"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <!-- Phần mở rộng / thu gọn -->
+            <LinearLayout
+                android:id="@+id/layoutTimeFilterBody"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_small"
+                android:orientation="vertical">
 
                 <Spinner
                     android:id="@+id/spnTimeRange"
                     android:layout_width="match_parent"
-                    android:layout_height="@dimen/input_field_height"
-                    android:layout_marginTop="@dimen/spacing_small" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+                    android:layout_height="44dp" />
 
-        <!-- 1. ĐƯỜNG HUYẾT -->
-        <com.google.android.material.card.MaterialCardView
-            style="@style/MediCare.Card"
+                <!-- Điều hướng ngày / kỳ -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_tiny"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnPrevPeriod"
+                        style="@style/MediCare.Button.Outlined"
+                        android:layout_width="42dp"
+                        android:layout_height="40dp"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:padding="0dp"
+                        android:text="◀"
+                        android:textSize="12sp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnPickDate"
+                        style="@style/MediCare.Button.Outlined"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_marginHorizontal="6dp"
+                        android:layout_weight="1"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:text="27/11/2026 (Hôm nay)"
+                        android:textAllCaps="false"
+                        android:textSize="12sp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnNextPeriod"
+                        style="@style/MediCare.Button.Outlined"
+                        android:layout_width="42dp"
+                        android:layout_height="40dp"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:padding="0dp"
+                        android:text="▶"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <!-- Chọn buổi ghi nhận (chỉ hiện ở chế độ Hàng ngày) -->
+                <LinearLayout
+                    android:id="@+id/layoutDailySlotRow"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_tiny"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        style="@style/MediCare.Text.Body"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/spacing_small"
+                        android:text="Buổi đo:"
+                        android:textStyle="bold" />
+
+                    <Spinner
+                        android:id="@+id/spnTimeSlot"
+                        android:layout_width="0dp"
+                        android:layout_height="44dp"
+                        android:layout_weight="1" />
+                </LinearLayout>
+
+                <!-- Thông báo tổng hợp tự động (chỉ hiện ở chế độ Tuần / Tháng / Quý / 6 Tháng) -->
+                <LinearLayout
+                    android:id="@+id/layoutAggregatedBanner"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_tiny"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:id="@+id/tvAggregatedInfo"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Tự động tính trung bình từ dữ liệu Hàng ngày"
+                        android:textColor="@color/mdc_text_body"
+                        android:textSize="12sp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnSwitchToDaily"
+                        style="@style/Widget.MaterialComponents.Button.TextButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:minHeight="36dp"
+                        android:text="Nhập hôm nay"
+                        android:textColor="@color/mdc_primary"
+                        android:textSize="12sp" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- NỘI DUNG CUỘN CHỨA CÁC BIỂU ĐỒ VÀ BẢNG NHẬP CHỈ SỐ -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/spacing_medium"
-            android:layout_margin="4dp">
+            android:orientation="vertical"
+            android:padding="@dimen/spacing_medium">
 
-            <LinearLayout
+            <!-- Header -->
+            <TextView
+                style="@style/MediCare.Text.Title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/title_medical_profile_detail" />
+
+            <TextView
+                style="@style/MediCare.Text.Body"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_tiny"
+                android:layout_marginBottom="@dimen/spacing_small"
+                android:text="@string/subtitle_medical_profile_detail" />
+
+            <!-- 1. ĐƯỜNG HUYẾT & HBA1C -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/MediCare.Card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical">
-
-                <TextView
-                    style="@style/MediCare.Text.Section"
-                    android:text="@string/label_blood_sugar" />
-
-                <!-- Biểu đồ Đường huyết -->
-                <com.github.mikephil.charting.charts.LineChart
-                    android:id="@+id/chartBloodSugar"
-                    android:layout_width="match_parent"
-                    android:layout_height="180dp"
-                    android:layout_marginTop="@dimen/spacing_small" />
-
-                <com.google.android.material.textfield.TextInputLayout
-                    style="@style/MediCare.EditText"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/spacing_small"
-                    android:hint="Đường huyết lúc đói (mg/dL)">
-
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/edtDetailBloodSugar"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:importantForAutofill="no"
-                        android:inputType="numberDecimal" />
-                </com.google.android.material.textfield.TextInputLayout>
-
-                <com.google.android.material.slider.Slider
-                    android:id="@+id/sliderBloodSugar"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:valueFrom="40.0"
-                    android:valueTo="300.0"
-                    android:stepSize="1.0"
-                    app:thumbColor="@color/mdc_primary"
-                    app:trackColorActive="@color/mdc_primary"
-                    app:trackColorInactive="@color/mdc_primary_light" />
-
-                <com.google.android.material.textfield.TextInputLayout
-                    style="@style/MediCare.EditText"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/spacing_small"
-                    android:hint="HbA1c (%) - Định kỳ 3 tháng/lần">
-
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/edtDetailHba1c"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:importantForAutofill="no"
-                        android:inputType="numberDecimal" />
-                </com.google.android.material.textfield.TextInputLayout>
-
-                <com.google.android.material.slider.Slider
-                    android:id="@+id/sliderHba1c"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:valueFrom="4.0"
-                    android:valueTo="15.0"
-                    android:stepSize="0.1"
-                    app:thumbColor="@color/mdc_primary"
-                    app:trackColorActive="@color/mdc_primary"
-                    app:trackColorInactive="@color/mdc_primary_light" />
-
-                <!-- Đánh giá trực quan -->
-                <TextView
-                    android:id="@+id/tvEvalBloodSugar"
-                    style="@style/MediCare.Text.Caption"
-                    android:text="Trạng thái: An toàn (70 - 99 mg/dL)" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <!-- 2. HUYẾT ÁP -->
-        <com.google.android.material.card.MaterialCardView
-            style="@style/MediCare.Card"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/spacing_medium"
-            android:layout_margin="4dp">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical">
-
-                <TextView
-                    style="@style/MediCare.Text.Section"
-                    android:text="@string/label_blood_pressure" />
-
-                <!-- Biểu đồ Huyết áp -->
-                <com.github.mikephil.charting.charts.LineChart
-                    android:id="@+id/chartBloodPressure"
-                    android:layout_width="match_parent"
-                    android:layout_height="180dp"
-                    android:layout_marginTop="@dimen/spacing_small" />
+                android:layout_margin="4dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/spacing_small"
-                    android:baselineAligned="false"
-                    android:orientation="horizontal">
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/MediCare.Text.Section"
+                        android:text="@string/label_blood_sugar" />
+
+                    <com.github.mikephil.charting.charts.LineChart
+                        android:id="@+id/chartBloodSugar"
+                        android:layout_width="match_parent"
+                        android:layout_height="180dp"
+                        android:layout_marginTop="@dimen/spacing_small" />
+
+                    <TextView
+                        android:id="@+id/tvSummaryBloodSugar"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_tiny"
+                        android:text="Chưa có dữ liệu"
+                        android:textColor="@color/mdc_primary"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:id="@+id/layoutInputBloodSugar"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            style="@style/MediCare.EditText"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/spacing_small"
+                            android:hint="Đường huyết lúc đói (mg/dL)">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/edtDetailBloodSugar"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:importantForAutofill="no"
+                                android:inputType="numberDecimal" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <com.google.android.material.slider.Slider
+                            android:id="@+id/sliderBloodSugar"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:stepSize="1.0"
+                            android:valueFrom="40.0"
+                            android:valueTo="300.0"
+                            app:thumbColor="@color/mdc_primary"
+                            app:trackColorActive="@color/mdc_primary"
+                            app:trackColorInactive="@color/mdc_primary_light" />
+
+                        <TextView
+                            android:id="@+id/tvEvalBloodSugar"
+                            style="@style/MediCare.Text.Caption"
+                            android:text="Trạng thái: Chưa có dữ liệu" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/spacing_small"
+                            android:orientation="horizontal">
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnSaveBloodSugar"
+                                style="@style/MediCare.Button.Outlined"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="Ghi nhận đường huyết"
+                                android:textSize="12sp" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnDeleteBloodSugar"
+                                style="@style/Widget.MaterialComponents.Button.TextButton"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/spacing_small"
+                                android:text="Xóa mốc"
+                                android:textColor="@color/mdc_error"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginVertical="@dimen/spacing_medium"
+                        android:background="@color/mdc_divider" />
+
+                    <TextView
+                        style="@style/MediCare.Text.Section"
+                        android:text="Chỉ số HbA1c (%) - Định kỳ 3 tháng/lần"
+                        android:textSize="15sp" />
+
+                    <com.github.mikephil.charting.charts.LineChart
+                        android:id="@+id/chartHba1c"
+                        android:layout_width="match_parent"
+                        android:layout_height="180dp"
+                        android:layout_marginTop="@dimen/spacing_small" />
+
+                    <TextView
+                        style="@style/MediCare.Text.Body"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_small"
+                        android:text="Kỳ kiểm tra HbA1c (3 tháng/lần)"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <Spinner
+                        android:id="@+id/spnHba1cPeriod"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/input_field_height"
+                        android:layout_marginTop="@dimen/spacing_tiny" />
 
                     <com.google.android.material.textfield.TextInputLayout
                         style="@style/MediCare.EditText"
-                        android:layout_width="0dp"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:layout_marginEnd="@dimen/spacing_small"
-                        android:hint="@string/hint_systolic">
+                        android:layout_marginTop="@dimen/spacing_small"
+                        android:hint="HbA1c (%) - Định kỳ 3 tháng/lần">
 
                         <com.google.android.material.textfield.TextInputEditText
-                            android:id="@+id/edtDetailSystolic"
+                            android:id="@+id/edtDetailHba1c"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:importantForAutofill="no"
-                            android:inputType="number" />
+                            android:inputType="numberDecimal" />
                     </com.google.android.material.textfield.TextInputLayout>
 
-                    <com.google.android.material.textfield.TextInputLayout
-                        style="@style/MediCare.EditText"
-                        android:layout_width="0dp"
+                    <com.google.android.material.slider.Slider
+                        android:id="@+id/sliderHba1c"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:layout_marginStart="@dimen/spacing_small"
-                        android:hint="@string/hint_diastolic">
+                        android:stepSize="0.1"
+                        android:valueFrom="4.0"
+                        android:valueTo="15.0"
+                        app:thumbColor="@color/mdc_accent"
+                        app:trackColorActive="@color/mdc_accent"
+                        app:trackColorInactive="@color/mdc_primary_light" />
 
-                        <com.google.android.material.textfield.TextInputEditText
-                            android:id="@+id/edtDetailDiastolic"
-                            android:layout_width="match_parent"
+                    <TextView
+                        android:id="@+id/tvEvalHba1c"
+                        style="@style/MediCare.Text.Caption"
+                        android:text="Trạng thái HbA1c: Chưa có dữ liệu" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_small"
+                        android:orientation="horizontal">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnSaveHba1c"
+                            style="@style/MediCare.Button.Outlined"
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:importantForAutofill="no"
-                            android:inputType="number" />
-                    </com.google.android.material.textfield.TextInputLayout>
+                            android:layout_weight="1"
+                            android:text="Ghi nhận HbA1c"
+                            android:textSize="12sp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnDeleteHba1c"
+                            style="@style/Widget.MaterialComponents.Button.TextButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/spacing_small"
+                            android:text="Xóa kỳ"
+                            android:textColor="@color/mdc_error"
+                            android:textSize="12sp" />
+                    </LinearLayout>
                 </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
-                <com.google.android.material.slider.Slider
-                    android:id="@+id/sliderSystolic"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:valueFrom="60.0"
-                    android:valueTo="200.0"
-                    android:stepSize="1.0"
-                    app:thumbColor="@color/mdc_primary"
-                    app:trackColorActive="@color/mdc_primary"
-                    app:trackColorInactive="@color/mdc_primary_light" />
-
-                <TextView
-                    android:id="@+id/tvEvalBloodPressure"
-                    style="@style/MediCare.Text.Caption"
-                    android:text="Trạng thái: Tối ưu (&lt; 120/80 mmHg)" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <!-- 3. MỠ MÁU (LDL) -->
-        <com.google.android.material.card.MaterialCardView
-            style="@style/MediCare.Card"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/spacing_medium"
-            android:layout_margin="4dp">
-
-            <LinearLayout
+            <!-- 2. HUYẾT ÁP -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/MediCare.Card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical">
+                android:layout_margin="4dp"
+                android:layout_marginTop="@dimen/spacing_medium">
 
-                <TextView
-                    style="@style/MediCare.Text.Section"
-                    android:text="@string/label_cholesterol_ldl" />
-
-                <!-- Biểu đồ Mỡ máu -->
-                <com.github.mikephil.charting.charts.LineChart
-                    android:id="@+id/chartLdl"
-                    android:layout_width="match_parent"
-                    android:layout_height="180dp"
-                    android:layout_marginTop="@dimen/spacing_small" />
-
-                <com.google.android.material.textfield.TextInputLayout
-                    style="@style/MediCare.EditText"
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/spacing_small"
-                    android:hint="LDL-Cholesterol (mg/dL)">
+                    android:orientation="vertical">
 
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/edtDetailLdl"
+                    <TextView
+                        style="@style/MediCare.Text.Section"
+                        android:text="@string/label_blood_pressure" />
+
+                    <com.github.mikephil.charting.charts.LineChart
+                        android:id="@+id/chartBloodPressure"
+                        android:layout_width="match_parent"
+                        android:layout_height="180dp"
+                        android:layout_marginTop="@dimen/spacing_small" />
+
+                    <TextView
+                        android:id="@+id/tvSummaryBloodPressure"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:importantForAutofill="no"
-                        android:inputType="numberDecimal" />
-                </com.google.android.material.textfield.TextInputLayout>
+                        android:layout_marginTop="@dimen/spacing_tiny"
+                        android:text="Chưa có dữ liệu"
+                        android:textColor="@color/mdc_primary"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
 
-                <com.google.android.material.slider.Slider
-                    android:id="@+id/sliderLdl"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:valueFrom="30.0"
-                    android:valueTo="250.0"
-                    android:stepSize="1.0"
-                    app:thumbColor="@color/mdc_primary"
-                    app:trackColorActive="@color/mdc_primary"
-                    app:trackColorInactive="@color/mdc_primary_light" />
+                    <LinearLayout
+                        android:id="@+id/layoutInputBloodPressure"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
 
-                <TextView
-                    android:id="@+id/tvEvalLdl"
-                    style="@style/MediCare.Text.Caption"
-                    android:text="Trạng thái: Lý tưởng (&lt; 100 mg/dL)" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/spacing_small"
+                            android:baselineAligned="false"
+                            android:orientation="horizontal">
 
-        <!-- 4. MEN GAN (ALT) -->
-        <com.google.android.material.card.MaterialCardView
-            style="@style/MediCare.Card"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/spacing_medium"
-            android:layout_margin="4dp">
+                            <com.google.android.material.textfield.TextInputLayout
+                                style="@style/MediCare.EditText"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginEnd="@dimen/spacing_small"
+                                android:layout_weight="1"
+                                android:hint="@string/hint_systolic">
 
-            <LinearLayout
+                                <com.google.android.material.textfield.TextInputEditText
+                                    android:id="@+id/edtDetailSystolic"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:importantForAutofill="no"
+                                    android:inputType="number" />
+                            </com.google.android.material.textfield.TextInputLayout>
+
+                            <com.google.android.material.textfield.TextInputLayout
+                                style="@style/MediCare.EditText"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/spacing_small"
+                                android:layout_weight="1"
+                                android:hint="@string/hint_diastolic">
+
+                                <com.google.android.material.textfield.TextInputEditText
+                                    android:id="@+id/edtDetailDiastolic"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:importantForAutofill="no"
+                                    android:inputType="number" />
+                            </com.google.android.material.textfield.TextInputLayout>
+                        </LinearLayout>
+
+                        <com.google.android.material.slider.Slider
+                            android:id="@+id/sliderSystolic"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:stepSize="1.0"
+                            android:valueFrom="60.0"
+                            android:valueTo="200.0"
+                            app:thumbColor="@color/mdc_primary"
+                            app:trackColorActive="@color/mdc_primary"
+                            app:trackColorInactive="@color/mdc_primary_light" />
+
+                        <TextView
+                            android:id="@+id/tvEvalBloodPressure"
+                            style="@style/MediCare.Text.Caption"
+                            android:text="Trạng thái: Chưa có dữ liệu" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/spacing_small"
+                            android:orientation="horizontal">
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnSaveBloodPressure"
+                                style="@style/MediCare.Button.Outlined"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="Ghi nhận huyết áp"
+                                android:textSize="12sp" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnDeleteBloodPressure"
+                                style="@style/Widget.MaterialComponents.Button.TextButton"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/spacing_small"
+                                android:text="Xóa mốc"
+                                android:textColor="@color/mdc_error"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- 3. NHỊP TIM (HEART RATE) -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/MediCare.Card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical">
+                android:layout_margin="4dp"
+                android:layout_marginTop="@dimen/spacing_medium">
 
-                <TextView
-                    style="@style/MediCare.Text.Section"
-                    android:text="@string/label_alt" />
-
-                <!-- Biểu đồ Men gan -->
-                <com.github.mikephil.charting.charts.LineChart
-                    android:id="@+id/chartAlt"
-                    android:layout_width="match_parent"
-                    android:layout_height="180dp"
-                    android:layout_marginTop="@dimen/spacing_small" />
-
-                <com.google.android.material.textfield.TextInputLayout
-                    style="@style/MediCare.EditText"
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/spacing_small"
-                    android:hint="Chỉ số ALT (U/L)">
+                    android:orientation="vertical">
 
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/edtDetailAlt"
+                    <TextView
+                        style="@style/MediCare.Text.Section"
+                        android:text="@string/label_heart_rate" />
+
+                    <com.github.mikephil.charting.charts.LineChart
+                        android:id="@+id/chartHeartRate"
+                        android:layout_width="match_parent"
+                        android:layout_height="180dp"
+                        android:layout_marginTop="@dimen/spacing_small" />
+
+                    <TextView
+                        android:id="@+id/tvSummaryHeartRate"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:importantForAutofill="no"
-                        android:inputType="numberDecimal" />
-                </com.google.android.material.textfield.TextInputLayout>
+                        android:layout_marginTop="@dimen/spacing_tiny"
+                        android:text="Chưa có dữ liệu"
+                        android:textColor="@color/mdc_primary"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
 
-                <com.google.android.material.slider.Slider
-                    android:id="@+id/sliderAlt"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:valueFrom="5.0"
-                    android:valueTo="150.0"
-                    android:stepSize="1.0"
-                    app:thumbColor="@color/mdc_primary"
-                    app:trackColorActive="@color/mdc_primary"
-                    app:trackColorInactive="@color/mdc_primary_light" />
+                    <LinearLayout
+                        android:id="@+id/layoutInputHeartRate"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
 
-                <TextView
-                    android:id="@+id/tvEvalAlt"
-                    style="@style/MediCare.Text.Caption"
-                    android:text="Trạng thái: Bình thường (&lt; 40 U/L)" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+                        <com.google.android.material.textfield.TextInputLayout
+                            style="@style/MediCare.EditText"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/spacing_small"
+                            android:hint="Nhịp tim lúc nghỉ (BPM)">
 
-        <!-- 5. CHỨC NĂNG LỌC THẬN (eGFR) -->
-        <com.google.android.material.card.MaterialCardView
-            style="@style/MediCare.Card"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/spacing_medium"
-            android:layout_margin="4dp">
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/edtDetailHeartRate"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:importantForAutofill="no"
+                                android:inputType="number" />
+                        </com.google.android.material.textfield.TextInputLayout>
 
-            <LinearLayout
+                        <com.google.android.material.slider.Slider
+                            android:id="@+id/sliderHeartRate"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:stepSize="1.0"
+                            android:valueFrom="30.0"
+                            android:valueTo="200.0"
+                            app:thumbColor="@color/mdc_primary"
+                            app:trackColorActive="@color/mdc_primary"
+                            app:trackColorInactive="@color/mdc_primary_light" />
+
+                        <TextView
+                            android:id="@+id/tvEvalHeartRate"
+                            style="@style/MediCare.Text.Caption"
+                            android:text="Trạng thái: Chưa có dữ liệu" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/spacing_small"
+                            android:orientation="horizontal">
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnSaveHeartRate"
+                                style="@style/MediCare.Button.Outlined"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="Ghi nhận nhịp tim"
+                                android:textSize="12sp" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnDeleteHeartRate"
+                                style="@style/Widget.MaterialComponents.Button.TextButton"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/spacing_small"
+                                android:text="Xóa mốc"
+                                android:textColor="@color/mdc_error"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- 4. MỠ MÁU (LDL) -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/MediCare.Card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical">
+                android:layout_margin="4dp"
+                android:layout_marginTop="@dimen/spacing_medium">
 
-                <TextView
-                    style="@style/MediCare.Text.Section"
-                    android:text="@string/label_egfr" />
-
-                <!-- Biểu đồ Thận -->
-                <com.github.mikephil.charting.charts.LineChart
-                    android:id="@+id/chartEgfr"
-                    android:layout_width="match_parent"
-                    android:layout_height="180dp"
-                    android:layout_marginTop="@dimen/spacing_small" />
-
-                <com.google.android.material.textfield.TextInputLayout
-                    style="@style/MediCare.EditText"
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/spacing_small"
-                    android:hint="Chỉ số eGFR (mL/min/1.73m²)">
+                    android:orientation="vertical">
 
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/edtDetailEgfr"
+                    <TextView
+                        style="@style/MediCare.Text.Section"
+                        android:text="@string/label_cholesterol_ldl" />
+
+                    <com.github.mikephil.charting.charts.LineChart
+                        android:id="@+id/chartLdl"
+                        android:layout_width="match_parent"
+                        android:layout_height="180dp"
+                        android:layout_marginTop="@dimen/spacing_small" />
+
+                    <TextView
+                        android:id="@+id/tvSummaryLdl"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:importantForAutofill="no"
-                        android:inputType="numberDecimal" />
-                </com.google.android.material.textfield.TextInputLayout>
+                        android:layout_marginTop="@dimen/spacing_tiny"
+                        android:text="Chưa có dữ liệu"
+                        android:textColor="@color/mdc_primary"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
 
-                <com.google.android.material.slider.Slider
-                    android:id="@+id/sliderEgfr"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:valueFrom="15.0"
-                    android:valueTo="140.0"
-                    android:stepSize="1.0"
-                    app:thumbColor="@color/mdc_primary"
-                    app:trackColorActive="@color/mdc_primary"
-                    app:trackColorInactive="@color/mdc_primary_light" />
+                    <LinearLayout
+                        android:id="@+id/layoutInputLdl"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
 
-                <TextView
-                    android:id="@+id/tvEvalEgfr"
-                    style="@style/MediCare.Text.Caption"
-                    android:text="Trạng thái: Thận lọc tốt (&gt; 90 mL/min)" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+                        <com.google.android.material.textfield.TextInputLayout
+                            style="@style/MediCare.EditText"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/spacing_small"
+                            android:hint="LDL-Cholesterol (mg/dL)">
 
-        <!-- 6. CHỈ SỐ GÚT (ACID URIC) -->
-        <com.google.android.material.card.MaterialCardView
-            style="@style/MediCare.Card"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/spacing_medium"
-            android:layout_margin="4dp">
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/edtDetailLdl"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:importantForAutofill="no"
+                                android:inputType="numberDecimal" />
+                        </com.google.android.material.textfield.TextInputLayout>
 
-            <LinearLayout
+                        <com.google.android.material.slider.Slider
+                            android:id="@+id/sliderLdl"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:stepSize="1.0"
+                            android:valueFrom="30.0"
+                            android:valueTo="250.0"
+                            app:thumbColor="@color/mdc_primary"
+                            app:trackColorActive="@color/mdc_primary"
+                            app:trackColorInactive="@color/mdc_primary_light" />
+
+                        <TextView
+                            android:id="@+id/tvEvalLdl"
+                            style="@style/MediCare.Text.Caption"
+                            android:text="Trạng thái: Chưa có dữ liệu" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/spacing_small"
+                            android:orientation="horizontal">
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnSaveLdl"
+                                style="@style/MediCare.Button.Outlined"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="Ghi nhận LDL"
+                                android:textSize="12sp" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnDeleteLdl"
+                                style="@style/Widget.MaterialComponents.Button.TextButton"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/spacing_small"
+                                android:text="Xóa mốc"
+                                android:textColor="@color/mdc_error"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- 5. MEN GAN (ALT) -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/MediCare.Card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical">
+                android:layout_margin="4dp"
+                android:layout_marginTop="@dimen/spacing_medium">
 
-                <TextView
-                    style="@style/MediCare.Text.Section"
-                    android:text="@string/label_uric_acid"
-                    android:textColor="@color/mdc_text_title" />
-
-                <!-- Biểu đồ Gút -->
-                <com.github.mikephil.charting.charts.LineChart
-                    android:id="@+id/chartUric"
-                    android:layout_width="match_parent"
-                    android:layout_height="180dp"
-                    android:layout_marginTop="@dimen/spacing_small" />
-
-                <Spinner
-                    android:id="@+id/spnGenderUric"
-                    android:layout_width="match_parent"
-                    android:layout_height="@dimen/input_field_height"
-                    android:layout_marginTop="@dimen/spacing_small" />
-
-                <com.google.android.material.textfield.TextInputLayout
-                    style="@style/MediCare.EditText"
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/spacing_small"
-                    android:hint="Chỉ số Acid Uric (µmol/L)">
+                    android:orientation="vertical">
 
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/edtDetailUric"
+                    <TextView
+                        style="@style/MediCare.Text.Section"
+                        android:text="@string/label_alt" />
+
+                    <com.github.mikephil.charting.charts.LineChart
+                        android:id="@+id/chartAlt"
+                        android:layout_width="match_parent"
+                        android:layout_height="180dp"
+                        android:layout_marginTop="@dimen/spacing_small" />
+
+                    <TextView
+                        android:id="@+id/tvSummaryAlt"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:importantForAutofill="no"
-                        android:inputType="numberDecimal" />
-                </com.google.android.material.textfield.TextInputLayout>
+                        android:layout_marginTop="@dimen/spacing_tiny"
+                        android:text="Chưa có dữ liệu"
+                        android:textColor="@color/mdc_primary"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
 
-                <com.google.android.material.slider.Slider
-                    android:id="@+id/sliderUric"
+                    <LinearLayout
+                        android:id="@+id/layoutInputAlt"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            style="@style/MediCare.EditText"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/spacing_small"
+                            android:hint="Chỉ số ALT (U/L)">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/edtDetailAlt"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:importantForAutofill="no"
+                                android:inputType="numberDecimal" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <com.google.android.material.slider.Slider
+                            android:id="@+id/sliderAlt"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:stepSize="1.0"
+                            android:valueFrom="5.0"
+                            android:valueTo="150.0"
+                            app:thumbColor="@color/mdc_primary"
+                            app:trackColorActive="@color/mdc_primary"
+                            app:trackColorInactive="@color/mdc_primary_light" />
+
+                        <TextView
+                            android:id="@+id/tvEvalAlt"
+                            style="@style/MediCare.Text.Caption"
+                            android:text="Trạng thái: Chưa có dữ liệu" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/spacing_small"
+                            android:orientation="horizontal">
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnSaveAlt"
+                                style="@style/MediCare.Button.Outlined"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="Ghi nhận ALT"
+                                android:textSize="12sp" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnDeleteAlt"
+                                style="@style/Widget.MaterialComponents.Button.TextButton"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/spacing_small"
+                                android:text="Xóa mốc"
+                                android:textColor="@color/mdc_error"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- 6. CHỨC NĂNG LỌC THẬN (eGFR) -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/MediCare.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="4dp"
+                android:layout_marginTop="@dimen/spacing_medium">
+
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:valueFrom="100.0"
-                    android:valueTo="700.0"
-                    android:stepSize="5.0"
-                    app:thumbColor="@color/mdc_primary"
-                    app:trackColorActive="@color/mdc_primary"
-                    app:trackColorInactive="@color/mdc_primary_light" />
+                    android:orientation="vertical">
 
-                <TextView
-                    android:id="@+id/tvEvalUric"
-                    style="@style/MediCare.Text.Caption"
-                    android:text="Trạng thái: An toàn" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+                    <TextView
+                        style="@style/MediCare.Text.Section"
+                        android:text="@string/label_egfr" />
 
-        <!-- NÚT LƯU CẬP NHẬT -->
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnSaveDetail"
-            style="@style/MediCare.Button.Primary"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/spacing_large"
-            android:layout_marginBottom="@dimen/spacing_large"
-            android:text="@string/btn_save" />
+                    <com.github.mikephil.charting.charts.LineChart
+                        android:id="@+id/chartEgfr"
+                        android:layout_width="match_parent"
+                        android:layout_height="180dp"
+                        android:layout_marginTop="@dimen/spacing_small" />
 
-    </LinearLayout>
-</ScrollView>
+                    <TextView
+                        android:id="@+id/tvSummaryEgfr"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_tiny"
+                        android:text="Chưa có dữ liệu"
+                        android:textColor="@color/mdc_primary"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:id="@+id/layoutInputEgfr"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            style="@style/MediCare.EditText"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/spacing_small"
+                            android:hint="Chỉ số eGFR (mL/min/1.73m²)">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/edtDetailEgfr"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:importantForAutofill="no"
+                                android:inputType="numberDecimal" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <com.google.android.material.slider.Slider
+                            android:id="@+id/sliderEgfr"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:stepSize="1.0"
+                            android:valueFrom="15.0"
+                            android:valueTo="140.0"
+                            app:thumbColor="@color/mdc_primary"
+                            app:trackColorActive="@color/mdc_primary"
+                            app:trackColorInactive="@color/mdc_primary_light" />
+
+                        <TextView
+                            android:id="@+id/tvEvalEgfr"
+                            style="@style/MediCare.Text.Caption"
+                            android:text="Trạng thái: Chưa có dữ liệu" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/spacing_small"
+                            android:orientation="horizontal">
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnSaveEgfr"
+                                style="@style/MediCare.Button.Outlined"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="Ghi nhận eGFR"
+                                android:textSize="12sp" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnDeleteEgfr"
+                                style="@style/Widget.MaterialComponents.Button.TextButton"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/spacing_small"
+                                android:text="Xóa mốc"
+                                android:textColor="@color/mdc_error"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- 7. CHỈ SỐ GÚT (ACID URIC) -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/MediCare.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="4dp"
+                android:layout_marginTop="@dimen/spacing_medium">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/MediCare.Text.Section"
+                        android:text="@string/label_uric_acid"
+                        android:textColor="@color/mdc_text_title" />
+
+                    <com.github.mikephil.charting.charts.LineChart
+                        android:id="@+id/chartUric"
+                        android:layout_width="match_parent"
+                        android:layout_height="180dp"
+                        android:layout_marginTop="@dimen/spacing_small" />
+
+                    <TextView
+                        android:id="@+id/tvSummaryUric"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_tiny"
+                        android:text="Chưa có dữ liệu"
+                        android:textColor="@color/mdc_primary"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:id="@+id/layoutInputUric"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <Spinner
+                            android:id="@+id/spnGenderUric"
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/input_field_height"
+                            android:layout_marginTop="@dimen/spacing_small" />
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            style="@style/MediCare.EditText"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/spacing_small"
+                            android:hint="Chỉ số Acid Uric (µmol/L)">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/edtDetailUric"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:importantForAutofill="no"
+                                android:inputType="numberDecimal" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <com.google.android.material.slider.Slider
+                            android:id="@+id/sliderUric"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:stepSize="5.0"
+                            android:valueFrom="100.0"
+                            android:valueTo="700.0"
+                            app:thumbColor="@color/mdc_primary"
+                            app:trackColorActive="@color/mdc_primary"
+                            app:trackColorInactive="@color/mdc_primary_light" />
+
+                        <TextView
+                            android:id="@+id/tvEvalUric"
+                            style="@style/MediCare.Text.Caption"
+                            android:text="Trạng thái: Chưa có dữ liệu" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/spacing_small"
+                            android:orientation="horizontal">
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnSaveUric"
+                                style="@style/MediCare.Button.Outlined"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="Ghi nhận Acid Uric"
+                                android:textSize="12sp" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnDeleteUric"
+                                style="@style/Widget.MaterialComponents.Button.TextButton"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/spacing_small"
+                                android:text="Xóa mốc"
+                                android:textColor="@color/mdc_error"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- NÚT LƯU TẤT CẢ CÁC CHỈ SỐ ĐÃ NHẬP -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSaveDetail"
+                style="@style/MediCare.Button.Primary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_large"
+                android:layout_marginBottom="@dimen/spacing_large"
+                android:text="@string/btn_save" />
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
