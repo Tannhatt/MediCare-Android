@@ -4,14 +4,6 @@
     <!-- BASE STYLE CHO HEALTHAPP (SỬA TRIỆU TRỨNG THIẾU STYLE/HEALTHAPP) -->
     <style name="HealthApp" />
 
-    <!-- Tách riêng Style cho Badge trạng thái thay vì đè style Caption gốc -->
-    <style name="MediCare.Text.Caption.Status">
-        <item name="android:textSize">@dimen/text_size_caption</item>
-        <item name="android:textColor">@color/Good</item>
-        <item name="android:textStyle">bold</item>
-        <item name="android:padding">@dimen/spacing_tiny</item>
-    </style>
-
     <!-- 1. STYLES DÀNH CHO MÀN HÌNH LOGIN (HealthApp) -->
     <style name="HealthApp.TitleText" parent="TextAppearance.MaterialComponents.Headline3">
         <item name="android:textSize">32sp</item>
@@ -52,32 +44,7 @@
         <item name="android:padding">8dp</item>
     </style>
 
-    <!-- 2. STYLES MEDICARE & MEDICARE (ĐỒNG BỘ CHUẨN DÀNH CHO APP) -->
-    <style name="Medicare.Text.Title" parent="TextAppearance.AppCompat">
-        <item name="android:textSize">18sp</item>
-        <item name="android:textStyle">bold</item>
-        <item name="android:textColor">@color/mdc_text_title</item>
-    </style>
-
-    <style name="Medicare.Text.SubTitle" parent="TextAppearance.AppCompat">
-        <item name="android:textSize">14sp</item>
-        <item name="android:textStyle">normal</item>
-        <item name="android:textColor">@color/mdc_primary</item>
-    </style>
-
-    <style name="Medicare.Text.Body" parent="TextAppearance.AppCompat">
-        <item name="android:textSize">14sp</item>
-        <item name="android:textColor">@color/mdc_text_body</item>
-    </style>
-
-    <style name="Medicare.Card" parent="Widget.MaterialComponents.CardView">
-        <item name="cardCornerRadius">12dp</item>
-        <item name="cardElevation">2dp</item>
-        <item name="cardBackgroundColor">@color/mdc_surface</item>
-        <item name="android:layout_margin">4dp</item>
-        <item name="cardForegroundColor">@color/primaryTextColor</item>
-    </style>
-
+    <!-- 2. STYLES MEDICARE (ĐỒNG BỘ CHUẨN DÀNH CHO APP) -->
     <style name="MediCare" />
     <style name="MediCare.Text" />
 
@@ -100,18 +67,33 @@
         <item name="android:textColor">@color/mdc_text_body</item>
     </style>
 
+    <!-- Chữ nhỏ mô tả (không nền) -->
     <style name="MediCare.Text.Caption">
         <item name="android:textSize">@dimen/text_size_caption</item>
-        <item name="android:textColor">@color/Good</item>
-        <item name="android:textStyle">bold</item>
-        <item name="android:layout_marginTop">@dimen/margin_padding_small</item>>
-        <item name="android:padding">@dimen/margin_padding_small</item>
-        <item name="android:background">@color/mdc_primary_light</item>
+        <item name="android:textColor">@color/mdc_text_body</item>
+    </style>
+
+    <!-- Badge trạng thái (nền nhạt, chữ đậm) - Java đổi textColor theo mức độ -->
+    <style name="MediCare.Text.Badge">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/spacing_small</item>
+        <item name="android:paddingHorizontal">@dimen/spacing_small</item>
+        <item name="android:paddingVertical">@dimen/spacing_tiny</item>
+        <item name="android:background">@color/mdc_primary_light</item>
+        <item name="android:textSize">@dimen/text_size_caption</item>
+        <item name="android:textColor">@color/mdc_success_dark</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="MediCare.Text.Badge.Error">
+        <item name="android:background">@color/mdc_error_light</item>
+        <item name="android:textColor">@color/mdc_error_medium</item>
     </style>
 
     <style name="MediCare.Text.TableLabel">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
         <item name="android:textSize">@dimen/text_size_body</item>
         <item name="android:textColor">@color/mdc_text_body</item>
         <item name="android:gravity">center_vertical</item>
@@ -126,7 +108,7 @@
 
     <style name="MediCare.Card.Alert" parent="MediCare.Card">
         <item name="cardBackgroundColor">@color/mdc_error_light</item>
-        <item name="strokeColor">@color/mdc_error</item>
+        <item name="strokeColor">@color/mdc_error_medium</item>
         <item name="strokeWidth">1dp</item>
     </style>
 
@@ -139,6 +121,7 @@
     </style>
 
     <style name="MediCare.Button.Outlined" parent="Widget.MaterialComponents.Button.OutlinedButton">
+        <item name="android:minHeight">@dimen/button_height</item>
         <item name="android:textColor">@color/mdc_primary</item>
         <item name="strokeColor">@color/mdc_primary</item>
         <item name="cornerRadius">@dimen/button_corner_radius</item>
@@ -195,14 +178,269 @@
         <item name="android:backgroundTint">@color/mdc_error</item>
     </style>
 
-    <!-- ========== CARD STYLE ========== -->
-
-
     <!-- ========== TOOLBAR ========== -->
     <style name="MediCare.Toolbar" parent="Widget.AppCompat.Toolbar">
         <item name="android:background">@color/mdc_primary</item>
         <item name="titleTextColor">@color/mdc_white</item>
         <item name="android:elevation">@dimen/spacing_xs</item>
+    </style>
+
+    <!-- ================================================================== -->
+    <!-- 3. HỒ SƠ Y TẾ (Medical Profile / Overview / Detail) - dùng chung    -->
+    <!-- ================================================================== -->
+
+    <!-- Header cố định trên cùng -->
+    <style name="MediCare.Header">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/header_height</item>
+        <item name="android:background">@color/mdc_surface</item>
+        <item name="android:elevation">@dimen/header_elevation</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:paddingHorizontal">@dimen/spacing_medium</item>
+    </style>
+
+    <style name="MediCare.Text.HeaderTitle">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginStart">@dimen/spacing_sm_md</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textColor">@color/mdc_primary</item>
+        <item name="android:textSize">@dimen/text_size_stat</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Card khối nội dung, cách khối trước spacing_medium -->
+    <style name="MediCare.Card.Block">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/spacing_medium</item>
+    </style>
+
+    <style name="MediCare.Card.Block.Rounded">
+        <item name="cardCornerRadius">@dimen/card_corner_radius_large</item>
+        <item name="strokeWidth">0dp</item>
+    </style>
+
+    <!-- Container dọc bên trong Card -->
+    <style name="MediCare.Column">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+
+    <!-- Hàng nút Ghi nhận / Xóa -->
+    <style name="MediCare.ActionRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/spacing_small</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+    </style>
+
+    <style name="MediCare.Text.Section.Sub">
+        <item name="android:textSize">@dimen/text_size_subsection</item>
+    </style>
+
+    <style name="MediCare.Text.Section.Primary">
+        <item name="android:textColor">@color/mdc_primary</item>
+    </style>
+
+    <style name="MediCare.Text.Section.Danger">
+        <item name="android:textColor">@color/mdc_error</item>
+    </style>
+
+    <!-- Nhãn in đậm phía trên Spinner / ô nhập -->
+    <style name="MediCare.Text.FieldLabel" parent="MediCare.Text.Body">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">@dimen/text_size_small</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Dòng tóm tắt dữ liệu dưới biểu đồ -->
+    <style name="MediCare.Text.Summary">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/spacing_tiny</item>
+        <item name="android:textColor">@color/mdc_primary</item>
+        <item name="android:textSize">@dimen/text_size_caption</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Ô nhập số trong TableRow (EditText thường) -->
+    <style name="MediCare.Text.Input" parent="MediCare.Text.Body">
+        <item name="android:layout_height">@dimen/input_field_height</item>
+        <item name="android:textColor">@color/mdc_text_title</item>
+        <item name="android:textColorHint">@color/mdc_text_hint</item>
+        <item name="android:inputType">number</item>
+        <item name="android:importantForAutofill">no</item>
+    </style>
+
+    <!-- Hàng bảng thông số -->
+    <style name="MediCare.TableRow">
+        <item name="android:paddingTop">@dimen/table_row_vertical_padding</item>
+        <item name="android:paddingBottom">@dimen/table_row_vertical_padding</item>
+        <item name="android:gravity">center_vertical</item>
+    </style>
+
+    <!-- Đường phân cách -->
+    <style name="MediCare.Divider">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/divider_height</item>
+        <item name="android:background">@color/mdc_border</item>
+    </style>
+
+    <style name="MediCare.Divider.Section">
+        <item name="android:layout_marginVertical">@dimen/spacing_medium</item>
+        <item name="android:background">@color/mdc_divider</item>
+    </style>
+
+    <!-- Ô nhập TextInputLayout chiếm toàn chiều ngang -->
+    <style name="MediCare.EditText.Block">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/spacing_small</item>
+    </style>
+
+    <!-- Ô nhập TextInputLayout chia đôi hàng ngang -->
+    <style name="MediCare.EditText.Half">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+    </style>
+
+    <style name="MediCare.Spinner">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/input_field_height</item>
+        <item name="android:layout_marginTop">@dimen/spacing_tiny</item>
+    </style>
+
+    <style name="MediCare.Chart">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/chart_height</item>
+        <item name="android:layout_marginTop">@dimen/spacing_small</item>
+    </style>
+
+    <style name="MediCare.Slider" parent="Widget.Material3.Slider">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">@dimen/button_height</item>
+        <item name="thumbColor">@color/mdc_primary</item>
+        <item name="trackColorActive">@color/mdc_primary</item>
+        <item name="trackColorInactive">@color/mdc_primary_light</item>
+    </style>
+
+    <style name="MediCare.Slider.Accent">
+        <item name="thumbColor">@color/mdc_accent</item>
+        <item name="trackColorActive">@color/mdc_accent</item>
+    </style>
+
+    <!-- Nút "Ghi nhận ..." -->
+    <style name="MediCare.Button.Outlined.Record">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:textSize">@dimen/text_size_caption</item>
+    </style>
+
+    <!-- Nút ◀ ▶ chuyển kỳ -->
+    <style name="MediCare.Button.Outlined.Nav">
+        <item name="android:layout_width">@dimen/button_nav_width</item>
+        <item name="android:layout_height">@dimen/button_height</item>
+        <item name="android:insetTop">@dimen/spacing_tiny</item>
+        <item name="android:insetBottom">@dimen/spacing_tiny</item>
+        <item name="android:padding">0dp</item>
+        <item name="android:textSize">@dimen/text_size_caption</item>
+    </style>
+
+    <!-- Nút chữ (không viền) màu chủ đạo -->
+    <style name="MediCare.Button.Text" parent="Widget.MaterialComponents.Button.TextButton">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minWidth">@dimen/button_height</item>
+        <item name="android:minHeight">@dimen/button_text_min_height</item>
+        <item name="android:textColor">@color/mdc_primary</item>
+        <item name="android:textSize">@dimen/text_size_caption</item>
+    </style>
+
+    <!-- Nút chữ "Xóa mốc" / "Xóa kỳ" -->
+    <style name="MediCare.Button.Text.Danger">
+        <item name="android:layout_marginStart">@dimen/spacing_small</item>
+        <item name="android:textColor">@color/mdc_error</item>
+    </style>
+
+    <!-- Nút bo tròn lớn ở cuối màn hình Tổng quan -->
+    <style name="MediCare.Button.Pill" parent="Widget.MaterialComponents.Button">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/button_height_pill</item>
+        <item name="android:textSize">@dimen/text_size_body</item>
+        <item name="cornerRadius">@dimen/button_corner_radius_pill</item>
+    </style>
+
+    <style name="MediCare.Button.Pill.Outlined" parent="Widget.MaterialComponents.Button.OutlinedButton">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/button_height_pill</item>
+        <item name="android:textSize">@dimen/text_size_body</item>
+        <item name="android:textColor">@color/mdc_primary</item>
+        <item name="cornerRadius">@dimen/button_corner_radius_pill</item>
+        <item name="strokeColor">@color/mdc_primary</item>
+    </style>
+
+    <!-- Ô sinh hiệu (Nhịp tim / Huyết áp) -->
+    <style name="MediCare.VitalTile">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:padding">@dimen/spacing_sm_md</item>
+    </style>
+
+    <style name="MediCare.Text.VitalLabel">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">@dimen/text_size_caption</item>
+    </style>
+
+    <style name="MediCare.Text.VitalValue">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/spacing_xxs</item>
+        <item name="android:textSize">@dimen/text_size_stat</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="MediCare.Text.VitalStatus">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/spacing_xxs</item>
+        <item name="android:textSize">@dimen/text_size_tiny</item>
+    </style>
+
+    <!-- Dòng chỉ số xét nghiệm: nhãn bên trái, giá trị bên phải -->
+    <style name="MediCare.LabRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:paddingVertical">@dimen/spacing_tiny</item>
+    </style>
+
+    <style name="MediCare.Text.LabLabel">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:textColor">@color/mdc_text_body</item>
+        <item name="android:textSize">@dimen/text_size_small</item>
+    </style>
+
+    <style name="MediCare.Text.LabValue">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/mdc_text_title</item>
+        <item name="android:textSize">@dimen/text_size_small</item>
+        <item name="android:textStyle">bold</item>
     </style>
 
 </resources>

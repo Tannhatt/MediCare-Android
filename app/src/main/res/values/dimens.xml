@@ -84,5 +84,27 @@
     <dimen name="divider_height">1dp</dimen>
     <dimen name="image_detail_height">200dp</dimen>
 
+    <!-- Hồ sơ y tế -->
+    <dimen name="header_height">56dp</dimen>
+    <dimen name="header_elevation">4dp</dimen>
+    <dimen name="chart_height">180dp</dimen>
+    <dimen name="card_corner_radius_large">16dp</dimen>
+    <dimen name="button_height_pill">50dp</dimen>
+    <dimen name="button_corner_radius_pill">25dp</dimen>
+    <dimen name="button_nav_width">48dp</dimen>
+    <dimen name="button_text_min_height">48dp</dimen>
+    <dimen name="spinner_height">48dp</dimen>
+    <dimen name="spacing_xxs">2dp</dimen>
+    <dimen name="spacing_tag_v">3dp</dimen>
+    <dimen name="spacing_xs_md">6dp</dimen>
+    <dimen name="spacing_md_sm">10dp</dimen>
+    <dimen name="spacing_sm_md">12dp</dimen>
+    <dimen name="vital_divider_height">28dp</dimen>
+    <dimen name="specialty_icon_size">44dp</dimen>
+    <dimen name="text_size_small">13sp</dimen>
+    <dimen name="text_size_tiny">11sp</dimen>
+    <dimen name="text_size_subsection">15sp</dimen>
+    <dimen name="text_size_emoji">22sp</dimen>
+
 
 </resources>

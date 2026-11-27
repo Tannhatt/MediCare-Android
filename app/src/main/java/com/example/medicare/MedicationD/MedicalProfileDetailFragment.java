@@ -256,7 +256,7 @@ public class MedicalProfileDetailFragment extends Fragment {
         View.OnClickListener toggleListener = v -> {
             isFilterExpanded = !isFilterExpanded;
             layoutTimeFilterBody.setVisibility(isFilterExpanded ? View.VISIBLE : View.GONE);
-            btnToggleTimeFilter.setText(isFilterExpanded ? "Thu gọn ▲" : "Mở rộng ▼");
+            btnToggleTimeFilter.setText(isFilterExpanded ? R.string.btn_collapse : R.string.btn_expand);
         };
         layoutTimeFilterHeader.setOnClickListener(toggleListener);
         btnToggleTimeFilter.setOnClickListener(toggleListener);
@@ -484,17 +484,20 @@ public class MedicalProfileDetailFragment extends Fragment {
         chart.setNoDataText("Chưa có dữ liệu đo. Nhập chỉ số ở chế độ Hàng ngày.");
         chart.setNoDataTextColor(ContextCompat.getColor(requireContext(), R.color.mdc_text_body));
 
+        int axisTextColor = ContextCompat.getColor(requireContext(), R.color.mdc_text_body);
+        int gridColor = ContextCompat.getColor(requireContext(), R.color.mdc_divider);
+
         XAxis xAxis = chart.getXAxis();
         xAxis.setPosition(XAxis.XAxisPosition.BOTTOM);
         xAxis.setDrawGridLines(false);
         xAxis.setGranularity(1f);
         xAxis.setGranularityEnabled(true);
-        xAxis.setTextColor(Color.GRAY);
+        xAxis.setTextColor(axisTextColor);
 
         chart.getAxisRight().setEnabled(false);
-        chart.getAxisLeft().setTextColor(Color.GRAY);
+        chart.getAxisLeft().setTextColor(axisTextColor);
         chart.getAxisLeft().setDrawGridLines(true);
-        chart.getAxisLeft().setGridColor(Color.LTGRAY);
+        chart.getAxisLeft().setGridColor(gridColor);
     }
 
     private void configureAllCharts() {
