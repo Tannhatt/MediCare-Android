@@ -134,7 +134,7 @@ public class MedicalProfileOverviewFragment extends Fragment {
         String weightStr = etWeight.getText().toString().trim();
 
         if (heightStr.isEmpty() || weightStr.isEmpty()) {
-            tvBmiValue.setText(getString(R.string.label_bmi_result, "--"));
+            tvBmiValue.setText(R.string.value_placeholder); // Nhãn "Chỉ số BMI" đã có sẵn trên layout
             tvBmiStatus.setText(R.string.bmi_not_available);
             tvBmiStatus.setTextColor(ContextCompat.getColor(requireContext(), R.color.mdc_text_body));
             return;
@@ -149,7 +149,7 @@ public class MedicalProfileOverviewFragment extends Fragment {
             double heightM = heightCm / 100.0;
             double bmi = weightKg / (heightM * heightM);
 
-            tvBmiValue.setText(getString(R.string.label_bmi_result, String.format(Locale.US, "%.1f", bmi)));
+            tvBmiValue.setText(String.format(Locale.US, "%.1f", bmi));
 
             if (bmi < 18.5) {
                 tvBmiStatus.setText(R.string.bmi_underweight);

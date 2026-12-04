@@ -38,8 +38,10 @@ public class DrugAllergyAdapter extends RecyclerView.Adapter<DrugAllergyAdapter.
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         DrugAllergy item = allergyList.get(position);
         holder.tvDrugName.setText(item.getDrugName());
-        holder.tvReaction.setText("Triệu chứng: " + item.getReaction());
-        holder.tvSeverityBadge.setText("Mức độ: " + item.getSeverity());
+        holder.tvReaction.setText(holder.itemView.getContext()
+                .getString(R.string.label_reaction_format, item.getReaction()));
+        holder.tvSeverityBadge.setText(holder.itemView.getContext()
+                .getString(R.string.label_severity_format, item.getSeverity()));
 
         holder.btnRemove.setOnClickListener(v -> {
             if (deleteListener != null) {

@@ -34,9 +34,9 @@
     <string name="btn_add_allergy">Thêm thuốc dị ứng</string>
     <string name="empty_allergy_notice">Chưa ghi nhận tiền sử dị ứng thuốc nào.</string>
     <string name="dialog_title_add_allergy">Ghi nhận dị ứng thuốc</string>
-    <string name="hint_drug_name">Tên hoạt chất / Biệt dược (vd: Penicillin, Aspirin)</string>
+    <string name="hint_drug_name">Tên hoạt chất / Biệt dược </string>
     <string name="label_allergy_severity">Mức độ nghiêm trọng</string>
-    <string name="hint_allergy_reaction">Triệu chứng (vd: Nổi mề đay, khó thở, sốc phản vệ...)</string>
+    <string name="hint_allergy_reaction">Triệu chứng </string>
     <string name="btn_save">Lưu hồ sơ y tế</string>
     <string name="btn_cancel">Hủy</string>
     <string name="msg_profile_saved">Hồ sơ y tế đã được lưu thành công.</string>
@@ -74,6 +74,98 @@
     <string name="range_monthly">Hàng tháng</string>
     <string name="range_3_months">1 - 3 Tháng</string>
     <string name="range_6_months">3 - 6 Tháng</string>
+
+    <!-- Ký hiệu & giá trị dùng chung -->
+    <string name="value_placeholder" translatable="false">--</string>
+    <string name="symbol_slash" translatable="false">/</string>
+    <string name="symbol_prev" translatable="false">◀</string>
+    <string name="symbol_next" translatable="false">▶</string>
+    <string name="cd_back">Quay lại</string>
+    <string name="cd_prev_period">Kỳ trước</string>
+    <string name="cd_next_period">Kỳ sau</string>
+    <string name="cd_delete_allergy">Xóa thuốc dị ứng</string>
+    <string name="label_severity_format">Mức độ: %s</string>
+    <string name="label_reaction_format">Triệu chứng: %s</string>
+
+    <!-- Tổng quan Hồ sơ y tế -->
+    <string name="overview_header_title">Hồ Sơ &amp; Chỉ Số Sức Khỏe</string>
+    <string name="overview_card_body">📏 Chỉ số Thể chất &amp; BMI</string>
+    <string name="overview_card_vitals">🫀 Chỉ số Sinh hiệu</string>
+    <string name="overview_card_lab">🧪 Chỉ số Xét nghiệm máu</string>
+    <string name="overview_card_allergy">⚠️ Tiền sử Dị ứng</string>
+    <string name="label_bmi">Chỉ số BMI</string>
+    <string name="label_heart_rate_short">Nhịp tim</string>
+    <string name="label_blood_pressure_short">Huyết áp</string>
+    <string name="status_stable">Ổn định</string>
+    <string name="lab_blood_sugar">Đường huyết (Glucose):</string>
+    <string name="lab_ldl">Cholesterol (LDL):</string>
+    <string name="lab_alt">Men gan (ALT):</string>
+    <string name="lab_egfr">Chức năng thận (eGFR):</string>
+    <string name="lab_uric">Axit Uric:</string>
+    <string name="btn_add_short">+ Thêm</string>
+
+    <!-- Chi tiết & Biểu đồ -->
+    <string name="detail_time_filter_title">Khoảng thời gian theo dõi</string>
+    <string name="btn_collapse">Thu gọn ▲</string>
+    <string name="btn_expand">Mở rộng ▼</string>
+    <string name="label_time_slot">Buổi đo:</string>
+    <string name="msg_aggregated_info">Tự động tính trung bình từ dữ liệu Hàng ngày</string>
+    <string name="btn_enter_today">Nhập hôm nay</string>
+    <string name="no_data">Chưa có dữ liệu</string>
+    <string name="eval_no_data">Trạng thái: Chưa có dữ liệu</string>
+    <string name="eval_hba1c_no_data">Trạng thái HbA1c: Chưa có dữ liệu</string>
+    <string name="btn_delete_point">Xóa mốc</string>
+    <string name="btn_delete_period">Xóa kỳ</string>
+
+    <string name="section_hba1c" formatted="false">Chỉ số HbA1c (%) - Định kỳ 3 tháng/lần</string>
+    <string name="label_hba1c_period">Kỳ kiểm tra HbA1c (3 tháng/lần)</string>
+
+    <string name="hint_blood_sugar_fasting">Đường huyết lúc đói (mg/dL)</string>
+    <string name="hint_hba1c" formatted="false">HbA1c (%)</string>
+    <string name="hint_heart_rate_rest">Nhịp tim lúc nghỉ (BPM)</string>
+    <string name="hint_ldl">LDL-Cholesterol (mg/dL)</string>
+    <string name="hint_alt">Chỉ số ALT (U/L)</string>
+    <string name="hint_egfr">Chỉ số eGFR (mL/min/1.73m²)</string>
+    <string name="hint_uric">Chỉ số Acid Uric (µmol/L)</string>
+
+    <string name="btn_record_blood_sugar">Ghi nhận đường huyết</string>
+    <string name="btn_record_hba1c">Ghi nhận HbA1c</string>
+    <string name="btn_record_blood_pressure">Ghi nhận huyết áp</string>
+    <string name="btn_record_heart_rate">Ghi nhận nhịp tim</string>
+    <string name="btn_record_ldl">Ghi nhận LDL</string>
+    <string name="btn_record_alt">Ghi nhận ALT</string>
+    <string name="btn_record_egfr">Ghi nhận eGFR</string>
+    <string name="btn_record_uric">Ghi nhận Acid Uric</string>
+
+    <!-- Accessibility & Trợ năng cho Chi tiết Hồ sơ Y tế -->
+    <string name="btn_pick_date">Chọn ngày</string>
+    <string name="cd_select_time_range">Chọn khoảng thời gian theo dõi</string>
+    <string name="cd_select_gender_uric">Chọn giới tính đối chiếu ngưỡng Acid Uric</string>
+    <string name="cd_slider_blood_sugar">Thanh trượt điều chỉnh đường huyết</string>
+    <string name="cd_slider_hba1c">Thanh trượt điều chỉnh chỉ số HbA1c</string>
+    <string name="cd_slider_systolic">Thanh trượt điều chỉnh huyết áp tâm thu</string>
+    <string name="cd_slider_heart_rate">Thanh trượt điều chỉnh nhịp tim</string>
+    <string name="cd_slider_ldl">Thanh trượt điều chỉnh mỡ máu LDL</string>
+    <string name="cd_slider_alt">Thanh trượt điều chỉnh men gan ALT</string>
+    <string name="cd_slider_egfr">Thanh trượt điều chỉnh chức năng lọc thận eGFR</string>
+    <string name="cd_slider_uric">Thanh trượt điều chỉnh chỉ số Acid Uric</string>
+    <string name="cd_chart_blood_sugar">Biểu đồ theo dõi đường huyết</string>
+    <string name="cd_chart_hba1c">Biểu đồ theo dõi chỉ số HbA1c</string>
+    <string name="cd_chart_blood_pressure">Biểu đồ theo dõi huyết áp</string>
+    <string name="cd_chart_heart_rate">Biểu đồ theo dõi nhịp tim</string>
+    <string name="cd_chart_ldl">Biểu đồ theo dõi mỡ máu LDL</string>
+    <string name="cd_chart_alt">Biểu đồ theo dõi men gan ALT</string>
+    <string name="cd_chart_egfr">Biểu đồ theo dõi chức năng lọc thận eGFR</string>
+    <string name="cd_chart_uric">Biểu đồ theo dõi chỉ số Acid Uric</string>
+
+    <!-- Chi tiết & Thẻ Bệnh Án -->
+    <string name="title_medical_record_detail">Chi Tiết Bệnh Án</string>
+    <string name="section_exam_vitals">Chỉ số sinh hiệu đo lúc vào khám</string>
+    <string name="label_temperature">Nhiệt độ</string>
+    <string name="section_lab_and_xray">Kết quả Cận lâm sàng &amp; X-Quang</string>
+    <string name="btn_share_record_pdf">Xuất File Kết Quả PDF / Chia Sẻ Bác Sĩ</string>
+    <string name="icon_specialty_default" translatable="false">🫀</string>
+    <string name="btn_view_record_detail">Xem bệnh án ➔</string>
 
     <!-- Màn hình Khẩn cấp SOS -->
     <string name="sos_title">KHẨN CẤP</string>

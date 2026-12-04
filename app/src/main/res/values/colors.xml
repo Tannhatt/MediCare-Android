@@ -42,4 +42,10 @@
     <color name="mdc_white">#FFFFFF</color>
     <!-- Màu đen mờ cho text trên nút SOS -->
     <color name="mdc_sos_text">#FFFFFF</color>
+
+    <!-- ===== HỒ SƠ Y TẾ: thẻ sinh hiệu & badge ===== -->
+    <color name="mdc_success_light">#E8F5E9</color>   <!-- Nền ô Huyết áp -->
+    <color name="mdc_success_dark">#1B5E20</color>    <!-- Giá trị Huyết áp -->
+    <color name="mdc_error_medium">#C62828</color>    <!-- Nhãn ô Nhịp tim -->
+    <color name="mdc_info_light">#E3F2FD</color>      <!-- Nền biểu tượng chuyên khoa -->
 </resources>
