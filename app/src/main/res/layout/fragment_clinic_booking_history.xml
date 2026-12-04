@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F8F9FA"
+    android:orientation="vertical">
+
+    <!-- HEADER TOOLBAR -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:background="@color/mdc_surface"
+        android:elevation="4dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp">
+
+        <ImageView
+            android:id="@+id/btnBackClinicHistory"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:padding="4dp"
+            android:src="@android:drawable/ic_menu_revert"
+            app:tint="@color/mdc_primary" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:text="Lịch Sử Đặt Phòng Khám"
+            android:textColor="@color/mdc_primary"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- BANNER LƯU Ý THỜI GIAN CHỈNH SỬA -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#E0F2F1"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="10dp"
+        android:text="Bạn có thể xem chi tiết, xuất mã QR hoặc chỉnh sửa thông tin phiếu khám trong vòng 3 giờ kể từ lúc đặt lịch."
+        android:textColor="#004D40"
+        android:textSize="12sp" />
+
+    <!-- TRẠNG THÁI TRỐNG -->
+    <LinearLayout
+        android:id="@+id/layoutEmptyClinicHistory"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="32dp"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Chưa có lịch hẹn phòng khám nào"
+            android:textColor="#212121"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:gravity="center"
+            android:text="Các phiếu đặt khám bệnh viện &amp; phòng khám của bạn sẽ được lưu tại đây."
+            android:textColor="#757575"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+    <!-- DANH SÁCH LỊCH HẸN ĐÃ ĐẶT -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvClinicBookingHistory"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:padding="12dp"
+        tools:listitem="@layout/item_clinic_booking_history" />
+
+</LinearLayout>

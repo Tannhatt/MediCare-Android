@@ -142,6 +142,25 @@ public class NotificationsFragment extends Fragment {
             row.addView(tvTime);
             card.addView(row);
             listContainer.addView(card);
+
+            card.setOnClickListener(v -> {
+                if ("CLINIC".equalsIgnoreCase(item.type)) {
+                    getParentFragmentManager().beginTransaction()
+                            .replace(R.id.fragment_container, new ClinicBookingHistoryFragment())
+                            .addToBackStack(null)
+                            .commit();
+                } else if ("PRESCRIPTION".equalsIgnoreCase(item.type)) {
+                    getParentFragmentManager().beginTransaction()
+                            .replace(R.id.fragment_container, new PrescriptionFragment())
+                            .addToBackStack(null)
+                            .commit();
+                } else if ("DOCTOR".equalsIgnoreCase(item.type)) {
+                    getParentFragmentManager().beginTransaction()
+                            .replace(R.id.fragment_container, new DoctorBookingFragment())
+                            .addToBackStack(null)
+                            .commit();
+                }
+            });
         }
     }
 }
