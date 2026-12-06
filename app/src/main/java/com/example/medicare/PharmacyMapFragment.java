@@ -56,7 +56,7 @@ public class PharmacyMapFragment extends Fragment {
         if (selectedPharmacy != null) {
             if (tvName != null) tvName.setText(selectedPharmacy.getName());
             if (tvAddress != null) tvAddress.setText(selectedPharmacy.getAddress());
-            if (tvDistance != null) tvDistance.setText("📍 " + selectedPharmacy.getFormattedDistance());
+            if (tvDistance != null) tvDistance.setText(" " + selectedPharmacy.getFormattedDistance());
 
             if (btnCall != null) {
                 btnCall.setOnClickListener(v -> {

@@ -51,17 +51,19 @@ public class HomeFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        // 1. Ánh xạ & Hiển thị Tên người dùng từ Session
+        // 1. Ánh xạ & Hiển thị Tên người dùng từ Session + Bấm mở Trợ lý Y tế AI
         tvUserName = view.findViewById(R.id.tvUserName);
         if (tvUserName != null) {
             SharedPreferences userPrefs = requireActivity().getSharedPreferences("MediCare_UserSession", Context.MODE_PRIVATE);
             String username = userPrefs.getString("logged_in_username", "Bạn");
-            tvUserName.setText(username);
+            tvUserName.setText(username + " AI");
+            tvUserName.setOnClickListener(v -> MedicalAiDialogHelper.showChatDialog(requireContext()));
         }
 
-        // 2. Bấm Avatar mở Quản lý tài khoản
+        // 2. Bấm Avatar mở Quản lý tài khoản & Tải Avatar từ Firebase Storage
         ImageView imgAccountProfile = view.findViewById(R.id.imgAccountProfile);
         if (imgAccountProfile != null) {
+            AvatarStorageHelper.loadAvatar(requireContext(), imgAccountProfile);
             imgAccountProfile.setOnClickListener(v -> navigateToFragment(new AccountManageFragment()));
         }
 

@@ -253,7 +253,7 @@ public class PrescriptionDetailFragment extends Fragment {
         public void onBindViewHolder(@NonNull MedVH holder, int position) {
             ParsedMedItem item = items.get(position);
             holder.tvName.setText((position + 1) + ". " + item.name);
-            holder.tvTimeBadge.setText("⏰ " + item.time);
+            holder.tvTimeBadge.setText(item.time);
             holder.tvDosage.setText("Liều dùng: " + item.dosage);
             holder.tvGuide.setText("Cách dùng: " + item.guide);
         }

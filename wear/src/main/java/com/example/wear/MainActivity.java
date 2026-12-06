@@ -1,32 +1,42 @@
 package com.example.wear;
 
-import android.content.Context;
-import android.hardware.Sensor;
-import android.hardware.SensorEvent;
-import android.hardware.SensorEventListener;
-import android.hardware.SensorManager;
+import android.app.Activity;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
-
-import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.gms.wearable.PutDataMapRequest;
 import com.google.android.gms.wearable.PutDataRequest;
 import com.google.android.gms.wearable.Wearable;
 
 import java.util.Locale;
+import java.util.Random;
 
-public class MainActivity extends AppCompatActivity implements SensorEventListener {
+public class MainActivity extends Activity {
 
     private TextView tvWatchSteps, tvWatchCalories, tvWatchHeartRate;
     private Button btnWatchToggleRun, btnWatchSync;
 
-    private SensorManager sensorManager;
-    private Sensor stepSensor;
     private boolean isRunning = false;
-    private int watchStepCount = 0;
+    private int steps = 0;
+    private int heartRate = 75;
+    private final Handler handler = new Handler(Looper.getMainLooper());
+    private final Random random = new Random();
+
+    private final Runnable stepSimulatorRunnable = new Runnable() {
+        @Override
+        public void run() {
+            if (isRunning) {
+                steps += random.nextInt(3) + 1;
+                heartRate = 85 + random.nextInt(25);
+                updateMetricsUI();
+                handler.postDelayed(this, 1000);
+            }
+        }
+    };
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -39,66 +49,44 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
         btnWatchToggleRun = findViewById(R.id.btnWatchToggleRun);
         btnWatchSync = findViewById(R.id.btnWatchSync);
 
-        sensorManager = (SensorManager) getSystemService(Context.SENSOR_SERVICE);
-        if (sensorManager != null) {
-            stepSensor = sensorManager.getDefaultSensor(Sensor.TYPE_STEP_COUNTER);
-        }
-
-        if (btnWatchToggleRun != null) {
-            btnWatchToggleRun.setOnClickListener(v -> toggleRunMode());
-        }
-
-        if (btnWatchSync != null) {
-            btnWatchSync.setOnClickListener(v -> syncDataToPhone());
-        }
-    }
-
-    private void toggleRunMode() {
-        if (!isRunning) {
-            isRunning = true;
-            btnWatchToggleRun.setText("⏸ TẠM DỪNG");
-            if (stepSensor != null) {
-                sensorManager.registerListener(this, stepSensor, SensorManager.SENSOR_DELAY_UI);
+        btnWatchToggleRun.setOnClickListener(v -> {
+            isRunning = !isRunning;
+            if (isRunning) {
+                btnWatchToggleRun.setText("⏸ TẠM DỪNG");
+                handler.post(stepSimulatorRunnable);
             } else {
-                watchStepCount += 15;
-                updateWatchUI();
+                btnWatchToggleRun.setText("▶ BẮT ĐẦU");
+                handler.removeCallbacks(stepSimulatorRunnable);
             }
-        } else {
-            isRunning = false;
-            btnWatchToggleRun.setText("▶ BẮT ĐẦU");
-            if (sensorManager != null) {
-                sensorManager.unregisterListener(this);
-            }
-        }
+        });
+
+        btnWatchSync.setOnClickListener(v -> syncDataToPhone());
     }
 
-    @Override
-    public void onSensorChanged(SensorEvent event) {
-        if (isRunning && event.sensor.getType() == Sensor.TYPE_STEP_COUNTER) {
-            watchStepCount++;
-            updateWatchUI();
-        }
-    }
-
-    private void updateWatchUI() {
-        if (tvWatchSteps != null) tvWatchSteps.setText(String.valueOf(watchStepCount));
-        double calories = watchStepCount * 0.04;
-        if (tvWatchCalories != null) {
-            tvWatchCalories.setText(String.format(Locale.getDefault(), "🔥 %.0f kcal", calories));
-        }
+    private void updateMetricsUI() {
+        double calories = steps * 0.04;
+        tvWatchSteps.setText(String.valueOf(steps));
+        tvWatchCalories.setText(String.format(Locale.getDefault(), "🔥 %.1f kcal", calories));
+        tvWatchHeartRate.setText("❤️ " + heartRate + " bpm");
     }
 
     private void syncDataToPhone() {
-        PutDataMapRequest putDataMapReq = PutDataMapRequest.create("/medicare_steps");
-        putDataMapReq.getDataMap().putInt("step_count", watchStepCount);
-        putDataMapReq.getDataMap().putLong("timestamp", System.currentTimeMillis());
+        try {
+            PutDataMapRequest putDataMapReq = PutDataMapRequest.create("/medicare/health_sync");
+            putDataMapReq.getDataMap().putInt("steps", steps);
+            putDataMapReq.getDataMap().putInt("heart_rate", heartRate);
+            putDataMapReq.getDataMap().putLong("timestamp", System.currentTimeMillis());
 
-        PutDataRequest putDataReq = putDataMapReq.asPutDataRequest();
-        Wearable.getDataClient(this).putDataItem(putDataReq);
-
-        Toast.makeText(this, "⚡ Đã gửi dữ liệu về Điện thoại!", Toast.LENGTH_SHORT).show();
+            PutDataRequest putDataReq = putDataMapReq.asPutDataRequest().setUrgent();
+            Wearable.getDataClient(this).putDataItem(putDataReq);
+        } catch (Exception ignored) {
+        }
+        Toast.makeText(this, "Đã đồng bộ " + steps + " bước về MediCare Phone!", Toast.LENGTH_SHORT).show();
     }
 
     @Override
-    public void onAccuracyChanged(Sensor sensor, int accuracy) {}
+    protected void onDestroy() {
+        super.onDestroy();
+        handler.removeCallbacks(stepSimulatorRunnable);
+    }
 }

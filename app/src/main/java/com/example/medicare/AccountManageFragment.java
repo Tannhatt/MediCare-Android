@@ -8,6 +8,7 @@ import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -41,7 +42,7 @@ public class AccountManageFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
 
         initViews(view);
-        loadUserData();
+        loadUserData(view);
 
         btnUpdatePassword.setOnClickListener(v -> handleChangePassword());
         btnLogout.setOnClickListener(v -> handleLogout());
@@ -92,7 +93,7 @@ public class AccountManageFragment extends Fragment {
         btnLogout = view.findViewById(R.id.btnLogout_manager);
     }
 
-    private void loadUserData() {
+    private void loadUserData(View view) {
         userPrefs = requireActivity().getSharedPreferences("MediCare_UserSession", Context.MODE_PRIVATE);
         userAccounts = requireActivity().getSharedPreferences("MediCare_Users", Context.MODE_PRIVATE);
 
@@ -102,11 +103,14 @@ public class AccountManageFragment extends Fragment {
         if (tvProfileDisplayName != null) tvProfileDisplayName.setText(currentUsername);
         if (tvProfileUsername != null) tvProfileUsername.setText("@" + currentUsername.toLowerCase().replaceAll("\\s+", ""));
         if (tvProfileEmail != null) tvProfileEmail.setText("" + currentEmail);
-        if (tvProfilePhone != null) tvProfilePhone.setText("📞 0988 123 456");
+        if (tvProfilePhone != null) tvProfilePhone.setText("0988 123 456");
 
         if (tvHeightValue != null) tvHeightValue.setText("170 cm");
         if (tvWeightValue != null) tvWeightValue.setText("65 kg");
         if (tvBloodTypeValue != null) tvBloodTypeValue.setText("O+");
+
+        ImageView imgProfileAvatar = view.findViewById(R.id.imgAvatarProfile);
+        AvatarStorageHelper.loadAvatar(requireContext(), imgProfileAvatar);
     }
 
     private void handleChangePassword() {

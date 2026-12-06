@@ -54,9 +54,9 @@ public class OrderHistoryFragment extends Fragment {
                 @Override
                 public void onBindViewHolder(@NonNull OrderViewHolder holder, int position) {
                     OrderEntity order = orders.get(position);
-                    holder.tvCode.setText("🧾 Đơn hàng #" + order.getOrderCode());
+                    holder.tvCode.setText("Đơn hàng #" + order.getOrderCode());
                     holder.tvStatus.setText(order.getStatus());
-                    holder.tvDate.setText("🕒 " + order.getCreatedAt());
+                    holder.tvDate.setText(order.getCreatedAt());
                     holder.tvSummary.setText(order.getItemsSummary());
                     holder.tvTotal.setText("Tổng: " + String.format(Locale.US, "%,.0f đ", order.getTotalAmount()).replace(",", "."));
 

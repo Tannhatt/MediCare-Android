@@ -58,4 +58,10 @@ dependencies {
     // Thư viện kết nối Wear OS với Phone
     implementation("com.google.android.gms:play-services-wearable:18.1.0")
 
+    // Firebase Storage (lưu ảnh đại diện online)
+    implementation("com.google.firebase:firebase-storage:21.0.1")
+
+    // Glide (tải ảnh từ URL & tự động cache offline trên thiết bị)
+    implementation("com.github.bumptech.glide:glide:4.16.0")
+
 }

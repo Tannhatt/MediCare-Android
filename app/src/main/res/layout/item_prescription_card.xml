@@ -80,7 +80,7 @@
                 android:layout_weight="1"
                 android:textColor="#616161"
                 android:textSize="13sp"
-                tools:text="👨‍⚕️ BS. CKII Lê Hoàng Nam" />
+                tools:text="BS. CKII Lê Hoàng Nam" />
 
             <TextView
                 android:id="@+id/tvDate"

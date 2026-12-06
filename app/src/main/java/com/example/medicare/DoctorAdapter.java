@@ -38,7 +38,7 @@ public class DoctorAdapter extends RecyclerView.Adapter<DoctorAdapter.DoctorView
 
         if (holder.tvDoctorName != null) holder.tvDoctorName.setText(doctor.getName());
         if (holder.tvDoctorSpecialty != null) holder.tvDoctorSpecialty.setText("Chuyên khoa: " + doctor.getSpecialty());
-        if (holder.tvDoctorHospital != null) holder.tvDoctorHospital.setText("🏥 " + doctor.getHospital());
+        if (holder.tvDoctorHospital != null) holder.tvDoctorHospital.setText(doctor.getHospital());
         if (holder.tvDoctorRating != null) holder.tvDoctorRating.setText("⭐ " + doctor.getRating() + " (120 đánh giá)");
         if (holder.tvDoctorPrice != null) holder.tvDoctorPrice.setText(doctor.getPrice());
 

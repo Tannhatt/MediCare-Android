@@ -102,7 +102,7 @@ public class QrScannerFragment extends Fragment {
         LinearLayout.LayoutParams camLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, (int) (44 * d));
         camLp.setMargins(0, (int) (14 * d), 0, 0);
         btnOpenCamera.setLayoutParams(camLp);
-        btnOpenCamera.setText("📷 Mở Camera Quét Trực Tiếp");
+        btnOpenCamera.setText("Mở Camera Quét Trực Tiếp");
         btnOpenCamera.setTextSize(13f);
         btnOpenCamera.setCornerRadius((int) (22 * d));
         btnOpenCamera.setBackgroundColor(primary);
@@ -127,7 +127,7 @@ public class QrScannerFragment extends Fragment {
 
         // 2. BỘ 4 CHẾ ĐỘ QUÉT NHANH THEO NGHIỆP VỤ Y TẾ
         TextView tvQuickTitle = new TextView(ctx);
-        tvQuickTitle.setText("⚡ Quét Nhanh Theo Loại Mã QR");
+        tvQuickTitle.setText("Quét Nhanh Theo Loại Mã QR");
         tvQuickTitle.setTextColor(Color.parseColor("#212121"));
         tvQuickTitle.setTextSize(15.5f);
         tvQuickTitle.setTypeface(null, Typeface.BOLD);
@@ -135,22 +135,22 @@ public class QrScannerFragment extends Fragment {
         body.addView(tvQuickTitle);
 
         body.addView(createQuickScanCard(ctx, d, primary,
-                "💳 Quét QR Thanh Toán Viện Phí / Đơn Thuốc",
+                "Quét QR Thanh Toán Viện Phí / Đơn Thuốc",
                 "Quét mã QR tại quầy thu ngân hoặc hóa đơn nhà thuốc để thanh toán nhanh",
                 v -> handleQrResult(ctx, "PAY|HD-8892|350.000đ|Thanh toán gói khám & thuốc tại MediCare")));
 
         body.addView(createQuickScanCard(ctx, d, primary,
-                "🏥 Quét QR Check-in Phòng Khám",
+                "Quét QR Check-in Phòng Khám",
                 "Xác nhận có mặt tại cơ sở y tế và lấy số thứ tự vào phòng khám ngay",
                 v -> handleQrResult(ctx, "CLINIC|PK-2026|Bệnh Viện Đại Học Y Dược|Phòng khám 12 - Tầng 2 (STT: 08)")));
 
         body.addView(createQuickScanCard(ctx, d, primary,
-                "🧾 Quét QR Biên Lai Điện Tử",
+                "Quét QR Biên Lai Điện Tử",
                 "Đối chiếu thông tin biên lai thanh toán và lịch sử giao dịch y tế",
                 v -> handleQrResult(ctx, "RECEIPT|BL-9941|Đã thanh toán 480.000đ|Nhà thuốc FPT Long Châu Q.3")));
 
         body.addView(createQuickScanCard(ctx, d, primary,
-                "💊 Quét QR Trên Vỏ Hộp Thuốc",
+                "Quét QR Trên Vỏ Hộp Thuốc",
                 "Tra cứu hàm lượng, hạn sử dụng và nạp thẳng vào Lịch uống thuốc",
                 v -> handleQrResult(ctx, "MED|Nexium 40mg (Esomeprazole)|1 viên • Sáng|07:30|HSD: 12/2027 - Chính hãng AstraZeneca")));
 
@@ -168,7 +168,7 @@ public class QrScannerFragment extends Fragment {
         manBox.setPadding(pad16, pad16, pad16, pad16);
 
         TextView tvManLabel = new TextView(ctx);
-        tvManLabel.setText("⌨️ Nhập Mã Phiếu / Mã QR Thủ Công");
+        tvManLabel.setText("Nhập Mã Phiếu / Mã QR Thủ Công");
         tvManLabel.setTextColor(primary);
         tvManLabel.setTextSize(14f);
         tvManLabel.setTypeface(null, Typeface.BOLD);
@@ -267,7 +267,7 @@ public class QrScannerFragment extends Fragment {
             String detail = parts[3];
 
             new AlertDialog.Builder(ctx)
-                    .setTitle("💳 Xác Nhận Thanh Toán QR")
+                    .setTitle("Xác Nhận Thanh Toán QR")
                     .setMessage("Mã hóa đơn: #" + code + "\nNội dung: " + detail + "\nSố tiền thanh toán: " + amount)
                     .setPositiveButton("Thanh Toán Ngay", (d, w) -> {
                         ActivityNotificationManager.logActivity(
@@ -300,7 +300,7 @@ public class QrScannerFragment extends Fragment {
             );
 
             new AlertDialog.Builder(ctx)
-                    .setTitle("🏥 Check-in Phòng Khám Thành Công!")
+                    .setTitle("Check-in Phòng Khám Thành Công!")
                     .setMessage("Mã lịch hẹn: #" + code + "\nCơ sở: " + clinicName + "\nVị trí: " + roomInfo + "\n\nVui lòng di chuyển tới cửa phòng khám và chờ gọi tên.")
                     .setPositiveButton("Đã Hiểu", null)
                     .show();
@@ -332,7 +332,7 @@ public class QrScannerFragment extends Fragment {
             String origin = parts[4];
 
             new AlertDialog.Builder(ctx)
-                    .setTitle("💊 Thông Tin Thuốc Từ Mã QR")
+                    .setTitle("Thông Tin Thuốc Từ Mã QR")
                     .setMessage("Tên thuốc: " + medName + "\nLiều dùng khuyến nghị: " + dosage + " (" + time + ")\nNguồn gốc: " + origin)
                     .setPositiveButton("Nạp Vào Lịch Thuốc", (d, w) -> {
                         AppDatabase db = AppDatabase.getInstance(ctx);
@@ -345,7 +345,7 @@ public class QrScannerFragment extends Fragment {
                                 medName + " (" + dosage + " • " + time + ")",
                                 "PHARMACY"
                         );
-                        Toast.makeText(ctx, "✅ Đã thêm " + medName + " vào Lịch uống thuốc!", Toast.LENGTH_LONG).show();
+                        Toast.makeText(ctx, "Đã thêm " + medName + " vào Lịch uống thuốc!", Toast.LENGTH_LONG).show();
                     })
                     .setNegativeButton("Đóng", null)
                     .show();
@@ -354,7 +354,7 @@ public class QrScannerFragment extends Fragment {
             String code = parts.length > 1 ? parts[1] : "QR-MEDICARE";
             String desc = parts.length > 2 ? parts[2] : "Mã xác thực MediCare";
             ActivityNotificationManager.logActivity(ctx, "Quét mã QR: " + code, desc, "QR");
-            QrCodeHelper.showQrDialog(ctx, "✅ Kết Quả Quét Mã QR", desc, code, "Đã lưu vào lịch sử hoạt động của bạn");
+            QrCodeHelper.showQrDialog(ctx, "Kết Quả Quét Mã QR", desc, code, "Đã lưu vào lịch sử hoạt động của bạn");
         }
     }
 }

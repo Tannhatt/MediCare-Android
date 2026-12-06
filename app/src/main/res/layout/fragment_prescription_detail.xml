@@ -194,7 +194,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="💊 Danh sách thuốc &amp; Liều dùng chi tiết"
+                    android:text="Danh sách thuốc &amp; Liều dùng chi tiết"
                     android:textColor="#212121"
                     android:textSize="16sp"
                     android:textStyle="bold" />
@@ -262,7 +262,7 @@
                 android:layout_height="52dp"
                 android:layout_marginBottom="10dp"
                 android:backgroundTint="@color/mdc_primary"
-                android:text="⏰ Nạp toàn bộ vào Lịch uống thuốc"
+                android:text="Nạp toàn bộ vào Lịch uống thuốc"
                 android:textSize="14sp"
                 android:textStyle="bold"
                 app:cornerRadius="26dp" />
@@ -274,7 +274,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
                 android:layout_marginBottom="16dp"
-                android:text="🛒 Đặt mua thuốc trong đơn tại Nhà Thuốc"
+                android:text="Đặt mua thuốc trong đơn tại Nhà Thuốc"
                 android:textColor="@color/mdc_primary"
                 android:textSize="13sp"
                 android:textStyle="bold"
