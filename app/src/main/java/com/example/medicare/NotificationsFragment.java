@@ -39,7 +39,7 @@ public class NotificationsFragment extends Fragment {
         root.setOrientation(LinearLayout.VERTICAL);
         root.setBackgroundColor(Color.parseColor("#F8F9FA"));
 
-        // Header đồng bộ 56dp
+        
         LinearLayout header = new LinearLayout(ctx);
         header.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, (int) (56 * d)));
         header.setBackgroundColor(Color.WHITE);

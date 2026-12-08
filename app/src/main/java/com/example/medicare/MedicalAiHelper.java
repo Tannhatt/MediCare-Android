@@ -23,7 +23,7 @@ import java.util.concurrent.Executors;
 
 public class MedicalAiHelper {
 
-    // Dán lại key gsk_... của bạn vào đây
+    
     private static final String GROQ_API_KEY = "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";
     private static final String MODELS_ENDPOINT = "https://api.groq.com/openai/v1/models";
     private static final String CHAT_ENDPOINT = "https://api.groq.com/openai/v1/chat/completions";
@@ -43,7 +43,7 @@ public class MedicalAiHelper {
             try {
                 String apiKey = GROQ_API_KEY.trim();
 
-                // Bước 1: Tự động lấy tên model đang hoạt động từ tài khoản Groq (tránh lỗi model_not_found)
+                
                 if (cachedActiveModel == null) {
                     cachedActiveModel = fetchAvailableModel(apiKey);
                 }
@@ -81,7 +81,7 @@ public class MedicalAiHelper {
                 body.put("model", cachedActiveModel);
                 body.put("messages", messages);
                 body.put("temperature", 0.5);
-                body.put("max_tokens", 350); // Giới hạn 350 tokens (< 1000 OTPM) để Groq trả lời ngay
+                body.put("max_tokens", 350); 
 
                 try (OutputStream os = conn.getOutputStream()) {
                     os.write(body.toString().getBytes(StandardCharsets.UTF_8));
@@ -103,7 +103,7 @@ public class MedicalAiHelper {
                             .getString("content");
                     mainHandler.post(() -> callback.onSuccess(reply.trim()));
                 } else {
-                    cachedActiveModel = null; // Reset để lần sau tự tìm lại model
+                    cachedActiveModel = null; 
                     mainHandler.post(() -> callback.onError("Lỗi API (" + code + "): " + sb));
                 }
             } catch (Exception e) {
@@ -114,7 +114,7 @@ public class MedicalAiHelper {
         });
     }
 
-    // Tự động truy vấn danh sách model khả dụng trên Groq và chọn model chat tốt nhất
+    
     private static String fetchAvailableModel(String apiKey) throws Exception {
         HttpURLConnection conn = (HttpURLConnection) new URL(MODELS_ENDPOINT).openConnection();
         conn.setRequestMethod("GET");
@@ -137,7 +137,7 @@ public class MedicalAiHelper {
             for (int i = 0; i < data.length(); i++) {
                 String id = data.getJSONObject(i).getString("id");
                 String lower = id.toLowerCase();
-                // Bỏ qua các model nhận diện giọng nói (whisper) hoặc kiểm duyệt (guard)
+                
                 if (lower.contains("whisper") || lower.contains("guard") || lower.contains("tts")) {
                     continue;
                 }

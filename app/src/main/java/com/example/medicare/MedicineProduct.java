@@ -12,7 +12,7 @@ public class MedicineProduct implements Serializable {
     private String icon;
     private String unit;
     private int discountPercent;
-    private int quantity; // Số lượng đặt trong Giỏ hàng
+    private int quantity; 
 
     public MedicineProduct(String id, String name, String category, double price, double originalPrice, String icon, String unit, int discountPercent) {
         this.id = id;
@@ -23,7 +23,7 @@ public class MedicineProduct implements Serializable {
         this.icon = icon;
         this.unit = unit;
         this.discountPercent = discountPercent;
-        this.quantity = 1; // Mặc định là 1 khi chọn mua
+        this.quantity = 1; 
     }
 
     public String getId() { return id; }
@@ -35,7 +35,7 @@ public class MedicineProduct implements Serializable {
     public String getUnit() { return unit; }
     public int getDiscountPercent() { return discountPercent; }
 
-    // Getter & Setter cho Số lượng (Quantity)
+    
     public int getQuantity() { return quantity; }
     public void setQuantity(int quantity) { this.quantity = quantity; }
 

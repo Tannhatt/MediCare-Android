@@ -14,7 +14,7 @@ public class ClinicBookingStorage {
 
     private static final String PREF_NAME = "medicare_clinic_bookings";
     private static final String KEY_LIST = "bookings_json";
-    public static final long EDIT_WINDOW_MS = 3L * 60 * 60 * 1000; // Giới hạn sửa trong 3 tiếng (3 giờ)
+    public static final long EDIT_WINDOW_MS = 3L * 60 * 60 * 1000; 
 
     public static class BookingRecord implements Serializable {
         public String bookingCode;

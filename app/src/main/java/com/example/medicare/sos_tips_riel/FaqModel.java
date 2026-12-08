@@ -1,8 +1,6 @@
 package com.example.medicare.sos_tips_riel;
 
-/**
- * Model đại diện cho một câu hỏi thường gặp (FAQ).
- */
+
 public class FaqModel {
     private String question;
     private String answer;

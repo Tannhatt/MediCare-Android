@@ -48,21 +48,21 @@ public class ForgotPasswordActivity extends AppCompatActivity {
 
         String email = edtForgotEmail.getText() != null ? edtForgotEmail.getText().toString().trim().toLowerCase() : "";
 
-        // 1. Kiểm tra trống
+        
         if (TextUtils.isEmpty(email)) {
             layoutForgotEmail.setError("Vui lòng nhập Email");
             edtForgotEmail.requestFocus();
             return;
         }
 
-        // 2. Kiểm tra định dạng Email
+        
         if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
             layoutForgotEmail.setError("Email không đúng định dạng (VD: user@gmail.com)");
             edtForgotEmail.requestFocus();
             return;
         }
 
-        // 3. Gửi yêu cầu đến Firebase
+        
         FirebaseAuth.getInstance().sendPasswordResetEmail(email)
                 .addOnCompleteListener(task -> {
                     if (task.isSuccessful()) {
@@ -73,7 +73,7 @@ public class ForgotPasswordActivity extends AppCompatActivity {
                     } else {
                         Exception exception = task.getException();
 
-                        // Hiển thị lỗi trực tiếp lên giao diện TextInputLayout
+                        
                         if (exception instanceof com.google.firebase.auth.FirebaseAuthInvalidUserException) {
                             layoutForgotEmail.setError("Email này chưa được đăng ký tài khoản!");
                             edtForgotEmail.requestFocus();

@@ -51,7 +51,7 @@ public class HomeFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        // 1. Ánh xạ & Hiển thị Tên người dùng từ Session + Bấm mở Trợ lý Y tế AI
+        
         tvUserName = view.findViewById(R.id.tvUserName);
         if (tvUserName != null) {
             SharedPreferences userPrefs = requireActivity().getSharedPreferences("MediCare_UserSession", Context.MODE_PRIVATE);
@@ -60,14 +60,14 @@ public class HomeFragment extends Fragment {
             tvUserName.setOnClickListener(v -> MedicalAiDialogHelper.showChatDialog(requireContext()));
         }
 
-        // 2. Bấm Avatar mở Quản lý tài khoản & Tải Avatar từ Firebase Storage
+        
         ImageView imgAccountProfile = view.findViewById(R.id.imgAccountProfile);
         if (imgAccountProfile != null) {
             AvatarStorageHelper.loadAvatar(requireContext(), imgAccountProfile);
             imgAccountProfile.setOnClickListener(v -> navigateToFragment(new AccountManageFragment()));
         }
 
-        // 3. Khởi tạo Database & RecyclerView Lịch uống thuốc
+        
         db = AppDatabase.getInstance(requireContext());
 
         rvMedications = view.findViewById(R.id.rvMedications);
@@ -75,7 +75,7 @@ public class HomeFragment extends Fragment {
             rvMedications.setLayoutManager(new LinearLayoutManager(requireContext()));
             adapter = new MedicationAdapter();
 
-            // SỰ KIỆN TICK CHỌN: Tự xóa thuốc khỏi Trang chủ & dồn thuốc khác lên
+            
             adapter.setOnCheckedChangeListener((medication, isChecked, position) -> {
                 Executors.newSingleThreadExecutor().execute(() -> {
                     db.medicationDao().update(medication);
@@ -89,7 +89,7 @@ public class HomeFragment extends Fragment {
             rvMedications.setAdapter(adapter);
         }
 
-        // Khởi tạo Tìm kiếm Bệnh
+        
         rvSearchResults = view.findViewById(R.id.rvSearchResults);
         if (rvSearchResults != null) {
             rvSearchResults.setLayoutManager(new LinearLayoutManager(requireContext()));
@@ -99,7 +99,7 @@ public class HomeFragment extends Fragment {
 
         loadMedications();
 
-        // 4. Xử lý các nút Tiện ích Nhanh (Không trùng lặp)
+        
         View btnDonThuoc = view.findViewById(R.id.btnDonThuoc);
         View btnHoSo = view.findViewById(R.id.btnHoSo);
         View btnDoctorBooking = view.findViewById(R.id.btnDoctorBooking);
@@ -114,13 +114,13 @@ public class HomeFragment extends Fragment {
         if (btnMuaThuocOnline != null) btnMuaThuocOnline.setOnClickListener(v -> navigateToFragment(new EPharmacyFragment()));
         if (btnKhanCap != null) btnKhanCap.setOnClickListener(v -> navigateToFragment(new SosAndTipsFragment()));
 
-        // 5. Thẻ Chạy bộ
+        
         View cardStepCounter = view.findViewById(R.id.cardStepCounter);
         if (cardStepCounter != null) {
             cardStepCounter.setOnClickListener(v -> navigateToFragment(new StepCounterFragment()));
         }
 
-        // 6. RecyclerView Tin tức Y tế Nổi bật
+        
         RecyclerView rvHomeNews = view.findViewById(R.id.rvHomeNews);
         if (rvHomeNews != null) {
             rvHomeNews.setLayoutManager(new LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false));
@@ -140,13 +140,13 @@ public class HomeFragment extends Fragment {
             rvHomeNews.setAdapter(newsAdapter);
         }
 
-        // Nút "Xem tất cả" Tin tức
+        
         View btnSeeAllNewsHome = view.findViewById(R.id.btnSeeAllNewsHome);
         if (btnSeeAllNewsHome != null) {
             btnSeeAllNewsHome.setOnClickListener(v -> navigateToFragment(new NewsFeedFragment()));
         }
 
-        // 7. Ô Tìm kiếm Bệnh/Thuốc
+        
         EditText edtSearch = view.findViewById(R.id.edtSearch);
         if (edtSearch != null) {
             edtSearch.addTextChangedListener(new TextWatcher() {
@@ -221,7 +221,7 @@ public class HomeFragment extends Fragment {
         });
     }
 
-    // Dữ liệu Tin Tức Mẫu cho Trang chủ
+    
     private List<NewsArticle> getSampleNews() {
         List<NewsArticle> list = new ArrayList<>();
         list.add(new NewsArticle("1", "10 Thực phẩm vàng ổn định huyết áp", "Dinh dưỡng",

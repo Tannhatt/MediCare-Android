@@ -7,12 +7,12 @@ public class Prescription implements Serializable {
     private String title;
     private String date;
     private String doctorName;
-    private String medsDetail;      // Lưu chuỗi danh sách thuốc phân tách bằng dấu xuống dòng \n
-    private String lifestyleAdvice; // Lời dặn chế độ sinh hoạt, ăn uống, kiêng cữ
+    private String medsDetail;      
+    private String lifestyleAdvice; 
     private boolean isAllergyWarning;
     private String allergyNote;
 
-    // Thuộc tính mở rộng cho hồ sơ khám & bác sĩ
+    
     private String hospital = "Bệnh viện Đại học Y Dược TP.HCM";
     private String specialty = "Nội Tổng Quát";
     private String status = "Đang điều trị";

@@ -8,7 +8,7 @@ public class DiseaseRepository {
     public static List<Disease> getSampleDiseases() {
         List<Disease> list = new ArrayList<>();
 
-        // 1. Đau đầu / Migraine
+        
         list.add(new Disease(
                 "Đau đầu căng thẳng & Migraine",
                 "đau đầu, nhức đầu, choáng váng, mệt mỏi, thái dương",
@@ -18,7 +18,7 @@ public class DiseaseRepository {
                 "1. Paracetamol 500mg - 1 viên (Uống khi đau, cách nhau 4-6 tiếng)\n2. Vitamin B-Complex - 1 viên (Uống sau ăn sáng)"
         ));
 
-        // 2. Viêm họng cấp
+        
         list.add(new Disease(
                 "Viêm họng cấp & Đau rát cổ họng",
                 "ho, đau họng, rát họng, nuốt đau, viêm họng, sốt nhẹ",
@@ -28,7 +28,7 @@ public class DiseaseRepository {
                 "1. Amoxicillin 500mg - 1 viên (Uống sáng/tối sau ăn)\n2. Alpha Choay - 2 viên (Ngậm dưới lưỡi 3 lần/ngày)\n3. Siro ho Prospan - 5ml (Uống khi ho)"
         ));
 
-        // 3. Sốt cảm cúm
+        
         list.add(new Disease(
                 "Sốt cảm cúm mùa",
                 "sốt, cảm cúm, sổ mũi, nghẹt mũi, ớn lạnh, đau người",
@@ -38,7 +38,7 @@ public class DiseaseRepository {
                 "1. Efferalgan 500mg (Sủi) - 1 viên (Pha nước uống khi sốt > 38.5 độ)\n2. Decolgen Forte - 1 viên (Uống 2 lần/ngày sau ăn)\n3. Vitamin C 1000mg - 1 viên (Uống sau ăn sáng)"
         ));
 
-        // 4. Viêm dạ dày
+        
         list.add(new Disease(
                 "Viêm dạ dày & Trào ngược dạ dày",
                 "đau dạ dày, đau bao tử, ợ chua, buồn nôn, trào ngược, đau thượng vị",
@@ -51,7 +51,7 @@ public class DiseaseRepository {
         return list;
     }
 
-    // Thuật toán tìm kiếm thông minh theo từ khóa
+    
     public static List<Disease> searchDiseases(String keyword) {
         List<Disease> results = new ArrayList<>();
         if (keyword == null || keyword.trim().isEmpty()) return results;

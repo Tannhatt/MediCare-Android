@@ -79,9 +79,9 @@ public class PharmacyProductAdapter extends RecyclerView.Adapter<PharmacyProduct
             });
         }
 
-        // Trong onBindViewHolder: nạp ảnh theo tên file lưu trong p.getIcon()
+        
         android.content.Context context = holder.itemView.getContext();
-        String imageName = p.getIcon(); // Ví dụ: "img_panadol"
+        String imageName = p.getIcon(); 
         int resId = 0;
 
         if (imageName != null && !imageName.isEmpty()) {
@@ -91,7 +91,7 @@ public class PharmacyProductAdapter extends RecyclerView.Adapter<PharmacyProduct
         if (resId != 0) {
             holder.ivProductImage.setImageResource(resId);
         } else {
-            // Ảnh mặc định nếu sản phẩm chưa được gắn ảnh thật
+            
             holder.ivProductImage.setImageResource(android.R.drawable.ic_menu_gallery);
         }
     }

@@ -42,7 +42,7 @@ public class DoctorAdapter extends RecyclerView.Adapter<DoctorAdapter.DoctorView
         if (holder.tvDoctorRating != null) holder.tvDoctorRating.setText("⭐ " + doctor.getRating() + " (120 đánh giá)");
         if (holder.tvDoctorPrice != null) holder.tvDoctorPrice.setText(doctor.getPrice());
 
-        // BẮT SỰ KIỆN CLICK CHO CẢ THẺ VÀ NÚT ĐẶT LỊCH
+        
         View.OnClickListener clickListener = v -> {
             if (listener != null) listener.onDoctorClick(doctor);
         };
@@ -62,7 +62,7 @@ public class DoctorAdapter extends RecyclerView.Adapter<DoctorAdapter.DoctorView
 
         public DoctorViewHolder(@NonNull View itemView) {
             super(itemView);
-            // Ánh xạ đúng ID từ item_doctor_card.xml
+            
             tvDoctorName = itemView.findViewById(R.id.tvDoctorNameCard);
             tvDoctorSpecialty = itemView.findViewById(R.id.tvDoctorSpecialtyCard);
             tvDoctorHospital = itemView.findViewById(R.id.tvDoctorHospitalCard);

@@ -20,14 +20,14 @@ public class AlarmReceiver extends BroadcastReceiver {
 
     @Override
     public void onReceive(Context context, Intent intent) {
-        // Lấy tên thuốc và liều lượng được gửi kèm theo báo thức
+        
         String medName = intent.getStringExtra("med_name");
         String dosage = intent.getStringExtra("dosage");
 
         NotificationManager notificationManager =
                 (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
 
-        // Tạo Notification Channel (Yêu cầu bắt buộc từ Android 8.0 trở lên)
+        
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             NotificationChannel channel = new NotificationChannel(
                     CHANNEL_ID,
@@ -40,16 +40,16 @@ public class AlarmReceiver extends BroadcastReceiver {
             }
         }
 
-        // Dựng giao diện Thông báo (Notification)
+        
         NotificationCompat.Builder builder = new NotificationCompat.Builder(context, CHANNEL_ID)
-                .setSmallIcon(R.mipmap.ic_launcher) // Icon app
+                .setSmallIcon(R.mipmap.ic_launcher) 
                 .setContentTitle("💊 Đã đến giờ uống thuốc!")
                 .setContentText(medName + " - " + dosage)
                 .setPriority(NotificationCompat.PRIORITY_HIGH)
-                .setAutoCancel(true); // Bấm vào thông báo sẽ tự biến mất
+                .setAutoCancel(true); 
 
         if (notificationManager != null) {
-            // Phát thông báo ra màn hình
+            
             notificationManager.notify((int) System.currentTimeMillis(), builder.build());
         }
     }

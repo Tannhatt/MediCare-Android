@@ -46,7 +46,7 @@ public class PharmacyAdapter extends RecyclerView.Adapter<PharmacyAdapter.ViewHo
             }
         });
 
-        // Ánh xạ tên file ảnh tương ứng từng chi nhánh (tự dùng ảnh mặc định nếu chưa dán file mới)
+        
         Context context = holder.itemView.getContext();
         String id = p.getId() != null ? p.getId() : "";
         String imageName;

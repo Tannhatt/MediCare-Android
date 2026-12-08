@@ -81,7 +81,7 @@ public class PrescriptionDetailFragment extends Fragment {
         if (tvDoctorHospital != null) tvDoctorHospital.setText(docName + " • " + hospital);
         if (tvDoctorSpecTag != null) tvDoctorSpecTag.setText("Chuyên khoa: " + specialty);
 
-        // Chuyển đổi chuỗi medsDetail thành danh sách các mục thuốc chi tiết
+        
         List<ParsedMedItem> parsedMeds = parseMedications(prescription.getMedsDetail());
         if (tvMedCount != null) tvMedCount.setText(parsedMeds.size() + " loại thuốc");
 
@@ -90,7 +90,7 @@ public class PrescriptionDetailFragment extends Fragment {
             rvMeds.setAdapter(new PrescriptionMedDetailAdapter(parsedMeds));
         }
 
-        // Lời dặn + cảnh báo tương tác thuốc (nếu có)
+        
         if (tvDoctorNotes != null) {
             String notes = prescription.getLifestyleAdvice() != null ? prescription.getLifestyleAdvice() : "";
             if (prescription.isAllergyWarning() && prescription.getAllergyNote() != null && !prescription.getAllergyNote().isEmpty()) {
@@ -99,7 +99,7 @@ public class PrescriptionDetailFragment extends Fragment {
             tvDoctorNotes.setText(notes);
         }
 
-        // 1. SỰ KIỆN XEM THÔNG TIN BÁC SĨ -> Mở DoctorDetailBookingFragment với tiêu đề "Thông Tin Bác Sĩ"
+        
         if (layoutViewDoctor != null) {
             layoutViewDoctor.setOnClickListener(v -> {
                 getParentFragmentManager().beginTransaction()
@@ -115,7 +115,7 @@ public class PrescriptionDetailFragment extends Fragment {
             });
         }
 
-        // 2. SỰ KIỆN NẠP TOÀN BỘ THUỐC TRONG ĐƠN VÀO LỊCH UỐNG THUỐC
+        
         if (btnSyncToSchedule != null) {
             btnSyncToSchedule.setOnClickListener(v -> {
                 ActivityNotificationManager.logActivity(
@@ -140,7 +140,7 @@ public class PrescriptionDetailFragment extends Fragment {
             });
         }
 
-        // 3. SỰ KIỆN ĐẶT MUA THUỐC TRONG ĐƠN TẠI NHÀ THUỐC TRỰC TUYẾN
+        
         if (btnOrderMeds != null) {
             btnOrderMeds.setOnClickListener(v -> {
                 getParentFragmentManager().beginTransaction()
@@ -182,7 +182,7 @@ public class PrescriptionDetailFragment extends Fragment {
         }
     }
 
-    // Adapter hiển thị từng thẻ thuốc chi tiết ngay trong màn hình Chi Tiết Đơn Thuốc
+    
     private static class PrescriptionMedDetailAdapter extends RecyclerView.Adapter<PrescriptionMedDetailAdapter.MedVH> {
         private final List<ParsedMedItem> items;
 

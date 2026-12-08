@@ -40,7 +40,7 @@ public class AlarmScheduler {
             calendar.add(Calendar.DAY_OF_MONTH, 1);
         }
 
-        // Tối ưu an toàn cho Android 12+ (API 31+) tránh crash app
+        
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             if (alarmManager.canScheduleExactAlarms()) {
                 alarmManager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, calendar.getTimeInMillis(), pendingIntent);

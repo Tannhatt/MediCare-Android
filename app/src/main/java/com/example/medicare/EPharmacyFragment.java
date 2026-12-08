@@ -48,7 +48,7 @@ public class EPharmacyFragment extends Fragment {
 
         tvCartBadge = view.findViewById(R.id.tvCartBadge);
 
-        // Nút mở màn hình Giỏ hàng
+        
         View btnOpenCart = view.findViewById(R.id.btnOpenCart);
         if (btnOpenCart != null) {
             btnOpenCart.setOnClickListener(v -> {
@@ -64,7 +64,7 @@ public class EPharmacyFragment extends Fragment {
             rvProducts.setLayoutManager(new GridLayoutManager(requireContext(), 2));
         }
 
-        // Tải toàn bộ danh mục sản phẩm từ Room Database
+        
         PharmacyDatabase db = PharmacyDatabase.getInstance(requireContext());
         allDbProducts = db.pharmacyDao().getAllProducts();
 
@@ -86,10 +86,10 @@ public class EPharmacyFragment extends Fragment {
             rvProducts.setAdapter(adapter);
         }
 
-        // Kích hoạt bộ lọc Chip theo chuyên mục
+        
         setupCategoryChips(view);
 
-        // Kích hoạt thanh tìm kiếm
+        
         EditText edtSearch = view.findViewById(R.id.edtSearchProduct);
         if (edtSearch != null) {
             edtSearch.addTextChangedListener(new TextWatcher() {

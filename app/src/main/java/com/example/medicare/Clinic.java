@@ -6,14 +6,14 @@ import java.util.List;
 public class Clinic implements Serializable {
     private final String id;
     private final String name;
-    private final String type; // "Bệnh viện" hoặc "Phòng khám tư"
+    private final String type; 
     private final String address;
     private final String workingHours;
     private final String feeRange;
     private final double rating;
     private final String imageName;
     private final List<String> specialties;
-    private final List<String> doctorsAtClinic; // Danh sách bác sĩ làm việc trực tiếp tại cơ sở
+    private final List<String> doctorsAtClinic; 
 
     public Clinic(String id, String name, String type, String address, String workingHours,
                   String feeRange, double rating, String imageName,

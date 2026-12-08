@@ -101,7 +101,7 @@ public class SearchMapsFragment extends Fragment implements OnMapReadyCallback {
                 LatLng userLatLng = new LatLng(location.getLatitude(), location.getLongitude());
                 mMap.animateCamera(CameraUpdateFactory.newLatLngZoom(userLatLng, 14f));
 
-                // Đánh dấu các nhà thuốc xung quanh mẫu
+                
                 mMap.addMarker(new MarkerOptions().position(new LatLng(userLatLng.latitude + 0.003, userLatLng.longitude + 0.002)).title("Nhà thuốc Pharmacity"));
                 mMap.addMarker(new MarkerOptions().position(new LatLng(userLatLng.latitude - 0.002, userLatLng.longitude - 0.003)).title("Nhà thuốc Long Châu"));
             }

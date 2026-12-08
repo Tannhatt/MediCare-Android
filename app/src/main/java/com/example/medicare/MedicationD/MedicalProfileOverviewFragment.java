@@ -64,7 +64,7 @@ public class MedicalProfileOverviewFragment extends Fragment {
         setupListeners();
         loadMedicalProfileData();
 
-        // Trong onViewCreated của MedicalProfileOverviewFragment.java:
+        
         View btnNavToDetail = view.findViewById(R.id.btnNavToDetail);
         if (btnNavToDetail != null) {
             btnNavToDetail.setOnClickListener(v -> {
@@ -79,14 +79,14 @@ public class MedicalProfileOverviewFragment extends Fragment {
         if (btnBack != null) {
             btnBack.setOnClickListener(v -> {
                 if (getParentFragmentManager().getBackStackEntryCount() > 0) {
-                    // Trường hợp 1: Mở từ Trang chủ -> Lùi về Trang chủ
+                    
                     getParentFragmentManager().popBackStack();
                 } else if (getActivity() != null) {
-                    // Trường hợp 2: Mở từ thanh BottomNavigation -> Chuyển về tab Trang chủ
+                    
                     com.google.android.material.bottomnavigation.BottomNavigationView bottomNav =
-                            getActivity().findViewById(R.id.bottom_navigation); // Đổi đúng ID BottomNav của bạn nếu khác
+                            getActivity().findViewById(R.id.bottom_navigation); 
                     if (bottomNav != null) {
-                        bottomNav.setSelectedItemId(R.id.nav_home); // Đổi đúng ID menu Trang chủ của bạn nếu khác
+                        bottomNav.setSelectedItemId(R.id.nav_home); 
                     } else {
                         getActivity().getOnBackPressedDispatcher().onBackPressed();
                     }
@@ -134,7 +134,7 @@ public class MedicalProfileOverviewFragment extends Fragment {
         String weightStr = etWeight.getText().toString().trim();
 
         if (heightStr.isEmpty() || weightStr.isEmpty()) {
-            tvBmiValue.setText(R.string.value_placeholder); // Nhãn "Chỉ số BMI" đã có sẵn trên layout
+            tvBmiValue.setText(R.string.value_placeholder); 
             tvBmiStatus.setText(R.string.bmi_not_available);
             tvBmiStatus.setTextColor(ContextCompat.getColor(requireContext(), R.color.mdc_text_body));
             return;
@@ -259,7 +259,7 @@ public class MedicalProfileOverviewFragment extends Fragment {
         String uric = prefs.getString("uric_acid", "350");
         tvUricVal.setText(String.format("%s µmol/L", uric));
 
-        // Tải dị ứng thuốc
+        
         String savedAllergies = prefs.getString("allergy_keywords", "");
         allergyList.clear();
         if (!savedAllergies.isEmpty()) {

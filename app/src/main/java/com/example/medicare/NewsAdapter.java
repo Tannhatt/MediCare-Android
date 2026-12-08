@@ -44,7 +44,7 @@ public class NewsAdapter extends RecyclerView.Adapter<NewsAdapter.NewsViewHolder
         holder.tvNewsTitle.setText(article.getTitle());
         holder.tvNewsSummary.setText(article.getSummary());
 
-        // Tự động nạp ảnh theo tên file trong article.getIconEmoji()
+        
         Context context = holder.itemView.getContext();
         String imgName = article.getIconEmoji();
         int resId = 0;
@@ -55,7 +55,7 @@ public class NewsAdapter extends RecyclerView.Adapter<NewsAdapter.NewsViewHolder
         if (resId != 0) {
             holder.ivNewsImage.setImageResource(resId);
         } else {
-            // Ảnh dự phòng nếu bạn chưa kịp dán file .png mới vào drawable
+            
             holder.ivNewsImage.setImageResource(R.drawable.news_10thucpham);
         }
 

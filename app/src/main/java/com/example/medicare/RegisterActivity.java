@@ -32,13 +32,13 @@ public class RegisterActivity extends AppCompatActivity {
     }
 
     private void initViews() {
-        // Ánh xạ TextInputLayout (Khung bao ngoài)
+        
         layoutRegisterUsername = findViewById(R.id.layoutRegisterUsername);
         layoutRegisterEmail = findViewById(R.id.layoutRegisterEmail);
         layoutRegisterPassword = findViewById(R.id.layoutRegisterPassword);
         layoutRegisterConfirmPassword = findViewById(R.id.layoutRegisterConfirmPassword);
 
-        // Ánh xạ TextInputEditText (Ô nhập liệu)
+        
         edtRegisterUsername = findViewById(R.id.edtRegisterUsername);
         edtRegisterEmail = findViewById(R.id.edtRegisterEmail);
         edtRegisterPassword = findViewById(R.id.edtRegisterPassword);
@@ -68,7 +68,7 @@ public class RegisterActivity extends AppCompatActivity {
         String password = edtRegisterPassword.getText() != null ? edtRegisterPassword.getText().toString().trim() : "";
         String confirmPassword = edtRegisterConfirmPassword.getText() != null ? edtRegisterConfirmPassword.getText().toString().trim() : "";
 
-        // Validation cơ bản
+        
         if (TextUtils.isEmpty(rawUsername)) {
             layoutRegisterUsername.setError("Vui lòng nhập Tên đăng nhập");
             return;
@@ -86,7 +86,7 @@ public class RegisterActivity extends AppCompatActivity {
             return;
         }
 
-        // --- TÍCH HỢP FIREBASE ---
+        
         com.google.firebase.auth.FirebaseAuth mAuth = com.google.firebase.auth.FirebaseAuth.getInstance();
 
         mAuth.createUserWithEmailAndPassword(email, password)
@@ -94,7 +94,7 @@ public class RegisterActivity extends AppCompatActivity {
                     if (task.isSuccessful()) {
                         com.google.firebase.auth.FirebaseUser user = mAuth.getCurrentUser();
                         if (user != null) {
-                            // 1. Cập nhật Username vào Firebase User Profile
+                            
                             com.google.firebase.auth.UserProfileChangeRequest profileUpdates =
                                     new com.google.firebase.auth.UserProfileChangeRequest.Builder()
                                             .setDisplayName(rawUsername)
@@ -102,7 +102,7 @@ public class RegisterActivity extends AppCompatActivity {
 
                             user.updateProfile(profileUpdates);
 
-                            // 2. Gửi Email Xác Thực
+                            
                             user.sendEmailVerification()
                                     .addOnCompleteListener(emailTask -> {
                                         if (emailTask.isSuccessful()) {

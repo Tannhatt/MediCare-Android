@@ -24,7 +24,7 @@ import java.util.List;
 
 public class PrescriptionFragment extends Fragment {
 
-    // Kho lưu trữ tạm trong phiên chạy để đồng bộ giữa Thêm đơn mới và Danh sách đơn
+    
     public static final List<Prescription> SHARED_PRESCRIPTIONS = new ArrayList<>();
 
     private RecyclerView rvPrescriptionList;
@@ -82,7 +82,7 @@ public class PrescriptionFragment extends Fragment {
             rvPrescriptionList.setAdapter(adapter);
         }
 
-        // Bấm nút "Thêm đơn mới" -> Mở giao diện AddPrescriptionFragment
+        
         if (fabAddPrescription != null) {
             fabAddPrescription.setOnClickListener(v -> {
                 getParentFragmentManager().beginTransaction()
@@ -92,7 +92,7 @@ public class PrescriptionFragment extends Fragment {
             });
         }
 
-        // Lọc theo Chip trạng thái
+        
         ChipGroup chipGroupStatus = view.findViewById(R.id.chipGroupPrescriptionStatus);
         if (chipGroupStatus != null) {
             chipGroupStatus.setOnCheckedStateChangeListener((group, checkedIds) -> {
@@ -101,7 +101,7 @@ public class PrescriptionFragment extends Fragment {
             });
         }
 
-        // Tìm kiếm theo tên bệnh, bác sĩ hoặc tên thuốc
+        
         EditText edtSearch = view.findViewById(R.id.edtSearchPrescription);
         if (edtSearch != null) {
             edtSearch.addTextChangedListener(new TextWatcher() {
@@ -123,7 +123,7 @@ public class PrescriptionFragment extends Fragment {
     }
 
     private void seedRichPrescriptions() {
-        // Mỗi dòng thuốc theo chuẩn: Tên thuốc & Hàm lượng | Liều dùng | Giờ uống | Hướng dẫn chi tiết
+        
         Prescription p1 = new Prescription(
                 "RX-2601",
                 "Viêm Dạ Dày Trào Ngược Thực Quản (GERD)",

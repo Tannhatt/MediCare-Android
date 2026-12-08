@@ -2,19 +2,16 @@ package com.example.medicare.sos_tips_riel;
 
 import java.io.Serializable;
 
-/**
- * Model đại diện cho một mẹo sức khỏe / hướng dẫn sơ cứu.
- * Implement Serializable để có thể truyền qua Intent giữa các Activity.
- */
+
 public class TipModel implements Serializable {
 
     private int id;
-    private String title;        // Tiêu đề mẹo
-    private String shortDesc;    // Mô tả ngắn trên danh sách
-    private String content;      // Nội dung chi tiết từng bước
-    private String category;     // Nhóm: Sơ cứu, Bệnh thường gặp, Dinh dưỡng, Tập luyện
-    private int iconResId;       // Resource ID icon vector
-    private int imageResId;      // Resource ID hình minh họa (0 nếu không có)
+    private String title;        
+    private String shortDesc;    
+    private String content;      
+    private String category;     
+    private int iconResId;       
+    private int imageResId;      
 
     public TipModel(int id, String title, String shortDesc, String content,
                     String category, int iconResId, int imageResId) {

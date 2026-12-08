@@ -129,18 +129,18 @@ public class AccountManageFragment extends Fragment {
             com.google.firebase.auth.AuthCredential credential =
                     com.google.firebase.auth.EmailAuthProvider.getCredential(user.getEmail(), oldPass);
 
-            // 1. Xác thực lại bằng mật khẩu cũ
+            
             user.reauthenticate(credential).addOnCompleteListener(task -> {
                 if (task.isSuccessful()) {
 
-                    // 2. Gửi Email chứa link đổi mật khẩu
+                    
                     com.google.firebase.auth.FirebaseAuth.getInstance()
                             .sendPasswordResetEmail(user.getEmail())
                             .addOnCompleteListener(emailTask -> {
                                 if (emailTask.isSuccessful()) {
                                     Toast.makeText(getContext(), "Đã gửi link đổi mật khẩu! Vui lòng kiểm tra Email của bạn.", Toast.LENGTH_LONG).show();
 
-                                    // Xóa trống ô nhập
+                                    
                                     edtOldPassword.setText("");
                                     edtOldPassword.clearFocus();
                                 } else {
@@ -156,15 +156,15 @@ public class AccountManageFragment extends Fragment {
     }
 
     private void handleLogout() {
-        // 1. Đăng xuất khỏi Firebase
+        
         com.google.firebase.auth.FirebaseAuth.getInstance().signOut();
 
-        // 2. Xóa trạng thái đăng nhập ở SharedPreferences
+        
         if (userPrefs != null) {
             userPrefs.edit().clear().apply();
         }
 
-        // 3. Chuyển về màn hình Login
+        
         Intent intent = new Intent(requireActivity(), LoginActivity.class);
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         startActivity(intent);

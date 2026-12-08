@@ -23,7 +23,7 @@ public class LoginActivity extends AppCompatActivity {
     private TextView tvForgotPassword, tvRegister;
     private SharedPreferences userPrefs;
 
-    // Launcher nhận kết quả tự động điền Email/Username vừa Đăng ký
+    
     private final ActivityResultLauncher<Intent> registerLauncher = registerForActivityResult(
             new ActivityResultContracts.StartActivityForResult(),
             result -> {
@@ -32,7 +32,7 @@ public class LoginActivity extends AppCompatActivity {
                     if (registeredEmail != null && edtEmail != null) {
                         edtEmail.setText(registeredEmail);
                         if (edtPassword != null) {
-                            edtPassword.requestFocus(); // Nhảy con trỏ xuống ô Mật khẩu luôn
+                            edtPassword.requestFocus(); 
                         }
                     }
                 }
@@ -43,7 +43,7 @@ public class LoginActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        // Kiểm tra tự động đăng nhập (Auto-Login)
+        
         userPrefs = getSharedPreferences("MediCare_UserSession", Context.MODE_PRIVATE);
         boolean isLoggedIn = userPrefs.getBoolean("is_logged_in", false);
         if (isLoggedIn) {
@@ -59,7 +59,7 @@ public class LoginActivity extends AppCompatActivity {
     }
 
     private void initViews() {
-        // Biến edtEmail giờ sẽ đại diện cho ô nhập cả Email hoặc Username
+        
         edtEmail = findViewById(R.id.edtEmail);
         edtPassword = findViewById(R.id.edtPassword);
         btnLogin = findViewById(R.id.btnLogin);
@@ -70,7 +70,7 @@ public class LoginActivity extends AppCompatActivity {
     private void setListeners() {
         btnLogin.setOnClickListener(v -> handleLogin());
 
-        // CHUYỂN SANG MÀN HÌNH ĐĂNG KÝ
+        
         tvRegister.setOnClickListener(v -> {
             Intent intent = new Intent(LoginActivity.this, RegisterActivity.class);
             registerLauncher.launch(intent);
@@ -95,7 +95,7 @@ public class LoginActivity extends AppCompatActivity {
             return;
         }
 
-        // --- TÍCH HỢP FIREBASE ---
+        
         com.google.firebase.auth.FirebaseAuth mAuth = com.google.firebase.auth.FirebaseAuth.getInstance();
 
         mAuth.signInWithEmailAndPassword(email, password)
@@ -104,11 +104,11 @@ public class LoginActivity extends AppCompatActivity {
                         com.google.firebase.auth.FirebaseUser user = mAuth.getCurrentUser();
 
                         if (user != null) {
-                            // Kiểm tra xem Email đã được kích hoạt chưa
+                            
                             if (user.isEmailVerified()) {
                                 String username = user.getDisplayName() != null ? user.getDisplayName() : "Người dùng";
 
-                                // Lưu Session vào SharedPreferences để dùng ở HomeFragment
+                                
                                 userPrefs.edit()
                                         .putBoolean("is_logged_in", true)
                                         .putString("logged_in_email", user.getEmail())
@@ -120,7 +120,7 @@ public class LoginActivity extends AppCompatActivity {
                                 startActivity(new Intent(LoginActivity.this, MainActivity.class));
                                 finish();
                             } else {
-                                // Chưa xác thực -> Đăng xuất tạm thời và thông báo
+                                
                                 mAuth.signOut();
                                 Toast.makeText(LoginActivity.this,
                                         "Tài khoản chưa được xác thực! Vui lòng kiểm tra hộp thư Email để kích hoạt.",

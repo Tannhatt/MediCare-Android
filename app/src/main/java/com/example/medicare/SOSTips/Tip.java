@@ -10,7 +10,7 @@ public class Tip implements Serializable {
     private String readTime;
     private String icon;
 
-    // Constructor đầy đủ cho giao diện sơ cứu mới
+    
     public Tip(String id, String title, String category, String summary, String readTime, String icon) {
         this.id = id;
         this.title = title;
@@ -20,7 +20,7 @@ public class Tip implements Serializable {
         this.icon = icon;
     }
 
-    // Constructor hỗ trợ tương thích mã cũ
+    
     public Tip(String title, String summary, int imageResId) {
         this.id = String.valueOf(System.currentTimeMillis());
         this.title = title;

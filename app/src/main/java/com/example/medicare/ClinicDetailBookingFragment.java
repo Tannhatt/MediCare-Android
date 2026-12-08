@@ -87,7 +87,7 @@ public class ClinicDetailBookingFragment extends Fragment {
                     + "\nChi phí dự kiến: " + clinic.getFeeRange());
         }
 
-        // 1. Nạp danh sách chuyên khoa
+        
         ChipGroup cgSpec = view.findViewById(R.id.cgClinicSpecialties);
         if (clinic != null && clinic.getSpecialties() != null) {
             for (int i = 0; i < clinic.getSpecialties().size(); i++) {
@@ -107,7 +107,7 @@ public class ClinicDetailBookingFragment extends Fragment {
             }
         }
 
-        // 2. Nạp danh sách bác sĩ tại cơ sở
+        
         ChipGroup cgDoc = view.findViewById(R.id.cgClinicDoctors);
         List<String> docOptions = new ArrayList<>();
         docOptions.add("Bác sĩ trực chuyên khoa (Cơ sở sắp xếp)");
@@ -130,7 +130,7 @@ public class ClinicDetailBookingFragment extends Fragment {
             cgDoc.addView(chip);
         }
 
-        // 3. Thông tin người khám & Import nhanh
+        
         TextInputEditText edtName = view.findViewById(R.id.edtClinicPatientName);
         TextInputEditText edtPhone = view.findViewById(R.id.edtClinicPatientPhone);
         TextInputEditText edtAgeGender = view.findViewById(R.id.edtClinicPatientAgeGender);
@@ -152,7 +152,7 @@ public class ClinicDetailBookingFragment extends Fragment {
             Toast.makeText(getContext(), "⚡ Đã điền tự động thông tin từ Hồ sơ cá nhân!", Toast.LENGTH_SHORT).show();
         });
 
-        // 4. Ngày & Khung giờ khám
+        
         Calendar cal = Calendar.getInstance();
         cal.add(Calendar.DAY_OF_MONTH, 1);
         selectedDate = new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).format(cal.getTime());
@@ -161,7 +161,7 @@ public class ClinicDetailBookingFragment extends Fragment {
         ChipGroup cgTime = view.findViewById(R.id.cgClinicTimeSlots);
         MaterialButton btnSubmit = view.findViewById(R.id.btnSubmitClinicBooking);
 
-        // Nếu đang ở chế độ Chỉnh sửa lịch đã đặt -> Điền lại toàn bộ dữ liệu cũ
+        
         if (editingRecord != null) {
             tvHeaderTitle.setText("Chỉnh Sửa Phiếu Khám #" + editingRecord.bookingCode);
             btnSubmit.setText("Lưu Cập Nhật Phiếu Khám");

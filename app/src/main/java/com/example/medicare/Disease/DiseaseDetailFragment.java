@@ -45,7 +45,7 @@ public class DiseaseDetailFragment extends Fragment {
 
         if (disease == null) return;
 
-        // Ánh xạ View bài viết Y khoa
+        
         TextView tvTitle = view.findViewById(R.id.tvDiseaseTitle);
         TextView tvOverview = view.findViewById(R.id.tvCauses);
         TextView tvSymptoms = view.findViewById(R.id.tvSymptomsDetail);
@@ -53,14 +53,14 @@ public class DiseaseDetailFragment extends Fragment {
         TextView tvPrescription = view.findViewById(R.id.tvPrescriptionDetail);
         MaterialButton btnAdd = view.findViewById(R.id.btnAddPrescription);
 
-        // Đổ dữ liệu Bệnh chi tiết
+        
         if (tvTitle != null) tvTitle.setText(disease.getName());
         if (tvOverview != null) tvOverview.setText(disease.getOverview());
         if (tvSymptoms != null) tvSymptoms.setText(disease.getSymptomsDetail());
         if (tvAdvice != null) tvAdvice.setText(disease.getAdviceDetail());
         if (tvPrescription != null) tvPrescription.setText(disease.getPrescriptionDetail());
 
-        // BẤM NÚT (+): LƯU VÀO TỦ ĐƠN THUỐC VÀ CHUYỂN SANG TRANG ĐƠN THUỐC
+        
         if (btnAdd != null) {
             btnAdd.setOnClickListener(v -> {
                 SharedPreferences prefs = requireContext().getSharedPreferences("PrescriptionData", Context.MODE_PRIVATE);
@@ -73,7 +73,7 @@ public class DiseaseDetailFragment extends Fragment {
 
                 Toast.makeText(requireContext(), "Đã thêm đơn " + disease.getName() + " vào Đơn thuốc!", Toast.LENGTH_SHORT).show();
 
-                // Chuyển thẳng sang trang Quản lý Đơn thuốc
+                
                 getParentFragmentManager().beginTransaction()
                         .replace(R.id.fragment_container, new PrescriptionFragment())
                         .commit();

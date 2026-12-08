@@ -39,7 +39,7 @@ public class StepCounterFragment extends Fragment implements SensorEventListener
     private boolean isTracking = false;
     private int stepCount = 0;
 
-    // Timer variables
+    
     private int seconds = 0;
     private Handler timerHandler = new Handler(Looper.getMainLooper());
     private Runnable timerRunnable = new Runnable() {
@@ -75,7 +75,7 @@ public class StepCounterFragment extends Fragment implements SensorEventListener
         progressSteps = view.findViewById(R.id.progressSteps);
         btnToggleRun = view.findViewById(R.id.btnToggleRun);
 
-        // Khởi tạo cảm biến
+        
         sensorManager = (SensorManager) requireActivity().getSystemService(Context.SENSOR_SERVICE);
         if (sensorManager != null) {
             stepSensor = sensorManager.getDefaultSensor(Sensor.TYPE_STEP_COUNTER);
@@ -129,11 +129,11 @@ public class StepCounterFragment extends Fragment implements SensorEventListener
         tvStepCount.setText(String.valueOf(stepCount));
         progressSteps.setProgress(stepCount);
 
-        // Tính quãng đường (mỗi bước trung bình 0.75m)
+        
         double km = stepCount * 0.00075;
         tvDistance.setText(String.format(Locale.getDefault(), "%.2f km", km));
 
-        // Tính calo (mỗi bước tiêu hao ~0.04 kcal)
+        
         double kcal = stepCount * 0.04;
         tvCalories.setText(String.format(Locale.getDefault(), "%.0f kcal", kcal));
     }

@@ -43,7 +43,7 @@ public class CartAdapter extends RecyclerView.Adapter<CartAdapter.CartViewHolder
     public void onBindViewHolder(@NonNull CartViewHolder holder, int position) {
         MedicineProduct item = cartList.get(position);
 
-        // Trong onBindViewHolder: thay dòng holder.tvIcon.setText(...) bằng đoạn nạp ảnh này
+        
         android.content.Context context = holder.itemView.getContext();
         String imageName = item.getIcon();
         int resId = 0;
@@ -65,14 +65,14 @@ public class CartAdapter extends RecyclerView.Adapter<CartAdapter.CartViewHolder
         double lineTotal = item.getPrice() * item.getQuantity();
         holder.tvPrice.setText(String.format(Locale.US, "%,.0f đ", lineTotal).replace(",", "."));
 
-        // Nút tăng số lượng
+        
         holder.btnIncrease.setOnClickListener(v -> {
             CartManager.getInstance().setQuantityInCart(item, item.getQuantity() + 1);
             refreshData(CartManager.getInstance().getCartItems());
             if (listener != null) listener.onCartUpdated();
         });
 
-        // Nút giảm số lượng
+        
         holder.btnDecrease.setOnClickListener(v -> {
             int newQty = item.getQuantity() - 1;
             CartManager.getInstance().setQuantityInCart(item, newQty);
@@ -80,7 +80,7 @@ public class CartAdapter extends RecyclerView.Adapter<CartAdapter.CartViewHolder
             if (listener != null) listener.onCartUpdated();
         });
 
-        // Nút xóa hẳn sản phẩm
+        
         holder.btnRemove.setOnClickListener(v -> {
             CartManager.getInstance().removeFromCart(item);
             refreshData(CartManager.getInstance().getCartItems());
@@ -96,13 +96,13 @@ public class CartAdapter extends RecyclerView.Adapter<CartAdapter.CartViewHolder
     static class CartViewHolder extends RecyclerView.ViewHolder {
         TextView tvIcon, tvName, tvUnit, tvPrice, tvQty;
         TextView btnDecrease, btnIncrease, btnRemove;
-        // Trong CartViewHolder: đổi TextView tvIcon thành ImageView ivImage
+        
         ImageView ivImage;
 
 
         public CartViewHolder(@NonNull View itemView) {
             super(itemView);
-            // Trong constructor CartViewHolder:
+            
             ivImage = itemView.findViewById(R.id.ivCartItemImage);
             tvName = itemView.findViewById(R.id.tvCartItemName);
             tvUnit = itemView.findViewById(R.id.tvCartItemUnit);

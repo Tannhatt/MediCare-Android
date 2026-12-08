@@ -16,23 +16,23 @@ import java.util.Random;
 
 public class QrCodeHelper {
 
-    // Sinh hình ảnh QR chuẩn 29x29 module dựa trên chuỗi nội dung định danh
+    
     public static Bitmap generateQrBitmap(String content, int sizePx) {
         int grid = 29;
         boolean[][] matrix = new boolean[grid][grid];
 
-        // 3 góc định vị chuẩn của mã QR (Top-Left, Top-Right, Bottom-Left)
+        
         drawFinderPattern(matrix, 0, 0);
         drawFinderPattern(matrix, grid - 7, 0);
         drawFinderPattern(matrix, 0, grid - 7);
 
-        // Đường định thời (Timing patterns)
+        
         for (int i = 8; i < grid - 8; i++) {
             matrix[6][i] = (i % 2 == 0);
             matrix[i][6] = (i % 2 == 0);
         }
 
-        // Lấp dữ liệu dựa trên mã băm của chuỗi nội dung để mỗi phiếu có 1 mã QR riêng biệt
+        
         long seed = content != null ? content.hashCode() : 123456L;
         Random random = new Random(seed);
         for (int y = 0; y < grid; y++) {
@@ -87,7 +87,7 @@ public class QrCodeHelper {
         return x == 6 || y == 6;
     }
 
-    // Hiển thị Popup Thẻ Mã QR đẹp mắt cho Phiếu khám, Đơn thuốc, Biên lai thanh toán
+    
     public static void showQrDialog(Context ctx, String title, String subtitle, String qrPayload, String footerNote) {
         if (ctx == null) return;
         float d = ctx.getResources().getDisplayMetrics().density;

@@ -39,7 +39,7 @@ public class SosAndTipsFragment extends Fragment {
         ImageView btnBack = view.findViewById(R.id.btnBackSOS);
         if (btnBack != null) btnBack.setOnClickListener(v -> getParentFragmentManager().popBackStack());
 
-        // Nút Gọi Cấp Cứu 115
+        
         View btnCall115 = view.findViewById(R.id.btnCall115);
         if (btnCall115 != null) {
             btnCall115.setOnClickListener(v -> {
@@ -48,7 +48,7 @@ public class SosAndTipsFragment extends Fragment {
             });
         }
 
-        // Nút Gửi GPS SOS
+        
         View btnSendSOSGPS = view.findViewById(R.id.btnSendSOSGPS);
         if (btnSendSOSGPS != null) {
             btnSendSOSGPS.setOnClickListener(v -> {

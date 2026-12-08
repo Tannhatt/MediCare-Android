@@ -54,7 +54,7 @@ public class AddPrescriptionFragment extends Fragment {
         MaterialButton btnAppendMed = view.findViewById(R.id.btnAppendMedToList);
         MaterialButton btnSaveRx = view.findViewById(R.id.btnSaveNewPrescription);
 
-        // Nút thêm từng loại thuốc vào danh sách tạm của đơn
+        
         btnAppendMed.setOnClickListener(v -> {
             String medName = edtMedName.getText() != null ? edtMedName.getText().toString().trim() : "";
             String dosage = edtMedDosage.getText() != null ? edtMedDosage.getText().toString().trim() : "1 viên/lần";
@@ -79,7 +79,7 @@ public class AddPrescriptionFragment extends Fragment {
             Toast.makeText(getContext(), "✅ Đã thêm " + medName + " vào đơn", Toast.LENGTH_SHORT).show();
         });
 
-        // Nút lưu toàn bộ đơn thuốc mới
+        
         btnSaveRx.setOnClickListener(v -> {
             String diagnosis = edtDiagnosis.getText() != null ? edtDiagnosis.getText().toString().trim() : "";
             if (diagnosis.isEmpty()) {
@@ -98,7 +98,7 @@ public class AddPrescriptionFragment extends Fragment {
                     ? edtNotes.getText().toString().trim()
                     : "Uống thuốc đúng giờ theo chỉ dẫn của bác sĩ. Tái khám sau " + duration + ".";
 
-            // Nếu người dùng nhập sẵn tên thuốc ở ô trên nhưng quên bấm nút "+ Thêm", tự động gộp luôn
+            
             String pendingMed = edtMedName.getText() != null ? edtMedName.getText().toString().trim() : "";
             if (!pendingMed.isEmpty()) {
                 String d = edtMedDosage.getText() != null ? edtMedDosage.getText().toString().trim() : "1 viên/lần";

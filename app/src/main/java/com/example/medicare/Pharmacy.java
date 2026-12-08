@@ -13,7 +13,7 @@ public class Pharmacy implements Serializable {
     private String phone;
     private String doctorOrStock;
 
-    // Constructor đầy đủ có Tọa độ GPS (Latitude, Longitude)
+    
     public Pharmacy(String id, String name, String address, double latitude, double longitude, double distance, String operatingHours, String phone, String doctorOrStock) {
         this.id = id;
         this.name = name;
@@ -26,7 +26,7 @@ public class Pharmacy implements Serializable {
         this.doctorOrStock = doctorOrStock;
     }
 
-    // Constructor linh hoạt dành cho danh sách đơn giản
+    
     public Pharmacy(String id, String name, String address, double distance, String operatingHours, String phone, String doctorOrStock) {
         this(id, name, address, 10.7769, 106.7009, distance, operatingHours, phone, doctorOrStock);
     }

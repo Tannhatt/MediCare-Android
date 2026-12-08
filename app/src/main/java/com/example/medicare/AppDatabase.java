@@ -12,11 +12,11 @@ import androidx.sqlite.db.SupportSQLiteDatabase;
 import com.example.medicare.MedicationD.HealthMetricRecord;
 import com.example.medicare.MedicationD.Medication;
 
-// version = 3: Bổ sung cột dateKey cho health_metrics để tổng hợp dữ liệu theo ngày/tuần/tháng.
+
 @Database(entities = {Medication.class, HealthMetricRecord.class}, version = 3, exportSchema = false)
 public abstract class AppDatabase extends RoomDatabase {
 
-    // Nơi chứa instance duy nhất của Database
+    
     private static AppDatabase instance;
 
     private static final Migration MIGRATION_1_2 = new Migration(1, 2) {
@@ -62,12 +62,12 @@ public abstract class AppDatabase extends RoomDatabase {
         }
     };
 
-    // Khai báo DAO để các file khác có thể gọi được lệnh Thêm/Sửa/Xóa
+    
     public abstract MedicationDao medicationDao();
 
     public abstract HealthMetricDao healthMetricDao();
 
-    // Hàm gọi Database (Singleton Pattern)
+    
     public static synchronized AppDatabase getInstance(Context context) {
         if (instance == null) {
             instance = Room.databaseBuilder(context.getApplicationContext(),

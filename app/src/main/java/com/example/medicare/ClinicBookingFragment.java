@@ -122,7 +122,7 @@ public class ClinicBookingFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        // Nút Quay lại hoạt động cả khi mở từ Tab đáy lẫn từ BackStack
+        
         ImageView btnBack = view.findViewById(R.id.btnBackClinicBooking);
         if (btnBack != null) {
             btnBack.setOnClickListener(v -> {
@@ -135,7 +135,7 @@ public class ClinicBookingFragment extends Fragment {
             });
         }
 
-        // Nút mở Lịch sử đặt phòng khám
+        
         View btnHistory = view.findViewById(R.id.btnOpenClinicHistory);
         if (btnHistory != null) {
             btnHistory.setOnClickListener(v -> getParentFragmentManager().beginTransaction()

@@ -89,10 +89,10 @@ public class DoctorDetailBookingFragment extends Fragment {
         tvHosp.setText("Nơi làm việc: " + hospital);
         tvFee.setText(fee);
 
-        // Tự động điền thông tin Tuổi, Khoa làm việc và Kỹ năng chuyên môn sát với từng chuyên ngành
+        
         populateDoctorExpertise(specialty, tvAge, tvDept, tvSkills);
 
-        // Mặc định ngày khám là ngày mai
+        
         Calendar cal = Calendar.getInstance();
         cal.add(Calendar.DAY_OF_MONTH, 1);
         SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault());

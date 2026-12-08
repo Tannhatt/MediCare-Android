@@ -1,4 +1,4 @@
-package com.example.medicare.sos_tips_riel; // Hoặc com.example nếu bạn gộp package
+package com.example.medicare.sos_tips_riel; 
 
 
 
@@ -7,16 +7,13 @@ import com.example.medicare.R;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Cung cấp dữ liệu mẫu (hard-coded) cho màn hình Cẩm nang sức khỏe.
- * Bao gồm 12 mẹo thuộc 4 nhóm chính.
- */
+
 public class TipsDataProvider {
 
     public static List<TipModel> getAllTips() {
         List<TipModel> list = new ArrayList<>();
 
-        // ===== NHÓM 1: SƠ CỨU CƠ BẢN =====
+        
         list.add(new TipModel(
                 1,
                 "Sơ cứu khi hóc xương",
@@ -31,7 +28,7 @@ public class TipsDataProvider {
                         "5. Đến bệnh viện kiểm tra ngay cả khi đã nôn được dị vật.",
                 "Sơ cứu cơ bản",
                 R.drawable.ic_first_aid,
-                0 // TODO: GẮN HÌNH ẢNH TẠI ĐÂY
+                0 
         ));
 
         list.add(new TipModel(
@@ -46,7 +43,7 @@ public class TipsDataProvider {
                         "6. Đến bệnh viện nếu bỏng rộng > 3cm, bỏng mặt, tay, chân, hoặc bỏng do hóa chất.",
                 "Sơ cứu cơ bản",
                 R.drawable.ic_first_aid,
-                0 // TODO: GẮN HÌNH ẢNH TẠI ĐÂY
+                0 
         ));
 
         list.add(new TipModel(
@@ -61,10 +58,10 @@ public class TipsDataProvider {
                         "6. Gọi 115 nếu máu chảy không cầm được sau 10 phút.",
                 "Sơ cứu cơ bản",
                 R.drawable.ic_first_aid,
-                0 // TODO: GẮN HÌNH ẢNH TẠI ĐÂY
+                0 
         ));
 
-        // ===== NHÓM 2: BỆNH THƯỜNG GẶP =====
+        
         list.add(new TipModel(
                 4,
                 "Xử lý cảm cúm tại nhà",
@@ -77,7 +74,7 @@ public class TipsDataProvider {
                         "6. Đến bệnh viện nếu sốt kéo dài > 3 ngày hoặc khó thở.",
                 "Bệnh thường gặp",
                 R.drawable.ic_medicine,
-                0 // TODO: GẮN HÌNH ẢNH TẠI ĐÂY
+                0 
         ));
 
         list.add(new TipModel(
@@ -92,7 +89,7 @@ public class TipsDataProvider {
                         "6. Đến bệnh viện nếu đau đầu dữ dội, kéo dài, kèm sốt.",
                 "Bệnh thường gặp",
                 R.drawable.ic_medicine,
-                0 // TODO: GẮN HÌNH ẢNH TẠI ĐÂY
+                0 
         ));
 
         list.add(new TipModel(
@@ -107,10 +104,10 @@ public class TipsDataProvider {
                         "6. Đến bệnh viện nếu tiêu chảy > 2 ngày, có máu, hoặc sốt cao.",
                 "Bệnh thường gặp",
                 R.drawable.ic_medicine,
-                0 // TODO: GẮN HÌNH ẢNH TẠI ĐÂY
+                0 
         ));
 
-        // ===== NHÓM 3: DINH DƯỠNG & LỐI SỐNG =====
+        
         list.add(new TipModel(
                 7,
                 "Chế độ ăn cân bằng",
@@ -123,7 +120,7 @@ public class TipsDataProvider {
                         "6. Ăn đúng giờ, không bỏ bữa sáng.",
                 "Dinh dưỡng & Lối sống",
                 R.drawable.ic_nutrition,
-                0 // TODO: GẮN HÌNH ẢNH TẠI ĐÂY
+                0 
         ));
 
         list.add(new TipModel(
@@ -138,7 +135,7 @@ public class TipsDataProvider {
                         "6. Tập thể dục nhẹ nhàng buổi sáng.",
                 "Dinh dưỡng & Lối sống",
                 R.drawable.ic_nutrition,
-                0 // TODO: GẮN HÌNH ẢNH TẠI ĐÂY
+                0 
         ));
 
         list.add(new TipModel(
@@ -153,10 +150,10 @@ public class TipsDataProvider {
                         "6. Hạn chế mạng xã hội trước khi ngủ.",
                 "Dinh dưỡng & Lối sống",
                 R.drawable.ic_nutrition,
-                0 // TODO: GẮN HÌNH ẢNH TẠI ĐÂY
+                0 
         ));
 
-        // ===== NHÓM 4: TẬP LUYỆN NHẸ =====
+        
         list.add(new TipModel(
                 10,
                 "Bài tập khởi động buổi sáng",
@@ -169,7 +166,7 @@ public class TipsDataProvider {
                         "6. Hít thở sâu kết thúc.",
                 "Tập luyện nhẹ",
                 R.drawable.ic_exercise,
-                0 // TODO: GẮN HÌNH ẢNH TẠI ĐÂY
+                0 
         ));
 
         list.add(new TipModel(
@@ -184,7 +181,7 @@ public class TipsDataProvider {
                         "6. Uống nước trước và sau khi đi bộ.",
                 "Tập luyện nhẹ",
                 R.drawable.ic_exercise,
-                0 // TODO: GẮN HÌNH ẢNH TẠI ĐÂY
+                0 
         ));
 
         list.add(new TipModel(
@@ -199,7 +196,7 @@ public class TipsDataProvider {
                         "6. Hít thở sâu trong suốt quá trình.",
                 "Tập luyện nhẹ",
                 R.drawable.ic_exercise,
-                0 // TODO: GẮN HÌNH ẢNH TẠI ĐÂY
+                0 
         ));
 
         return list;

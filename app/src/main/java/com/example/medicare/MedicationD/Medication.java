@@ -7,19 +7,19 @@ import androidx.room.PrimaryKey;
 public class Medication {
 
     @PrimaryKey(autoGenerate = true)
-    public int id; // ID tự tăng
+    public int id; 
 
-    public String name; // Tên thuốc (VD: Paracetamol)
-    public String dosage; // Liều lượng (VD: 1 viên)
-    public String time; // Giờ uống (VD: 08:00)
-    public boolean isTaken; // Trạng thái: Đã uống hay chưa?
+    public String name; 
+    public String dosage; 
+    public String time; 
+    public boolean isTaken; 
 
-    // Constructor (Hàm khởi tạo)
+    
     public Medication(String name, String dosage, String time) {
         this.name = name;
         this.dosage = dosage;
         this.time = time;
-        this.isTaken = false; // Mặc định khi tạo lịch là chưa uống
+        this.isTaken = false; 
     }
 
     public boolean isTaken() {

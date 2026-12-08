@@ -64,7 +64,7 @@ public class NewsFeedFragment extends Fragment {
     private void initNewsData() {
         if (!newsList.isEmpty()) return;
 
-        // 3 bài viết gốc (đã có ảnh thật)
+        
         newsList.add(new NewsArticle("1", "10 Thực phẩm vàng giúp ổn định huyết áp cho người cao tuổi", "Dinh dưỡng",
                 "Bổ sung các loại rau xanh, cá hồi và hạt ngũ cốc giúp bảo vệ tim mạch hiệu quả...",
                 "Huyết áp cao là nguyên nhân hàng đầu dẫn đến các bệnh lý tim mạch nguy hiểm. Theo các chuyên gia y tế, chế độ ăn uống đóng vai trò 50% trong việc kiểm soát huyết áp.\n\n1. Rau lá xanh đậm: Chứa nhiều kali giúp thận đào thải bớt natri.\n2. Cá hồi & cá béo: Giàu Omega-3 giảm viêm và hạ huyết áp.\n3. Hạt hướng dương, hạt óc chó: Bổ sung Magie cho mạch máu co giãn mượt mà.\n4. Tỏi: Chứa Allicin tăng cường tuần hoàn máu.",
@@ -80,7 +80,7 @@ public class NewsFeedFragment extends Fragment {
                 "Không cần các bài tập quá sức, chỉ với 30 phút đi bộ mỗi ngày, cơ thể bạn sẽ nhận được những thay đổi kỳ diệu:\n\n1. Tăng cường sức khỏe tim mạch và giảm 30% nguy cơ đột quỵ.\n2. Đốt cháy 150 - 200 kcal giúp kiểm soát cân nặng.\n3. Giải phóng Endorphin giúp tinh thần vui vẻ, giảm Stress công việc.",
                 "28/10/2026", "5 phút đọc", "news_loiichcuaviecdibo"));
 
-        // 5 bài viết mở rộng (tên file ảnh tạm để bạn dán vào res/drawable)
+        
         newsList.add(new NewsArticle("4", "Quy tắc 20-20-20 bảo vệ thị lực cho dân văn phòng", "Nhãn khoa",
                 "Làm việc liên tục trước màn hình máy tính dễ gây khô mắt, nhức mỏi và suy giảm thị lực...",
                 "Hội chứng thị giác màn hình ảnh hưởng tới phần lớn người làm việc văn phòng. Bác sĩ nhãn khoa khuyên bạn áp dụng quy tắc 20-20-20:\n\n• Cứ mỗi 20 phút làm việc với màn hình.\n• Hãy rời mắt nhìn ra xa khoảng 20 feet (tương đương 6 mét).\n• Duy trì tầm nhìn đó trong ít nhất 20 giây để cơ mắt được thư giãn hoàn toàn.",

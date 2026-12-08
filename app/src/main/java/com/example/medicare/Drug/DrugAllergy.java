@@ -3,9 +3,9 @@ package com.example.medicare.Drug;
 import java.io.Serializable;
 
 public class DrugAllergy implements Serializable {
-    private String drugName;     // Tên hoạt chất/biệt dược (vd: Penicillin, Paracetamol)
-    private String severity;     // Mức độ: Nhẹ, Trung bình, Nguy hiểm / Sốc phản vệ
-    private String reaction;     // Triệu chứng: Phát ban, phù nề, khó thở...
+    private String drugName;     
+    private String severity;     
+    private String reaction;     
 
     public DrugAllergy(String drugName, String severity, String reaction) {
         this.drugName = drugName;

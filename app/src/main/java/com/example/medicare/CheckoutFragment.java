@@ -50,14 +50,14 @@ public class CheckoutFragment extends Fragment {
         edtAddress = view.findViewById(R.id.edtDeliveryAddress);
         rgPayment = view.findViewById(R.id.rgPaymentMethod);
 
-        // Tự động điền tên người dùng từ phiên đăng nhập
+        
         SharedPreferences prefs = requireActivity().getSharedPreferences("MediCare_UserSession", Context.MODE_PRIVATE);
         String savedUsername = prefs.getString("logged_in_username", "");
         if (!savedUsername.isEmpty() && edtName != null) {
             edtName.setText(savedUsername);
         }
 
-        // Tính toán tiền hàng & phí ship
+        
         int totalQty = CartManager.getInstance().getTotalItemCount();
         subtotal = CartManager.getInstance().getTotalPrice();
         shippingFee = (subtotal >= 300000 || subtotal == 0) ? 0 : 25000;
@@ -110,7 +110,7 @@ public class CheckoutFragment extends Fragment {
             paymentMethod = "Chuyển khoản Ngân hàng VietQR";
         }
 
-        // Tạo chuỗi tóm tắt các mặt hàng đã mua
+        
         List<MedicineProduct> cartItems = CartManager.getInstance().getCartItems();
         StringBuilder sb = new StringBuilder();
         for (int i = 0; i < cartItems.size(); i++) {
@@ -140,15 +140,15 @@ public class CheckoutFragment extends Fragment {
                 createdAt
         );
 
-        // Lưu hóa đơn vào Room Database
+        
         PharmacyDatabase.getInstance(requireContext()).pharmacyDao().insertOrder(newOrder);
 
-        // Làm trống giỏ hàng
+        
         CartManager.getInstance().clearCart();
 
         Toast.makeText(getContext(), "🎉 Đặt hàng thành công! Mã đơn: " + orderCode, Toast.LENGTH_LONG).show();
 
-        // Dọn Checkout & Cart khỏi BackStack rồi mở thẳng Hóa Đơn Điện Tử
+        
         getParentFragmentManager().popBackStack();
         getParentFragmentManager().popBackStack();
         getParentFragmentManager().beginTransaction()

@@ -52,7 +52,7 @@ public class MedicationPrescriptionAdapter extends RecyclerView.Adapter<Medicati
             holder.tvDate.setText("🗓 " + date);
         }
         if (holder.tvBadgeAllergy != null) {
-            if (item.hasAllergyWarning()) { // Sử dụng hasAllergyWarning()
+            if (item.hasAllergyWarning()) { 
                 holder.tvBadgeAllergy.setVisibility(View.VISIBLE);
             } else {
                 holder.tvBadgeAllergy.setVisibility(View.GONE);

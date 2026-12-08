@@ -45,7 +45,7 @@ public class QrScannerFragment extends Fragment {
         root.setOrientation(LinearLayout.VERTICAL);
         root.setBackgroundColor(Color.parseColor("#F8F9FA"));
 
-        // HEADER 56dp ĐỒNG BỘ
+        
         LinearLayout header = new LinearLayout(ctx);
         header.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, (int) (56 * d)));
         header.setBackgroundColor(Color.WHITE);
@@ -68,7 +68,7 @@ public class QrScannerFragment extends Fragment {
         body.setOrientation(LinearLayout.VERTICAL);
         body.setPadding(pad16, pad16, pad16, (int) (28 * d));
 
-        // 1. KHUNG CAMERA QUÉT QR TRUNG TÂM
+        
         MaterialCardView scannerCard = new MaterialCardView(ctx);
         LinearLayout.LayoutParams scanLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         scanLp.setMargins(0, 0, 0, (int) (16 * d));
@@ -83,7 +83,7 @@ public class QrScannerFragment extends Fragment {
         int p20 = (int) (20 * d);
         scanBox.setPadding(p20, p20, p20, p20);
 
-        // Khung ngắm vuông ở giữa
+        
         MaterialCardView viewfinder = new MaterialCardView(ctx);
         viewfinder.setLayoutParams(new LinearLayout.LayoutParams((int) (190 * d), (int) (190 * d)));
         viewfinder.setCardBackgroundColor(Color.parseColor("#183D38"));
@@ -125,7 +125,7 @@ public class QrScannerFragment extends Fragment {
         scannerCard.addView(scanBox);
         body.addView(scannerCard);
 
-        // 2. BỘ 4 CHẾ ĐỘ QUÉT NHANH THEO NGHIỆP VỤ Y TẾ
+        
         TextView tvQuickTitle = new TextView(ctx);
         tvQuickTitle.setText("Quét Nhanh Theo Loại Mã QR");
         tvQuickTitle.setTextColor(Color.parseColor("#212121"));
@@ -154,7 +154,7 @@ public class QrScannerFragment extends Fragment {
                 "Tra cứu hàm lượng, hạn sử dụng và nạp thẳng vào Lịch uống thuốc",
                 v -> handleQrResult(ctx, "MED|Nexium 40mg (Esomeprazole)|1 viên • Sáng|07:30|HSD: 12/2027 - Chính hãng AstraZeneca")));
 
-        // 3. NHẬP MÃ QR THỦ CÔNG
+        
         MaterialCardView manualCard = new MaterialCardView(ctx);
         LinearLayout.LayoutParams manLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         manLp.setMargins(0, (int) (8 * d), 0, 0);

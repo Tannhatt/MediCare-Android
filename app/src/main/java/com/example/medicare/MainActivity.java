@@ -20,7 +20,7 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        // 1. Xin quyền gửi thông báo (Android 13+)
+        
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
                 requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 101);
@@ -38,7 +38,7 @@ public class MainActivity extends AppCompatActivity {
             });
         }
 
-        // 2. Khởi tạo thanh Bottom Navigation
+        
         BottomNavigationView bottomNav = findViewById(R.id.bottom_navigation);
         bottomNav.setOnItemSelectedListener(item -> {
             Fragment selectedFragment = null;
@@ -62,7 +62,7 @@ public class MainActivity extends AppCompatActivity {
             return true;
         });
 
-        // 3. Mặc định hiển thị tab Lịch Thuốc (Home)
+        
         if (savedInstanceState == null) {
             bottomNav.setSelectedItemId(R.id.nav_home);
         }

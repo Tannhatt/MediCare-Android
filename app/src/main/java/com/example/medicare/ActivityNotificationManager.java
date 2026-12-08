@@ -21,7 +21,7 @@ public class ActivityNotificationManager {
         public final String title;
         public final String detail;
         public final String time;
-        public final String type; // "CLINIC", "DOCTOR", "PHARMACY", "PRESCRIPTION", "QR"
+        public final String type; 
 
         public LogItem(String title, String detail, String time, String type) {
             this.title = title;

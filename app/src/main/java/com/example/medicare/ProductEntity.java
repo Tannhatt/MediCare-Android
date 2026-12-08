@@ -42,7 +42,7 @@ public class ProductEntity {
     public int getDiscountPercent() { return discountPercent; }
     public String getDescription() { return description; }
 
-    // Chuyển đổi sang MedicineProduct để dùng mượt với CartManager & Adapter
+    
     public MedicineProduct toMedicineProduct() {
         return new MedicineProduct(id, name, category, price, originalPrice, icon, unit, discountPercent);
     }

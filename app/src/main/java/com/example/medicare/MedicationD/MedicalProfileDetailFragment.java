@@ -512,7 +512,7 @@ public class MedicalProfileDetailFragment extends Fragment {
     }
 
     private void setupSlidersAndTextWatchers() {
-        // 1A. Blood Sugar
+        
         sliderBloodSugar.addOnChangeListener((slider, value, fromUser) -> {
             if (fromUser) {
                 isProgrammaticChange = true;
@@ -544,7 +544,7 @@ public class MedicalProfileDetailFragment extends Fragment {
             }
         });
 
-        // 1B. HbA1c
+        
         sliderHba1c.addOnChangeListener((slider, value, fromUser) -> {
             if (fromUser) {
                 isProgrammaticChange = true;
@@ -568,7 +568,7 @@ public class MedicalProfileDetailFragment extends Fragment {
             }
         });
 
-        // 2. Blood Pressure
+        
         sliderSystolic.addOnChangeListener((slider, value, fromUser) -> {
             if (fromUser) {
                 isProgrammaticChange = true;
@@ -602,7 +602,7 @@ public class MedicalProfileDetailFragment extends Fragment {
             }
         });
 
-        // 3. Heart Rate
+        
         sliderHeartRate.addOnChangeListener((slider, value, fromUser) -> {
             if (fromUser) {
                 isProgrammaticChange = true;
@@ -634,7 +634,7 @@ public class MedicalProfileDetailFragment extends Fragment {
             }
         });
 
-        // 4. LDL
+        
         sliderLdl.addOnChangeListener((slider, value, fromUser) -> {
             if (fromUser) {
                 isProgrammaticChange = true;
@@ -666,7 +666,7 @@ public class MedicalProfileDetailFragment extends Fragment {
             }
         });
 
-        // 5. ALT
+        
         sliderAlt.addOnChangeListener((slider, value, fromUser) -> {
             if (fromUser) {
                 isProgrammaticChange = true;
@@ -698,7 +698,7 @@ public class MedicalProfileDetailFragment extends Fragment {
             }
         });
 
-        // 6. eGFR
+        
         sliderEgfr.addOnChangeListener((slider, value, fromUser) -> {
             if (fromUser) {
                 isProgrammaticChange = true;
@@ -730,7 +730,7 @@ public class MedicalProfileDetailFragment extends Fragment {
             }
         });
 
-        // 7. Uric Acid
+        
         sliderUric.addOnChangeListener((slider, value, fromUser) -> {
             if (fromUser) {
                 isProgrammaticChange = true;
@@ -1267,11 +1267,11 @@ public class MedicalProfileDetailFragment extends Fragment {
             Calendar c = Calendar.getInstance();
             c.setTime(parsed);
             switch (currentRangePos) {
-                case 1: { // T2=0..CN=6
+                case 1: { 
                     int dow = c.get(Calendar.DAY_OF_WEEK);
                     return dow == Calendar.SUNDAY ? 6 : (dow - Calendar.MONDAY);
                 }
-                case 2: { // Tuần 1..4
+                case 2: { 
                     int dom = c.get(Calendar.DAY_OF_MONTH);
                     return Math.min(3, (dom - 1) / 7);
                 }
